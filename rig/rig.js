@@ -24,6 +24,8 @@ export class Figure {
     this.H = outfit.meta.H;
     this.headHeight = o.headHeight ?? 1.45;  // высота картинки головы с шеей, в H
     this.neckSink = o.neckSink ?? 0.30;      // насколько шея уходит под ворот, в H
+    this.fit = o.fit || {};                  // ручная посадка головы: {dx, dy, scale, rot} в H и градусах
+    this.shoulders = o.shoulders || null;    // ручные плечи: {F:[x,y], B:[x,y]} в пикселях торса
   }
 
   // нарисовать деталь так, чтобы её точка p оказалась в (0,0) текущей системы
@@ -50,11 +52,18 @@ export class Figure {
     ctx.restore();
   }
 
+  // точка торса -> экран (для ручек в мастерской; поза без наклона)
+  torsoPoint(pose, px, py) {
+    const P = this.o.meta.parts, s = pose.s ?? 1, robe = P['robe_' + (pose.robe || 'stand')], t = P.torso.pivots;
+    const waistY = -(robe.pivots.ground - robe.pivots.waist[1]);
+    return [pose.x + (px - t.waist[0]) * s, pose.y + (waistY + py - t.waist[1]) * s];
+  }
+
   // pose: { x, y (точка на земле), s (масштаб), robe, lean, tilt, F:{sh,el,wr,hand}, B:{...}, bob }
   draw(ctx, pose) {
     const P = this.o.meta.parts, s = pose.s ?? 1;
     const robeName = 'robe_' + (pose.robe || 'stand');
-    const robe = P[robeName], torso = P.torso.pivots;
+    const robe = P[robeName], torso = { ...P.torso.pivots, ...(this.shoulders ? { shoulderF: this.shoulders.F, shoulderB: this.shoulders.B } : {}) };
     ctx.save();
     ctx.translate(pose.x, pose.y - (pose.bob || 0) * s);
     ctx.scale(s * (pose.mirror ? -1 : 1), s);
@@ -82,9 +91,10 @@ export class Figure {
 
     // 3 голова (под торсом — край ворота закрывает срез шеи)
     const [nx, ny] = T(...torso.neck);
-    const hh = this.headHeight * this.H, hk = hh / this.head.height, hw = this.head.width * hk;
-    ctx.save(); ctx.translate(nx, ny + this.neckSink * this.H);
-    ctx.rotate(-rad((pose.lean || 0) + (pose.tilt || 0)));
+    const fit = { ...this.fit, ...(pose.headFit || {}) };
+    const hh = this.headHeight * this.H * (fit.scale || 1), hk = hh / this.head.height, hw = this.head.width * hk;
+    ctx.save(); ctx.translate(nx + (fit.dx || 0) * this.H, ny + this.neckSink * this.H + (fit.dy || 0) * this.H);
+    ctx.rotate(-rad((pose.lean || 0) + (pose.tilt || 0) + (fit.rot || 0)));
     ctx.drawImage(this.head, -hw * (pose.headX ?? 0.5), -hh, hw, hh);
     ctx.restore();
 

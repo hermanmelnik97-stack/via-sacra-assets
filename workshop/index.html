@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мастерская фигур</title>
+<meta name="claude:search" content="Мастерская для ручной сборки персонажей в стиле средневековой рукописи. Выбираешь голову и наряд, двигаешь голову к вороту, ставишь плечи и собираешь позы рук ползунками; каждая сборка сохраняется. Похоже на кукольный конструктор или редактор скелета.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихая мастерская иллюминатора, точный инструмент
+   IDEA: стол переписчика — лист пергамента, на нём кукла на шарнирах
+   PICTURE: фигура на лазурном поле, как в миниатюре
+   COLOUR and TYPE: пергамент, чернила, ультрамарин, золото; Marcellus + Alegreya
+   LAYOUT: сцена сверху, под ней вкладки и ползунки; на широком экране сцена слева */
+:root{color-scheme:light dark;--bg:light-dark(#efe4cc,#1c1712);--ink:light-dark(#2b1d12,#efe2c8);--mute:light-dark(#7a6448,#b39f80);--ultra:#34508f;--gold:#b88a2c;--line:light-dark(#cdb98f,#4a3c2c);--card:light-dark(#f7efdc,#251f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:0}}
+.stage{padding:14px}
+.fig{position:relative;aspect-ratio:9/11;background:var(--ultra);border:3px solid var(--gold);border-radius:6px;overflow:hidden;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 2px 10px;flex-wrap:wrap}
+.top h1{font-size:30px}.top span{color:var(--mute);font-size:14px}
+.side{padding:6px 14px 40px}
+.tabs{display:flex;gap:6px;margin:4px 0 14px;flex-wrap:wrap}
+.tabs button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{color:var(--mute);font-size:15px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;align-items:center;gap:8px;min-height:44px}
+.row label{font-size:15px}.row output{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--ultra);height:32px}
+select{min-height:44px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:0 10px;font-size:16px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn.main{background:var(--ultra);color:#fff;border-color:var(--ultra)}
+.btn:focus-visible,.tabs button:focus-visible,.heads button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.heads{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:300px;overflow:auto;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.heads button{position:relative;aspect-ratio:1;border:2px solid transparent;border-radius:6px;background:var(--ultra);padding:2px;cursor:pointer}
+.heads button img{width:100%;height:100%;object-fit:contain}
+.heads button[aria-pressed=true]{border-color:var(--gold)}
+.heads button.done::after{content:"";position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:1px solid #fff}
+.status{font-size:14px;color:var(--mute);min-height:1.5em}
+.pane[hidden]{display:none}
+.list{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.list li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.list button{border:0;background:none;color:var(--ultra);cursor:pointer;min-height:32px;font-size:15px}
+</style>
+<div class="wrap">
+  <div class="stage">
+    <div class="top"><h1>Мастерская фигур</h1><span id="count">Загрузка…</span></div>
+    <div class="fig" id="fig"><canvas id="cv" width="900" height="1100"></canvas></div>
+    <p class="status" id="status" role="status"></p>
+  </div>
+  <div class="side">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="head">Голова</button>
+      <button role="tab" aria-selected="false" data-t="shoulders">Плечи</button>
+      <button role="tab" aria-selected="false" data-t="pose">Поза</button>
+    </div>
+
+    <div class="row"><label for="outfit">Наряд</label><select id="outfit"></select><span></span></div>
+
+    <section class="pane" id="p-head">
+      <p class="hint">Перетащи голову пальцем так, чтобы шея ушла под ворот и голова встала на своё место. Размер и наклон — ползунками. Потом «Сохранить посадку». Золотая точка на голове — уже сохранена.</p>
+      <div class="row"><label for="hs">Размер</label><input type="range" id="hs" min="0.6" max="1.6" step="0.01" value="1"><output id="hs-o">1.00</output></div>
+      <div class="row"><label for="hr">Наклон</label><input type="range" id="hr" min="-25" max="25" step="0.5" value="0"><output id="hr-o">0</output></div>
+      <div class="btns"><button class="btn main" id="save-head">Сохранить посадку</button><button class="btn" id="reset-head">Сбросить</button><button class="btn" id="next-head">Следующая голова</button></div>
+      <div class="heads" id="heads"></div>
+    </section>
+
+    <section class="pane" id="p-shoulders" hidden>
+      <p class="hint">Перетащи две точки: светлая — ближнее плечо, тёмная — дальнее. Руки подвешены к ним. Сохраняется для выбранного наряда.</p>
+      <div class="btns"><button class="btn main" id="save-sh">Сохранить плечи</button><button class="btn" id="reset-sh">Сбросить</button></div>
+    </section>
+
+    <section class="pane" id="p-pose" hidden>
+      <p class="hint">Собери позу ползунками, дай ей имя и сохрани. Готовые позы — кнопками.</p>
+      <div class="btns" id="presets"></div>
+      <div id="sliders"></div>
+      <div class="row"><label for="robe">Низ</label><select id="robe"><option value="stand">стоит</option><option value="walk_a">шаг левой</option><option value="walk_b">шаг правой</option><option value="kneel">на коленях</option><option value="seat">сидит</option></select><span></span></div>
+      <div class="row"><label for="handF">Кисть ближн.</label><select id="handF"></select><span></span></div>
+      <div class="row"><label for="handB">Кисть дальн.</label><select id="handB"></select><span></span></div>
+      <div class="row"><label for="pname">Имя позы</label><input id="pname" placeholder="например, благословляет" style="min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:0 10px;font-size:16px"><span></span></div>
+      <div class="btns"><button class="btn main" id="save-pose">Сохранить позу</button></div>
+      <ul class="list" id="poses"></ul>
+    </section>
+  </div>
+</div>
+<script type="module">
+import { loadSet, loadImage, Figure, POSES } from './rig.js';
+{
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const say = t => { $('status').textContent = t; };
+const idx = await (await fetch('index.json')).json();
+const hands = await loadSet('hands/light/');
+const outfits = {};
+let tab = 'head', outfitName = idx.outfits[0], headName = idx.heads[0], headImg = null;
+let fits = {}, shoulders = {}, poses = {};
+let fit = { dx: 0, dy: 0, scale: 1, rot: 0 };
+let sh = null;
+let pose = POSES.stand();
+const FULL = { x: 430, y: 1075, s: 1.0 }, CLOSE = { x: 450, y: 2060, s: 2.2 };
+const V = () => tab === 'pose' ? FULL : CLOSE;
+let db = null;
+
+idx.outfits.forEach(n => $('outfit').add(new Option(n, n)));
+Object.keys(hands.meta.parts).forEach(n => { $('handF').add(new Option(n, n)); $('handB').add(new Option(n, n)); });
+
+async function outfit(n) { return outfits[n] ||= await loadSet('outfits/' + n + '/'); }
+
+function figure() {
+  return new Figure(outfits[outfitName], hands, headImg, { fit, shoulders: sh });
+}
+function draw() {
+  if (!headImg || !outfits[outfitName]) return;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const F = figure();
+  const p = tab === 'pose' ? pose : POSES.stand();
+  F.draw(ctx, { ...V(), ...p });
+  if (tab === 'shoulders') {
+    const t = outfits[outfitName].meta.parts.torso.pivots, cur = sh || { F: t.shoulderF, B: t.shoulderB };
+    for (const [k, col] of [['F', '#f3d27a'], ['B', '#7a5a1a']]) {
+      const [x, y] = F.torsoPoint({ ...V(), robe: 'stand' }, ...cur[k]);
+      ctx.beginPath(); ctx.arc(x, y, 16, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
+    }
+  }
+}
+const fitKey = () => headName + '__' + outfitName;
+function syncHeadUI() {
+  $('hs').value = fit.scale; $('hs-o').textContent = (+fit.scale).toFixed(2);
+  $('hr').value = fit.rot; $('hr-o').textContent = fit.rot;
+}
+async function pickHead(n) {
+  headName = n; headImg = await loadImage('heads/' + n + '.webp');
+  fit = { dx: 0, dy: 0, scale: 1, rot: 0, ...(fits[fitKey()] || fits[n + '__any'] || {}) };
+  syncHeadUI();
+  document.querySelectorAll('.heads button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === n));
+  say(fits[fitKey()] ? 'Посадка этой головы уже сохранена — можно поправить.' : '');
+  draw();
+}
+function markDone() {
+  const done = new Set(Object.keys(fits).map(k => k.split('__')[0]));
+  document.querySelectorAll('.heads button').forEach(b => b.classList.toggle('done', done.has(b.dataset.n)));
+  $('count').textContent = `Голов посажено: ${done.size} из ${idx.heads.length}`;
+}
+$('heads').innerHTML = idx.heads.map(n => `<button data-n="${n}" aria-pressed="false" title="${n}"><img loading="lazy" alt="${n}" src="heads/${n}.webp"></button>`).join('');
+$('heads').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickHead(b.dataset.n); });
+
+// перетаскивание
+let drag = null;
+const toCanvas = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+cv.addEventListener('pointerdown', e => {
+  const [x, y] = toCanvas(e); cv.setPointerCapture(e.pointerId);
+  if (tab === 'head') drag = { kind: 'head', x, y, dx: fit.dx, dy: fit.dy };
+  else if (tab === 'shoulders') {
+    const F = figure(), t = outfits[outfitName].meta.parts.torso.pivots;
+    sh ||= { F: [...t.shoulderF], B: [...t.shoulderB] };
+    let best = null;
+    for (const k of ['F', 'B']) { const [px, py] = F.torsoPoint({ ...V(), robe: 'stand' }, ...sh[k]); const d = Math.hypot(px - x, py - y); if (!best || d < best.d) best = { k, d }; }
+    if (best.d < 90) drag = { kind: 'sh', k: best.k, x, y, p: [...sh[best.k]] };
+  }
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return; const [x, y] = toCanvas(e); const H = outfits[outfitName].meta.H;
+  if (drag.kind === 'head') { fit.dx = +(drag.dx + (x - drag.x) / V().s / H).toFixed(3); fit.dy = +(drag.dy + (y - drag.y) / V().s / H).toFixed(3); }
+  else { sh[drag.k] = [drag.p[0] + (x - drag.x) / V().s, drag.p[1] + (y - drag.y) / V().s]; }
+  draw();
+});
+['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
+$('hs').addEventListener('input', e => { fit.scale = +e.target.value; syncHeadUI(); draw(); });
+$('hr').addEventListener('input', e => { fit.rot = +e.target.value; syncHeadUI(); draw(); });
+$('reset-head').onclick = () => { fit = { dx: 0, dy: 0, scale: 1, rot: 0 }; syncHeadUI(); draw(); };
+$('next-head').onclick = () => { const i = idx.heads.indexOf(headName); pickHead(idx.heads[(i + 1) % idx.heads.length]); };
+$('reset-sh').onclick = () => { sh = null; draw(); };
+
+// вкладки
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  tab = b.dataset.t;
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  ['head', 'shoulders', 'pose'].forEach(t => $('p-' + t).hidden = t !== tab);
+  draw();
+});
+$('outfit').onchange = async e => { outfitName = e.target.value; await outfit(outfitName); sh = shoulders[outfitName] || null; pickHead(headName); };
+
+// позы
+const SL = [['lean', 'Наклон тела', -20, 20], ['tilt', 'Наклон головы', -25, 25],
+  ['F.sh', 'Плечо ближн.', -60, 180], ['F.el', 'Локоть ближн.', -10, 150], ['F.wr', 'Кисть ближн.', -90, 90],
+  ['B.sh', 'Плечо дальн.', -60, 180], ['B.el', 'Локоть дальн.', -10, 150], ['B.wr', 'Кисть дальн.', -90, 90]];
+const getv = k => { const [a, b] = k.split('.'); return b ? (pose[a]?.[b] ?? 0) : (pose[a] ?? 0); };
+const setv = (k, v) => { const [a, b] = k.split('.'); if (b) { pose[a] = { ...(pose[a] || {}), [b]: v }; } else pose[a] = v; };
+$('sliders').innerHTML = SL.map(([k, l, a, b]) => `<div class="row"><label for="s-${k}">${l}</label><input type="range" id="s-${k}" data-k="${k}" min="${a}" max="${b}" step="1"><output id="o-${k}"></output></div>`).join('');
+function syncPoseUI() {
+  SL.forEach(([k]) => { $('s-' + k).value = getv(k); $('o-' + k).textContent = Math.round(getv(k)); });
+  $('robe').value = pose.robe || 'stand'; $('handF').value = pose.F?.hand || 'relaxed'; $('handB').value = pose.B?.hand || 'relaxed';
+}
+$('sliders').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; setv(k, +e.target.value); $('o-' + k).textContent = e.target.value; draw(); });
+$('robe').onchange = e => { pose.robe = e.target.value; draw(); };
+$('handF').onchange = e => { setv('F.hand', e.target.value); draw(); };
+$('handB').onchange = e => { setv('B.hand', e.target.value); draw(); };
+$('presets').innerHTML = ['stand', 'bless', 'point', 'open', 'offer', 'pray', 'seated'].map(n => `<button class="btn" data-p="${n}">${{ stand: 'стоит', bless: 'благословляет', point: 'указывает', open: 'руки раскрыты', offer: 'протягивает', pray: 'молится', seated: 'сидит' }[n]}</button>`).join('');
+$('presets').onclick = e => { const b = e.target.closest('button'); if (!b) return; pose = structuredClone(POSES[b.dataset.p](0)); syncPoseUI(); draw(); };
+function listPoses() {
+  const items = Object.entries(poses);
+  $('poses').innerHTML = items.length ? '' : '<li>Пока нет сохранённых поз.</li>';
+  for (const [id, p] of items) {
+    const li = document.createElement('li'); const s = document.createElement('span'); s.textContent = p.name;
+    const b = document.createElement('button'); b.textContent = 'Открыть'; b.onclick = () => { pose = structuredClone(p.pose); syncPoseUI(); draw(); };
+    li.append(s, b); $('poses').append(li);
+  }
+}
+
+// сохранение
+async function put(path, data) {
+  if (!db) { say('База недоступна: сохранить не получилось. Проверь, что ты вошёл в Claude.'); return false; }
+  try { await db.doc(path).set(data); return true; } catch (e) { say('Не сохранилось: ' + (e.message || e)); return false; }
+}
+$('save-head').onclick = async () => {
+  const rec = { head: headName, outfit: outfitName, ...fit, at: Date.now() };
+  if (await put('heads/' + fitKey(), rec)) { fits[fitKey()] = rec; markDone(); say('Посадка сохранена: ' + headName); }
+};
+$('save-sh').onclick = async () => {
+  if (!sh) { say('Сначала передвинь плечи.'); return; }
+  const rec = { outfit: outfitName, F: sh.F.map(v => +v.toFixed(1)), B: sh.B.map(v => +v.toFixed(1)), at: Date.now() };
+  if (await put('outfits/' + outfitName, rec)) { shoulders[outfitName] = rec; say('Плечи сохранены для наряда ' + outfitName); }
+};
+$('save-pose').onclick = async () => {
+  const name = $('pname').value.trim(); if (!name) { say('Дай позе имя.'); return; }
+  const id = name.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '-').slice(0, 60) || 'pose';
+  const rec = { name, pose: structuredClone(pose), at: Date.now() };
+  if (await put('poses/' + id, rec)) { poses[id] = rec; listPoses(); say('Поза сохранена: ' + name); }
+};
+
+await outfit(outfitName);
+syncPoseUI(); listPoses(); markDone();
+await pickHead(headName);
+
+// база: загружаем сохранённое, когда появится
+(async () => {
+  const d = window.claude?.use ? await window.claude.use('db').catch(() => null) : null;
+  if (!d) { say('Сохранение недоступно в этом окне — открой страницу в Claude, войдя в аккаунт.'); return; }
+  db = d;
+  const t = setTimeout(() => say('База отвечает медленно — сохранённое подгрузится позже.'), 10000);
+  try {
+    const [h, o, p] = await Promise.all(['heads', 'outfits', 'poses'].map(c => db.collection(c).get()));
+    clearTimeout(t);
+    h.docs.forEach(s => { fits[s.id] = s.data(); });
+    o.docs.forEach(s => { shoulders[s.id] = s.data(); });
+    p.docs.forEach(s => { poses[s.id] = s.data(); });
+    sh = shoulders[outfitName] || null; markDone(); listPoses(); pickHead(headName);
+  } catch (e) { clearTimeout(t); say('Не удалось прочитать сохранённое: ' + (e.message || e)); }
+})();
+}
+</script>
+</body>
+</html>

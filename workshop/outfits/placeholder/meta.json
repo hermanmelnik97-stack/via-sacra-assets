@@ -1,0 +1,118 @@
+{
+ "H": 110,
+ "parts": {
+  "robe_stand": {
+   "file": "robe_stand.png",
+   "w": 172,
+   "h": 484,
+   "pivots": {
+    "waist": [
+     85.5,
+     0.0
+    ],
+    "ground": 483.0
+   }
+  },
+  "robe_walk_a": {
+   "file": "robe_walk_a.png",
+   "w": 243,
+   "h": 478,
+   "pivots": {
+    "waist": [
+     102.5,
+     0.0
+    ],
+    "ground": 477.0
+   }
+  },
+  "robe_walk_b": {
+   "file": "robe_walk_b.png",
+   "w": 181,
+   "h": 478,
+   "pivots": {
+    "waist": [
+     81.5,
+     0.0
+    ],
+    "ground": 477.0
+   }
+  },
+  "robe_kneel": {
+   "file": "robe_kneel.png",
+   "w": 273,
+   "h": 252,
+   "pivots": {
+    "waist": [
+     135.5,
+     0.0
+    ],
+    "ground": 251.0
+   }
+  },
+  "robe_seat": {
+   "file": "robe_seat.png",
+   "w": 268,
+   "h": 263,
+   "pivots": {
+    "waist": [
+     79.5,
+     0.0
+    ],
+    "ground": 262.0
+   }
+  },
+  "torso": {
+   "file": "torso.png",
+   "w": 188,
+   "h": 265,
+   "pivots": {
+    "neck": [
+     94.0,
+     16.0
+    ],
+    "waist": [
+     93.5,
+     264.0
+    ],
+    "shoulderF": [
+     139.0,
+     23.6
+    ],
+    "shoulderB": [
+     56.0,
+     20.6
+    ]
+   }
+  },
+  "upper_arm": {
+   "file": "upper_arm.png",
+   "w": 47,
+   "h": 212,
+   "pivots": {
+    "top": [
+     23.0,
+     20.5
+    ],
+    "bottom": [
+     23.0,
+     190.5
+    ]
+   }
+  },
+  "forearm": {
+   "file": "forearm.png",
+   "w": 47,
+   "h": 182,
+   "pivots": {
+    "top": [
+     23.0,
+     18.5
+    ],
+    "bottom": [
+     22.5,
+     160.0
+    ]
+   }
+  }
+ }
+}
