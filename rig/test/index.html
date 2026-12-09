@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><body style="margin:0;background:#46598f">
+<canvas id="c" width="2400" height="760"></canvas>
+<script type="module">
+import { loadSet, loadImage, Figure, POSES, mix } from '../rig.js';
+const [o, h, hd, hd2] = await Promise.all([loadSet('outfit/'), loadSet('hands/'), loadImage('head.png'), loadImage('head2.png')]);
+const A = new Figure(o, h, hd), B = new Figure(o, h, hd2);
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+window.sheet = () => {
+  ctx.clearRect(0, 0, c.width, c.height);
+  ['stand', 'walk', 'bless', 'point', 'open', 'offer', 'pray', 'seated'].forEach((n, i) =>
+    (i % 2 ? B : A).draw(ctx, { x: 150 + i * 290, y: 720, s: 0.75, ...POSES[n](0.1) }));
+};
+// сцена 4 c: идёт вправо, останавливается, поднимает руку для благословения
+window.scene = t => {
+  ctx.clearRect(0, 0, c.width, c.height);
+  const walkEnd = 2.2, x = 200 + Math.min(t, walkEnd) * 260;
+  let p = t < walkEnd ? POSES.walk(t) : mix(POSES.stand(), POSES.bless(), (t - walkEnd - .3) / .8);
+  if (t >= walkEnd && t < walkEnd + .3) p = POSES.stand();
+  A.draw(ctx, { x, y: 720, s: 0.75, ...p });
+  B.draw(ctx, { x: 1400, y: 720, s: 0.75, mirror: true, ...(t < 3.2 ? POSES.stand() : mix(POSES.stand(), POSES.pray(), (t - 3.2) / .6)) });
+};
+window.sheet(); window.ready = true;
+</script></body></html>

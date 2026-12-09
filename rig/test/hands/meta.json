@@ -1,0 +1,137 @@
+{
+ "scale": 2,
+ "parts": {
+  "relaxed": {
+   "file": "hand_relaxed.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "open": {
+   "file": "hand_open.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "open_back": {
+   "file": "hand_open_back.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "blessing": {
+   "file": "hand_blessing.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "pointing": {
+   "file": "hand_pointing.png",
+   "w": 97,
+   "h": 191,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "fist": {
+   "file": "hand_fist.png",
+   "w": 97,
+   "h": 111,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "grip": {
+   "file": "hand_grip.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "cupped": {
+   "file": "hand_cupped.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "praying": {
+   "file": "hand_praying.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "reaching": {
+   "file": "hand_reaching.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "pinch": {
+   "file": "hand_pinch.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  },
+  "flat_down": {
+   "file": "hand_flat_down.png",
+   "w": 97,
+   "h": 166,
+   "pivots": {
+    "wrist": [
+     40.0,
+     0.0
+    ]
+   }
+  }
+ }
+}
