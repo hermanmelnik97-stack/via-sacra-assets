@@ -59,7 +59,7 @@ h2{font-size:20px;margin:18px 0 8px}
   </div>
   <div class="side">
     <p class="hint">Голова уже стоит там, куда её ставит автомат. Перетащи её пальцем на правильное место, поправь размер и наклон и нажми «Сохранить». Если посадка автомата и так верная, просто сохрани.</p>
-    <div class="row"><label for="hs">Размер</label><input type="range" id="hs" min="0.6" max="1.6" step="0.01" value="1"><output id="hs-o">1.00</output></div>
+    <div class="row"><label for="hs">Размер</label><input type="range" id="hs" min="0.8" max="2.4" step="0.01" value="1.36"><output id="hs-o">1.00</output></div>
     <div class="row"><label for="hr">Наклон</label><input type="range" id="hr" min="-30" max="30" step="0.5" value="0"><output id="hr-o">0</output></div>
     <div class="btns">
       <button class="btn main" id="save">Сохранить</button>
@@ -85,7 +85,7 @@ const imgs = {};
 const img = src => imgs[src] ||= new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 
 let bodyName = idx.bodies[0], headName = 'm-young-01';
-let fit = { dx: 0, dy: 0, scale: 1, rot: 0, over: false };
+let fit = { dx: 0.06, dy: -0.09, scale: 1.36, rot: 0, over: false };
 let fits = {};
 let zoom = true, db = null;
 const key = () => headName + '__' + bodyName;
@@ -120,9 +120,20 @@ function sync() {
   document.querySelectorAll('#bodies button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === bodyName));
   document.querySelectorAll('#heads button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === headName));
 }
+// Автомат, выученный на посадках: по умолчанию голова крупнее в 1.36 раза и чуть вперёд-вверх.
+// Если эту голову уже сажали на другие тела — берём медиану её посадок.
+const BASE = { dx: 0.06, dy: -0.09, scale: 1.36, rot: 0, over: false };
+const med = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+function auto() {
+  const mine = Object.values(fits).filter(f => f.head === headName);
+  if (!mine.length) return { ...BASE };
+  const moved = mine.filter(f => f.dx || f.dy);
+  return { dx: moved.length ? med(moved.map(f => f.dx)) : BASE.dx, dy: moved.length ? med(moved.map(f => f.dy)) : BASE.dy,
+           scale: med(mine.map(f => f.scale)), rot: 0, over: false };
+}
 function load() {
   const f = fits[key()];
-  fit = { dx: 0, dy: 0, scale: 1, rot: 0, over: false, ...(f || {}) };
+  fit = f ? { dx: 0, dy: 0, scale: 1, rot: 0, over: false, ...f } : auto();
   say(f ? 'Эта пара уже сохранена — можно поправить.' : ''); sync(); draw();
 }
 function marks() {
@@ -148,7 +159,7 @@ cv.addEventListener('pointermove', e => {
 ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
 $('hs').oninput = e => { fit.scale = +e.target.value; sync(); draw(); };
 $('hr').oninput = e => { fit.rot = +e.target.value; sync(); draw(); };
-$('reset').onclick = () => { fit = { dx: 0, dy: 0, scale: 1, rot: 0, over: false }; sync(); draw(); };
+$('reset').onclick = () => { fit = auto(); sync(); draw(); };
 $('zoom').onclick = () => { zoom = !zoom; $('zoom').setAttribute('aria-pressed', zoom); draw(); };
 $('over').onclick = () => { fit.over = !fit.over; sync(); draw(); };
 $('rand').onclick = () => { bodyName = idx.bodies[Math.random() * idx.bodies.length | 0]; headName = idx.heads[Math.random() * idx.heads.length | 0]; load(); };
