@@ -17,22 +17,27 @@ def mask(im):
         sz = ndi.sum(m, lab, range(1, n + 1)); m = lab == (sz.argmax() + 1)
     return m
 
-def neckline(body):
-    """Самая глубокая точка выреза между двумя плечами по верхнему профилю."""
+def neckline(body, H=None):
+    """Вырез ворота: ямка верхнего края, у которой край поднимается и слева, и справа
+    в пределах 0.45 H. Возвращает центр дна ямки и её ширину."""
     m = mask(body); h, w = m.shape
-    top = np.where(m.any(0), m.argmax(0), h)            # верхний край в каждом столбце
-    cols = np.where(top < h)[0]; x0, x1 = cols[0], cols[-1]
-    mid = slice(x0 + (x1 - x0) // 5, x1 - (x1 - x0) // 5)
-    seg = top[mid]; ys = seg.min()                       # уровень плеч у выреза
-    xs = np.arange(w)[mid]
-    # вырез — столбцы заметно ниже плеч; берём самый широкий такой отрезок
-    deep = seg > ys + max(2, h // 150)
-    if deep.any():
-        idx = np.where(deep)[0]; runs = np.split(idx, np.where(np.diff(idx) > 1)[0] + 1)
-        r = max(runs, key=len); cx = xs[r].mean(); cy = seg[r].max(); width = len(r)
-    else:                                               # выреза нет — центр верхнего края
-        cx = xs[seg == ys].mean(); cy = ys; width = 0
-    return float(cx), float(cy), width
+    top = np.where(m.any(0), m.argmax(0), h).astype(float)
+    if H is None:
+        rows = np.where(m.any(1))[0]; H = (rows[-1] - rows[0]) / 7.0
+    r = max(3, int(.45 * H)); best = (-1, None)
+    for x in range(r, w - r):
+        if top[x] >= h: continue
+        L = top[x - r:x].min(); R = top[x + 1:x + r + 1].min()
+        if L >= h or R >= h: continue
+        sc = top[x] - max(L, R)
+        if sc > best[0]: best = (sc, x)
+    sc, x = best
+    if x is None or sc < .08 * H:                        # ямки нет: центр верхнего края
+        xs = np.where(top == top.min())[0]; return float(xs.mean()), float(top.min()), 0
+    # центр дна ямки: столбцы рядом с x, почти такие же глубокие
+    xs = [i for i in range(x - r, x + r) if 0 <= i < w and top[i] >= top[x] - .04 * H]
+    run = [i for i in xs if abs(i - x) <= r]
+    return float(np.mean(run)), float(top[x]), len(run)
 
 def neck(head):
     """Низ шеи: центр нижнего края головы."""
@@ -40,13 +45,13 @@ def neck(head):
     xs = np.where(m[bot - 2])[0]
     return float(xs.mean()), float(bot)
 
-def assemble(head, body, H, sink=0.30, head_scale=1.40):
+def assemble(head, body, H, sink=0.22, head_scale=1.40):
     """H — высота головы в пикселях листа корпусов (одна на весь лист).
     head_scale — высота картинки головы с шеей в долях H (у нарезанных голов ~1.4).
     sink — насколько низ шеи уходит под край ворота, в долях H."""
     s = H * head_scale / head.height
     hd = head.resize((max(1, round(head.width * s)), max(1, round(head.height * s))), Image.LANCZOS)
-    hx, hy = neck(hd); bx, by, _ = neckline(body)
+    hx, hy = neck(hd); bx, by, _ = neckline(body, H)
     ox, oy = round(bx - hx), round(by + sink * H - hy)
     L, T = min(0, ox), min(0, oy)
     W = max(body.width, ox + hd.width) - L; Ht = max(body.height, oy + hd.height) - T
