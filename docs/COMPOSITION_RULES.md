@@ -212,3 +212,7 @@ they look wrong in films. They are now tagged `side: R, both: true`, so the left
 
 Update, same day: mirrored right arms in the left slot also look wrong (Herman). Until proper left arms are drawn, films and `random_arms` leave the left arm out
 (`LEFT_ARM = False` in `tools/assemble.py`): the mantle/robe covers that side and the figure reads naturally. The Workshop still has the left slot for manual work.
+
+## Left arms
+
+Left arms come only from `kit/arms-left/` (16 hand-made pieces: sleeve robe, tunic, rolled, bare, each in poses down, bent, fist, palm). Never make a left arm by mirroring a right arm or hand. Anatomy and the light direction break when a piece is flipped.
