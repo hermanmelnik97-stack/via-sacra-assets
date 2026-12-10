@@ -416,7 +416,10 @@ function randArms(body) {
   const choose = (side, pRaised, not) => { const P = pool(sv, side).filter(i => i !== not), nat = P.filter(i => sideOf(i) === side && !bothOf(i)), isUp = Math.random() < pRaised,
       pick = L => { const w = L.filter(i => isRaised(i) === isUp); return w.length ? w : L; };
     return rnd(nat.length ? pick(nat) : P.length ? pick(P) : ids.filter(i => i !== not)); };
-  const a = choose('R', 0.35); return { arm: mkArm('F', a, body), back: mkArm('B', choose('L', 0.4, a), body) };
+  const a = choose('R', 0.35);
+  // по последним сохранениям: задняя рука — новая левая «согнута» (-c), поднята и за телом
+  const cLow = ids.filter(i => /-low-c$/.test(i) && sleeveOf(i) === sv && i !== a), b = cLow.length && Math.random() < 0.8 ? rnd(cLow) : choose('L', 0.9, a);
+  return { arm: mkArm('F', a, body), back: mkArm('B', b, body) };
 }
 function load() {
   const f = fits[key()]; let dup = false;
