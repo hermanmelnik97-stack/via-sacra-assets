@@ -229,6 +229,11 @@ function mkProp(id, im, at) {
   else if (m.role === 'halo') q = { at: 'free', x: +fit.dx.toFixed(3), y: +((b.neck[1] + .3 * H + fit.dy * H - 1.45 * H * fit.scale * .95 - b.h) / H).toFixed(3), s: 1, rot: 0, front: false, flip: false };
   else { const wH = ((m.fh || .3) * 6.8 * im.width / im.height) / 2; q = { at: 'free', x: +(1.2 + wH).toFixed(2), y: 0, s: 1, rot: 0, front: false, flip: false }; }
   if (d && (d.at === 'free') === !hold && (!at || d.at === at)) Object.assign(q, d); else if (d && d.s && !d.at) q.s = d.s;
+  // по правкам: книги идут в левую руку (B) и крупнее, длинные и продолговатые предметы мельче
+  const isBook = /(^|\/)(book|gospel-book|illuminated-book|[a-z-]*-book)(-|$)/.test(id) && !/bookshelf/.test(id);
+  const elong = Math.max(im.width, im.height) / Math.max(1, Math.min(im.width, im.height)) >= 2.6;
+  if (hold && isBook) { if (!at) q.at = 'B'; q.s = Math.max(q.s, 1.4); }
+  else if (hold && elong) q.s = Math.min(q.s, 0.62);
   if (q.at !== 'free' && !(q.at === 'F' ? arm : back) && hold) q.at = q.at === 'F' ? 'B' : 'F';
   return { id, ...q };
 }
@@ -243,7 +248,8 @@ const pick1 = a => a[Math.random() * a.length | 0];
 async function dropProps() {
   const role = bt(bodyName).role, want = new Set([role, role === 'holy' ? 'saint' : role === 'clergy' || role === 'monk' ? 'holy' : role]);
   const ids = Object.keys(PM), hand = ids.filter(holdable), match = hand.filter(i => (PM[i].tags || []).some(t => want.has(t)));
-  const pickList = [[pick1(match.length ? match : hand), Math.random() < .7 ? 'F' : 'B']];
+  const first = pick1(match.length ? match : hand), isBk = /book/.test(first) && !/bookshelf/.test(first);
+  const pickList = [[first, isBk ? 'B' : Math.random() < .7 ? 'F' : 'B']];
   const out = [];
   for (const [id, at] of pickList) { const im = await propImg(id); if (!im) continue; const q = mkProp(id, im, at === 'free' ? undefined : at); if (q.at === 'free' && !holdable(id) && Math.random() < .5 && (PM[id] || {}).role !== 'halo') q.x = -q.x; out.push(q); }
   props = out; selP = -1; if (String(sel)[0] === 'P') sel = 'H';
