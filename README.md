@@ -25,3 +25,4 @@ Start with `docs/COMPOSITION_RULES.md` (the full rules), then `docs/DATA_FORMATS
 | `rig/` | cutting and styling scripts (`cut.py` alpha-component cutter, `stylize.py` ink/skin/fabric restyle) |
 | `tools/assemble.py` | headless assembler |
 | `docs/` | rules and data formats |
+| `examples/` | sample output of `assemble.py random` |
