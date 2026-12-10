@@ -81,7 +81,7 @@ h2{font-size:20px;margin:18px 0 8px}
     <h2>Руки</h2>
     <p class="hint">Руки есть всегда: ближняя перед телом, дальняя за ним, цвет рукава берётся с одежды. Дальняя повторяет позу ближней, пока не переключишь «Правлю: дальнюю руку». Выбери позу, при необходимости переключи «Двигаю: руку» и поправь положение, поворот и размер.</p>
     <div class="grid" id="arms"></div>
-    <div class="btns"><button class="btn" id="tgt">Правлю: ближнюю руку</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
+    <div class="btns"><button class="btn" id="tgt">Правлю: ближнюю руку</button><button class="btn" id="pside">Какая рука?</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
     <div class="row"><label for="pr">Поворот</label><input type="range" id="pr" min="-90" max="90" step="1" value="0"><output id="pr-o">0</output></div>
     <div class="row"><label for="ps">Размер</label><input type="range" id="ps" min="0.6" max="1.5" step="0.01" value="1"><output id="ps-o">1.00</output></div>
     <h2>Тела</h2>
@@ -142,6 +142,8 @@ function tinted(name, im, col) {
 }
 const ARM0 = { id: 'arm2-long-down-a', x: 0.05, y: 0.10, rot: 0, s: 1, front: true, tint: 'auto' };
 const BACK0 = { id: 'arm2-long-down-b', x: -0.42, y: 0.12, rot: 0, s: 1, front: false, tint: 'auto' };
+const armSide = (id, saved) => { const t = (tagFix['a:' + id] || {}).side; if (t !== undefined) return t; return saved ? '' : (/-b$/.test(id) ? 'L' : 'R'); };
+function armBadges() { document.querySelectorAll('#arms button').forEach(x => { const t = (tagFix['a:' + x.dataset.n] || {}).side; badge(x, t === 'R' ? 'П' : t === 'L' ? 'Л' : '?'); x.style.opacity = t ? 1 : .6; }); }
 const twin = id => id.replace(/-a$/, '-b');
 let back = { ...BACK0 }, target = 'F';
 let arm = { ...ARM0 }, moveParts = false, picking = false; const autoCol = {};
@@ -218,11 +220,11 @@ function sync() {
     badge(x, (B.sex === 'f' ? '♀' : B.sex === 'm' ? '♂' : '⚥') + (B.robe ? ' ✝' : '')); });
   const nh = [...document.querySelectorAll('#heads button')].filter(x => !x.hidden).length;
   $('h-empty').hidden = nh > 0;
-  tagLine();
+  tagLine(); armBadges();
 }
 function badge(x, t) { let i = x.querySelector('i'); if (!i) { i = document.createElement('i'); x.append(i); } i.textContent = t; }
 const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('');
-async function fix(k, patch) { tagFix[k] = { ...(tagFix[k] || {}), ...patch }; sync(); if (!db) { say('Метка поменялась только здесь: сохранение недоступно в этом окне.'); return; }
+async function fix(k, patch) { tagFix[k] = { ...(tagFix[k] || {}), ...patch }; sync(); armBadges(); if (!db) { say('Метка поменялась только здесь: сохранение недоступно в этом окне.'); return; }
   try { await db.doc('tags/' + k.replace(':', '_')).set({ key: k, ...tagFix[k], at: Date.now() }); } catch (e) { say('Метка не сохранилась: ' + (e.message || e)); } }
 function tagLine() {
   const B = bt(bodyName), H = ht(headName), w = why(headName, bodyName);
@@ -327,21 +329,22 @@ let menu = null;
 const closeMenu = () => { menu?.remove(); menu = null; };
 document.addEventListener('pointerdown', e => { if (menu && !menu.contains(e.target)) closeMenu(); });
 function openMenu(btn, x, y) {
-  closeMenu(); const n = btn.dataset.n, isHead = btn.closest('#heads'), k = (isHead ? 'h:' : 'b:') + n;
+  closeMenu(); const n = btn.dataset.n, isHead = btn.closest('#heads'), isArm = btn.closest('#arms'), k = (isArm ? 'a:' : isHead ? 'h:' : 'b:') + n;
   menu = document.createElement('div'); menu.className = 'menu';
   const row = (title, opts, cur, key) => { const r = document.createElement('div'); const b = document.createElement('b'); b.textContent = title; const w = document.createElement('div'); w.className = 'r';
     for (const [v, t] of opts) { const bt2 = document.createElement('button'); bt2.textContent = t; bt2.setAttribute('aria-pressed', String(cur) === String(v));
       bt2.onclick = async () => { await fix(k, { [key]: v }); openMenu(btn, x, y); }; w.append(bt2); }
     r.append(b, w); menu.append(r); };
   const hdr = document.createElement('b'); hdr.textContent = n; menu.append(hdr);
-  if (isHead) { const H = ht(n); row('Пол', [['m', 'мужская'], ['f', 'женская'], ['child', 'детская']], H.sex, 'sex'); row('Вид', [[false, 'обычная'], [true, 'гротеск']], H.grot, 'grot'); }
+  if (isArm) row('Какая рука', [['R', 'правая (ближняя)'], ['L', 'левая (дальняя)'], ['', 'не знаю']], armSide(n, true), 'side');
+  else if (isHead) { const H = ht(n); row('Пол', [['m', 'мужская'], ['f', 'женская'], ['child', 'детская']], H.sex, 'sex'); row('Вид', [[false, 'обычная'], [true, 'гротеск']], H.grot, 'grot'); }
   else { const B = bt(n); row('Пол', [['m', 'мужское'], ['f', 'женское'], ['u', 'любое']], B.sex, 'sex'); row('Ряса или облачение', [[true, 'да'], [false, 'нет']], B.robe, 'robe'); }
   document.body.append(menu);
   const r = menu.getBoundingClientRect(); menu.style.left = Math.min(x, innerWidth - r.width - 8) + 'px'; menu.style.top = Math.min(y, innerHeight - r.height - 8) + 'px';
 }
-['heads', 'bodies'].forEach(id => $(id).addEventListener('contextmenu', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); openMenu(b, e.clientX, e.clientY); }));
+['heads', 'bodies', 'arms'].forEach(id => $(id).addEventListener('contextmenu', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); openMenu(b, e.clientX, e.clientY); }));
 // касание двумя пальцами по картинке
-['heads', 'bodies'].forEach(id => $(id).addEventListener('touchstart', e => { if (e.touches.length !== 2) return; const b = e.target.closest('button'); if (!b) return; e.preventDefault();
+['heads', 'bodies', 'arms'].forEach(id => $(id).addEventListener('touchstart', e => { if (e.touches.length !== 2) return; const b = e.target.closest('button'); if (!b) return; e.preventDefault();
   const t = e.touches[0]; openMenu(b, t.clientX, t.clientY); }, { passive: false }));
 $('allh').onclick = () => { showAll = !showAll; $('allh').setAttribute('aria-pressed', showAll); sync(); };
 
@@ -359,12 +362,14 @@ function syncPart() {
   $('tgt').textContent = target === 'F' ? 'Правлю: ближнюю руку' : 'Правлю: дальнюю руку';
   document.querySelectorAll('#arms button').forEach(b => b.setAttribute('aria-pressed', !!T() && b.dataset.n === T().id));
   const A = T(); $('pr').value = A?.rot || 0; $('pr-o').textContent = A?.rot || 0; $('ps').value = A?.s || 1; $('ps-o').textContent = (+(A?.s || 1)).toFixed(2);
+  $('pside').textContent = A ? 'Это ' + ({ R: 'правая рука', L: 'левая рука' }[(tagFix['a:' + A.id] || {}).side] || 'рука: ?') : 'Какая рука?';
   $('pfront').textContent = A && !A.front ? 'Перед телом' : 'За телом'; $('pnone').textContent = A ? 'Убрать эту руку' : 'Вернуть руку';
 }
 $('arms').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.n;
   if (target === 'F') { arm = { ...(arm || ARM0), id: n }; if (back && ARMS[twin(n)]) back = { ...back, id: twin(n) }; }   // дальняя рука следует за позой
   else back = { ...(back || BACK0), id: n };
   syncPart(); draw(); };
+$('pside').onclick = () => { const A = T(); if (!A) return; const c = (tagFix['a:' + A.id] || {}).side; fix('a:' + A.id, { side: c === 'R' ? 'L' : c === 'L' ? '' : 'R' }).then(syncPart); };
 $('tgt').onclick = () => { target = target === 'F' ? 'B' : 'F'; sel = target; syncPart(); draw(); };
 $('pick').onclick = () => { picking = !picking; $('pick').setAttribute('aria-pressed', picking); if (picking) say('Нажми на одежду, чтобы взять её цвет для рукава.'); };
 $('pauto').onclick = () => { if (T()) { T().tint = 'auto'; draw(); } };
