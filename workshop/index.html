@@ -70,7 +70,7 @@ details{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}summary
     <p class="status" id="status" role="status"></p>
   </div>
   <div class="side">
-    <div class="btns top"><button class="btn main" id="save">Сохранить</button><button class="btn" id="rand">Случайная пара</button><button class="btn" id="zoom" aria-pressed="false">Крупно</button></div>
+    <div class="btns top"><button class="btn main" id="save">Сохранить</button><button class="btn" id="rand">Случайная пара с предметами</button><button class="btn" id="series">Серия из 20</button><button class="btn main" id="savenext" hidden>Сохранить и дальше</button><button class="btn" id="nextS" hidden>Пропустить</button><button class="btn" id="zoom" aria-pressed="false">Крупно</button></div>
     <h2>Предметы</h2>
     <p class="hint">Нажми предмет — он встанет на фигуру. Тащи его пальцем. Двумя пальцами: щипок меняет размер, поворот пальцев крутит. Мышью: кружок над предметом крутит, уголок снизу меняет размер, колесо тоже меняет размер.</p>
     <div class="filters"><select id="f-pg"><option value="">все группы</option><option value="hand">в руку</option><option value="env">окружение</option><option value="interior">интерьер</option></select>
@@ -221,19 +221,47 @@ function propDef(id) {
   const cat = (PI[id] || {}).cat, c = all().flatMap(f => (f.props || []).filter(q => (PI[q.id] || {}).cat === cat));
   return c.length >= 3 ? { s: +med(c.map(q => q.s)).toFixed(3) } : null;
 }
-async function addProp(id) {
-  const m = PM[id] || {}, im = await propImg(id); if (!im) return;
-  const b = BODY[bodyName], H = b.H, hold = holdable(id), d = propDef(id);
+function mkProp(id, im, at) {
+  const m = PM[id] || {}, b = BODY[bodyName], H = b.H, hold = holdable(id), d = propDef(id);
   let q;
-  if (hold) q = { at: arm ? 'F' : 'B', x: 0, y: 0, s: 1, rot: 0, front: m.front === 1, flip: false };
+  if (hold) q = { at: at || (arm ? 'F' : 'B'), x: 0, y: 0, s: 1, rot: 0, front: m.front === 1, flip: false };
   else if (m.role === 'wings') q = { at: 'free', x: 0, y: +((b.neck[1] + .9 * H - b.h) / H).toFixed(3), s: 1, rot: 0, front: false, flip: false };
   else if (m.role === 'halo') q = { at: 'free', x: +fit.dx.toFixed(3), y: +((b.neck[1] + .3 * H + fit.dy * H - 1.45 * H * fit.scale * .95 - b.h) / H).toFixed(3), s: 1, rot: 0, front: false, flip: false };
   else { const wH = ((m.fh || .3) * 6.8 * im.width / im.height) / 2; q = { at: 'free', x: +(1.2 + wH).toFixed(2), y: 0, s: 1, rot: 0, front: false, flip: false }; }
-  if (d && (d.at === 'free') === !hold) Object.assign(q, d); else if (d && d.s && !d.at) q.s = d.s;
+  if (d && (d.at === 'free') === !hold && (!at || d.at === at)) Object.assign(q, d); else if (d && d.s && !d.at) q.s = d.s;
   if (q.at !== 'free' && !(q.at === 'F' ? arm : back) && hold) q.at = q.at === 'F' ? 'B' : 'F';
-  props.push({ id, ...q }); selP = props.length - 1; sel = 'P' + selP;
+  return { id, ...q };
+}
+async function addProp(id) {
+  const im = await propImg(id); if (!im) return;
+  props.push(mkProp(id, im)); selP = props.length - 1; sel = 'P' + selP;
   if (zoom) { zoom = false; $('zoom').setAttribute('aria-pressed', false); }
   syncProp(); draw();
+}
+// случайные предметы для фигуры: в руку по роли тела, иногда второй в другую руку, фон, у святых нимб
+const pick1 = a => a[Math.random() * a.length | 0];
+async function dropProps() {
+  const role = bt(bodyName).role, want = new Set([role, role === 'holy' ? 'saint' : role === 'clergy' || role === 'monk' ? 'holy' : role]);
+  const ids = Object.keys(PM), hand = ids.filter(holdable), match = hand.filter(i => (PM[i].tags || []).some(t => want.has(t)));
+  const bgRole = new Set(['tree', 'building', 'animal', 'plant', 'furniture', 'seat', 'feature', 'bird', 'hill']), bg = ids.filter(i => PM[i].group !== 'hand' && bgRole.has(PM[i].role));
+  const pickList = [], side = Math.random() < .7 ? 'F' : 'B';
+  pickList.push([pick1(match.length ? match : hand), side]);
+  if (Math.random() < .45) { const sm = hand.filter(i => PM[i].role === 'small' && i !== pickList[0][0]); if (sm.length) pickList.push([pick1(sm), side === 'F' ? 'B' : 'F']); }
+  if (Math.random() < .6 && bg.length) pickList.push([pick1(bg), 'free']);
+  if ((role === 'holy' || role === 'clergy') && Math.random() < .25) pickList.push(['liturgy-passion/halo', 'free']);
+  const out = [];
+  for (const [id, at] of pickList) { const im = await propImg(id); if (!im) continue; const q = mkProp(id, im, at === 'free' ? undefined : at); if (q.at === 'free' && !holdable(id) && Math.random() < .5 && (PM[id] || {}).role !== 'halo') q.x = -q.x; out.push(q); }
+  props = out; selP = -1; if (String(sel)[0] === 'P') sel = 'H';
+  if (zoom) { zoom = false; $('zoom').setAttribute('aria-pressed', false); }
+  syncProp(); draw();
+}
+// серия: 20 случайных несохранённых пар с предметами, листаются кнопкой «Сохранить и дальше»
+let series = [], si = -1;
+function randPair() { for (let t = 0; t < 80; t++) { const b = idx.bodies[Math.random() * idx.bodies.length | 0], ok = idx.heads.filter(h => !why(h, b) && !fits[h + '__' + b]); if (ok.length) return [pick1(ok), b]; } return null; }
+async function goSeries(i) {
+  if (i >= series.length) { series = []; si = -1; ['savenext', 'nextS'].forEach(id => $(id).hidden = true); say('Серия закончена.'); return; }
+  si = i; [headName, bodyName] = series[i]; load(); if (!fits[key()]) await dropProps();
+  ['savenext', 'nextS'].forEach(id => $(id).hidden = false); $('nextS').textContent = `Пропустить (${i + 1} из ${series.length})`; say(`Серия: ${i + 1} из ${series.length}`);
 }
 function reattach(q, to) {
   if (!cur) return; const b = cur.b, a = anchorOf(q, b, cur.hands), base = to === 'free' ? { x: b.neck[0], y: b.h } : cur.hands[to];
@@ -487,10 +515,10 @@ $('hr').oninput = e => { fit.rot = +e.target.value; sync(); draw(); };
 $('reset').onclick = () => { fit = auto(); sync(); draw(); };
 $('zoom').onclick = () => { zoom = !zoom; $('zoom').setAttribute('aria-pressed', zoom); draw(); };
 $('over').onclick = () => { fit.over = !fit.over; sync(); draw(); };
-$('rand').onclick = () => {
-  for (let t = 0; t < 50; t++) { const b = idx.bodies[Math.random() * idx.bodies.length | 0], ok = idx.heads.filter(h => !why(h, b));
-    if (ok.length) { bodyName = b; headName = ok[Math.random() * ok.length | 0]; break; } }
-  load(); };
+$('rand').onclick = async () => { const r = randPair(); if (r) [headName, bodyName] = r; load(); if (!fits[key()]) await dropProps(); };
+$('series').onclick = () => { series = []; for (let i = 0; i < 20; i++) { const r = randPair(); if (r && !series.some(x => x[0] === r[0] && x[1] === r[1])) series.push(r); } goSeries(0); };
+$('savenext').onclick = async () => { if (await doSave()) goSeries(si + 1); };
+$('nextS').onclick = () => goSeries(si + 1);
 ['f-bs', 'f-br', 'f-hs', 'f-hg'].forEach(id => $(id).onchange = sync);
 let menu = null;
 const closeMenu = () => { menu?.remove(); menu = null; };
@@ -515,12 +543,13 @@ function openMenu(btn, x, y) {
   const t = e.touches[0]; openMenu(b, t.clientX, t.clientY); }, { passive: false }));
 $('allh').onclick = () => { showAll = !showAll; $('allh').setAttribute('aria-pressed', showAll); sync(); };
 
-$('save').onclick = async () => {
-  if (!db) { say('Сохранение недоступно: открой страницу в Claude, войдя в аккаунт.'); return; }
+async function doSave() {
+  if (!db) { say('Сохранение недоступно: открой страницу в Claude, войдя в аккаунт.'); return false; }
   const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, back: back ? { ...back } : null, props: props.map(q => ({ ...q })), at: Date.now() };
-  try { await db.doc('fits/' + key()).set(rec); fits[key()] = rec; marks(); say('Сохранено: ' + headName + ' на ' + bodyName); }
-  catch (e) { say('Не сохранилось: ' + (e.message || e)); }
-};
+  try { await db.doc('fits/' + key()).set(rec); fits[key()] = rec; marks(); say('Сохранено: ' + headName + ' на ' + bodyName); return true; }
+  catch (e) { say('Не сохранилось: ' + (e.message || e)); return false; }
+}
+$('save').onclick = doSave;
 
 $('arms').innerHTML = Object.keys(ARMS).sort().map(n => `<button data-n="${n}" title="${n}"><img loading="lazy" alt="${n}" src="arms/${n}.webp"></button>`).join('');
 const T = () => target === 'F' ? arm : back;
