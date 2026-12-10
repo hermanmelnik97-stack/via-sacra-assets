@@ -446,15 +446,22 @@ let drag = null, sel = 'H';
 const pc = document.createElement('canvas'); pc.width = pc.height = 1; const px = pc.getContext('2d', { willReadFrequently: true });
 function pick(x, y) {
   if (!cur || !cur.parts) return null;
-  // Сначала руки и предметы (даже если голова нарисована поверх них), голова берётся последней и только по плотным пикселям
-  for (const headPass of [false, true]) {
+  // Сначала предметы и руки (даже если голова нарисована поверх), потом голова: только по плотным пикселям.
+  // У предметов и рук допуск под палец: тонкое древко косы тоже ловится, если палец рядом.
+  const hitQ = (q, X, Y, thr) => {
+    const l = q.m.inverse().transformPoint({ x: X, y: Y });
+    if (l.x < q.x || l.y < q.y || l.x > q.x + q.w || l.y > q.y + q.h) return false;
+    px.clearRect(0, 0, 1, 1);
+    px.drawImage(q.src, (l.x - q.x) / q.w * q.src.width | 0, (l.y - q.y) / q.h * q.src.height | 0, 1, 1, 0, 0, 1, 1);
+    return px.getImageData(0, 0, 1, 1).data[3] > thr;
+  };
+  const R = (cv.width / cv.getBoundingClientRect().width) * 14, offs = [[0, 0]];
+  for (let k = 0; k < 8; k++) offs.push([Math.cos(k * Math.PI / 4) * R, Math.sin(k * Math.PI / 4) * R]);
+  for (const [near, headPass] of [[false, false], [true, false], [false, true]]) {
     for (let i = cur.parts.length - 1; i >= 0; i--) {
       const q = cur.parts[i]; if ((q.k === 'H') !== headPass) continue;
-      const l = q.m.inverse().transformPoint({ x, y });
-      if (l.x < q.x || l.y < q.y || l.x > q.x + q.w || l.y > q.y + q.h) continue;
-      px.clearRect(0, 0, 1, 1);
-      px.drawImage(q.src, (l.x - q.x) / q.w * q.src.width | 0, (l.y - q.y) / q.h * q.src.height | 0, 1, 1, 0, 0, 1, 1);
-      if (px.getImageData(0, 0, 1, 1).data[3] > (headPass ? 160 : 24)) return q.k;
+      if (headPass) { if (hitQ(q, x, y, 160)) return q.k; continue; }
+      for (const [dx, dy] of near ? offs.slice(1) : offs.slice(0, 1)) if (hitQ(q, x + dx, y + dy, 24)) return q.k;
     }
   }
   return null;
