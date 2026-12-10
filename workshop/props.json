@@ -1,0 +1,5789 @@
+{
+"saint-symbols/shamrock": {
+"cat": "saint-symbols",
+"name": "shamrock",
+"w": 130,
+"h": 141,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 0
+},
+"saint-symbols/brigid-cross": {
+"cat": "saint-symbols",
+"name": "brigid-cross",
+"w": 147,
+"h": 156,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 1
+},
+"saint-symbols/basket-roses": {
+"cat": "saint-symbols",
+"name": "basket-roses",
+"w": 136,
+"h": 143,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 2
+},
+"saint-symbols/rose": {
+"cat": "saint-symbols",
+"name": "rose",
+"w": 81,
+"h": 168,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 3
+},
+"saint-symbols/crown-of-thorns": {
+"cat": "saint-symbols",
+"name": "crown-of-thorns",
+"w": 159,
+"h": 132,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 4
+},
+"saint-symbols/crucifix-roses": {
+"cat": "saint-symbols",
+"name": "crucifix-roses",
+"w": 129,
+"h": 178,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 5
+},
+"saint-symbols/rose-wreath": {
+"cat": "saint-symbols",
+"name": "rose-wreath",
+"w": 155,
+"h": 126,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 6
+},
+"saint-symbols/flaming-heart-arrow": {
+"cat": "saint-symbols",
+"name": "flaming-heart-arrow",
+"w": 148,
+"h": 177,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 7
+},
+"saint-symbols/ring-jewel": {
+"cat": "saint-symbols",
+"name": "ring-jewel",
+"w": 115,
+"h": 107,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 8
+},
+"saint-symbols/basket-fruit-flowers": {
+"cat": "saint-symbols",
+"name": "basket-fruit-flowers",
+"w": 139,
+"h": 159,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 0,
+"col": 9
+},
+"saint-symbols/stag-cross": {
+"cat": "saint-symbols",
+"name": "stag-cross",
+"w": 115,
+"h": 189,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 0
+},
+"saint-symbols/bucket-pouring": {
+"cat": "saint-symbols",
+"name": "bucket-pouring",
+"w": 137,
+"h": 160,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 1
+},
+"saint-symbols/crossed-candles": {
+"cat": "saint-symbols",
+"name": "crossed-candles",
+"w": 100,
+"h": 168,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 2
+},
+"saint-symbols/windlass": {
+"cat": "saint-symbols",
+"name": "windlass",
+"w": 153,
+"h": 132,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 3
+},
+"saint-symbols/broken-chains": {
+"cat": "saint-symbols",
+"name": "broken-chains",
+"w": 132,
+"h": 125,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 4
+},
+"saint-symbols/deer": {
+"cat": "saint-symbols",
+"name": "deer",
+"w": 126,
+"h": 160,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 5
+},
+"saint-symbols/millstone": {
+"cat": "saint-symbols",
+"name": "millstone",
+"w": 144,
+"h": 113,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 6
+},
+"saint-symbols/comb": {
+"cat": "saint-symbols",
+"name": "comb",
+"w": 132,
+"h": 101,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 7
+},
+"saint-symbols/anchor": {
+"cat": "saint-symbols",
+"name": "anchor",
+"w": 120,
+"h": 163,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 8
+},
+"saint-symbols/plough": {
+"cat": "saint-symbols",
+"name": "plough",
+"w": 154,
+"h": 144,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 1,
+"col": 9
+},
+"saint-symbols/flag-fleur-de-lis": {
+"cat": "saint-symbols",
+"name": "flag-fleur-de-lis",
+"w": 137,
+"h": 172,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 0
+},
+"saint-symbols/banner-red-cross": {
+"cat": "saint-symbols",
+"name": "banner-red-cross",
+"w": 136,
+"h": 166,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 1
+},
+"saint-symbols/shield-red-cross": {
+"cat": "saint-symbols",
+"name": "shield-red-cross",
+"w": 121,
+"h": 149,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 2
+},
+"saint-symbols/fleur-de-lis-sceptre": {
+"cat": "saint-symbols",
+"name": "fleur-de-lis-sceptre",
+"w": 61,
+"h": 200,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 3
+},
+"saint-symbols/crown-of-thorns-2": {
+"cat": "saint-symbols",
+"name": "crown-of-thorns-2",
+"w": 155,
+"h": 126,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 4
+},
+"saint-symbols/axe-in-stump": {
+"cat": "saint-symbols",
+"name": "axe-in-stump",
+"w": 144,
+"h": 172,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 5
+},
+"saint-symbols/shield-eagle": {
+"cat": "saint-symbols",
+"name": "shield-eagle",
+"w": 136,
+"h": 160,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 6
+},
+"saint-symbols/church": {
+"cat": "saint-symbols",
+"name": "church",
+"w": 153,
+"h": 169,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 7
+},
+"saint-symbols/anvil": {
+"cat": "saint-symbols",
+"name": "anvil",
+"w": 149,
+"h": 103,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 8
+},
+"saint-symbols/vase": {
+"cat": "saint-symbols",
+"name": "vase",
+"w": 110,
+"h": 170,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 2,
+"col": 9
+},
+"saint-symbols/crozier": {
+"cat": "saint-symbols",
+"name": "crozier",
+"w": 71,
+"h": 182,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 0
+},
+"saint-symbols/patriarchal-cross": {
+"cat": "saint-symbols",
+"name": "patriarchal-cross",
+"w": 128,
+"h": 188,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 1
+},
+"saint-symbols/medal-saint": {
+"cat": "saint-symbols",
+"name": "medal-saint",
+"w": 131,
+"h": 137,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 2
+},
+"saint-symbols/cord-knot": {
+"cat": "saint-symbols",
+"name": "cord-knot",
+"w": 112,
+"h": 166,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 3
+},
+"saint-symbols/scapular": {
+"cat": "saint-symbols",
+"name": "scapular",
+"w": 121,
+"h": 153,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 4
+},
+"saint-symbols/rosary": {
+"cat": "saint-symbols",
+"name": "rosary",
+"w": 117,
+"h": 177,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 5
+},
+"saint-symbols/ihs-sunburst": {
+"cat": "saint-symbols",
+"name": "ihs-sunburst",
+"w": 154,
+"h": 163,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 6
+},
+"saint-symbols/crucifix-dark": {
+"cat": "saint-symbols",
+"name": "crucifix-dark",
+"w": 107,
+"h": 169,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 7
+},
+"saint-symbols/illuminated-book": {
+"cat": "saint-symbols",
+"name": "illuminated-book",
+"w": 158,
+"h": 143,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 8
+},
+"saint-symbols/skull": {
+"cat": "saint-symbols",
+"name": "skull",
+"w": 117,
+"h": 138,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 3,
+"col": 9
+},
+"saint-symbols/veronica-veil": {
+"cat": "saint-symbols",
+"name": "veronica-veil",
+"w": 155,
+"h": 169,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 0
+},
+"saint-symbols/cross-botonnee": {
+"cat": "saint-symbols",
+"name": "cross-botonnee",
+"w": 131,
+"h": 189,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 1
+},
+"saint-symbols/hammer": {
+"cat": "saint-symbols",
+"name": "hammer",
+"w": 94,
+"h": 171,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 2
+},
+"saint-symbols/basket-bread": {
+"cat": "saint-symbols",
+"name": "basket-bread",
+"w": 153,
+"h": 154,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 3
+},
+"saint-symbols/greyhound": {
+"cat": "saint-symbols",
+"name": "greyhound",
+"w": 158,
+"h": 176,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 4
+},
+"saint-symbols/crab-cross": {
+"cat": "saint-symbols",
+"name": "crab-cross",
+"w": 135,
+"h": 155,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 5
+},
+"saint-symbols/ship": {
+"cat": "saint-symbols",
+"name": "ship",
+"w": 140,
+"h": 187,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 6
+},
+"saint-symbols/money-bag": {
+"cat": "saint-symbols",
+"name": "money-bag",
+"w": 146,
+"h": 162,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 7
+},
+"saint-symbols/reliquary": {
+"cat": "saint-symbols",
+"name": "reliquary",
+"w": 86,
+"h": 201,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 8
+},
+"saint-symbols/crucifix-tall": {
+"cat": "saint-symbols",
+"name": "crucifix-tall",
+"w": 94,
+"h": 201,
+"sheet": "kit/props-src/saint-symbols.png",
+"row": 4,
+"col": 9
+},
+"birds-beasts/dove": {
+"cat": "birds-beasts",
+"name": "dove",
+"w": 183,
+"h": 148,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 0
+},
+"birds-beasts/crow": {
+"cat": "birds-beasts",
+"name": "crow",
+"w": 166,
+"h": 151,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 1
+},
+"birds-beasts/raven": {
+"cat": "birds-beasts",
+"name": "raven",
+"w": 181,
+"h": 139,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 2
+},
+"birds-beasts/sparrow": {
+"cat": "birds-beasts",
+"name": "sparrow",
+"w": 143,
+"h": 121,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 3
+},
+"birds-beasts/swallow": {
+"cat": "birds-beasts",
+"name": "swallow",
+"w": 186,
+"h": 146,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 4
+},
+"birds-beasts/owl": {
+"cat": "birds-beasts",
+"name": "owl",
+"w": 101,
+"h": 166,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 5
+},
+"birds-beasts/eagle": {
+"cat": "birds-beasts",
+"name": "eagle",
+"w": 144,
+"h": 174,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 6
+},
+"birds-beasts/bird-flying-blue": {
+"cat": "birds-beasts",
+"name": "bird-flying-blue",
+"w": 175,
+"h": 164,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 7
+},
+"birds-beasts/bird-flying-red": {
+"cat": "birds-beasts",
+"name": "bird-flying-red",
+"w": 136,
+"h": 152,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 8
+},
+"birds-beasts/bird-flying-dark": {
+"cat": "birds-beasts",
+"name": "bird-flying-dark",
+"w": 140,
+"h": 147,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 0,
+"col": 9
+},
+"birds-beasts/rooster": {
+"cat": "birds-beasts",
+"name": "rooster",
+"w": 142,
+"h": 186,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 0
+},
+"birds-beasts/hen": {
+"cat": "birds-beasts",
+"name": "hen",
+"w": 151,
+"h": 162,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 1
+},
+"birds-beasts/chick": {
+"cat": "birds-beasts",
+"name": "chick",
+"w": 108,
+"h": 124,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 2
+},
+"birds-beasts/duck": {
+"cat": "birds-beasts",
+"name": "duck",
+"w": 149,
+"h": 152,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 3
+},
+"birds-beasts/goose": {
+"cat": "birds-beasts",
+"name": "goose",
+"w": 155,
+"h": 179,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 4
+},
+"birds-beasts/swan": {
+"cat": "birds-beasts",
+"name": "swan",
+"w": 160,
+"h": 165,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 5
+},
+"birds-beasts/peacock": {
+"cat": "birds-beasts",
+"name": "peacock",
+"w": 160,
+"h": 172,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 6
+},
+"birds-beasts/pelican": {
+"cat": "birds-beasts",
+"name": "pelican",
+"w": 164,
+"h": 176,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 7
+},
+"birds-beasts/heron": {
+"cat": "birds-beasts",
+"name": "heron",
+"w": 139,
+"h": 163,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 8
+},
+"birds-beasts/stork": {
+"cat": "birds-beasts",
+"name": "stork",
+"w": 129,
+"h": 177,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 1,
+"col": 9
+},
+"birds-beasts/fish": {
+"cat": "birds-beasts",
+"name": "fish",
+"w": 162,
+"h": 102,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 0
+},
+"birds-beasts/dolphin": {
+"cat": "birds-beasts",
+"name": "dolphin",
+"w": 178,
+"h": 146,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 1
+},
+"birds-beasts/whale": {
+"cat": "birds-beasts",
+"name": "whale",
+"w": 219,
+"h": 142,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 2
+},
+"birds-beasts/sea-monster": {
+"cat": "birds-beasts",
+"name": "sea-monster",
+"w": 164,
+"h": 140,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 3
+},
+"birds-beasts/eel": {
+"cat": "birds-beasts",
+"name": "eel",
+"w": 129,
+"h": 136,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 4
+},
+"birds-beasts/fish-2": {
+"cat": "birds-beasts",
+"name": "fish-2",
+"w": 138,
+"h": 109,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 5
+},
+"birds-beasts/tuna": {
+"cat": "birds-beasts",
+"name": "tuna",
+"w": 175,
+"h": 71,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 6
+},
+"birds-beasts/sea-horse": {
+"cat": "birds-beasts",
+"name": "sea-horse",
+"w": 138,
+"h": 168,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 7
+},
+"birds-beasts/merman": {
+"cat": "birds-beasts",
+"name": "merman",
+"w": 159,
+"h": 146,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 8
+},
+"birds-beasts/sea-serpent": {
+"cat": "birds-beasts",
+"name": "sea-serpent",
+"w": 114,
+"h": 155,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 2,
+"col": 9
+},
+"birds-beasts/snake-green": {
+"cat": "birds-beasts",
+"name": "snake-green",
+"w": 122,
+"h": 163,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 0
+},
+"birds-beasts/snake-spotted": {
+"cat": "birds-beasts",
+"name": "snake-spotted",
+"w": 166,
+"h": 123,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 1
+},
+"birds-beasts/lizard": {
+"cat": "birds-beasts",
+"name": "lizard",
+"w": 171,
+"h": 158,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 2
+},
+"birds-beasts/frog": {
+"cat": "birds-beasts",
+"name": "frog",
+"w": 134,
+"h": 125,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 3
+},
+"birds-beasts/tortoise": {
+"cat": "birds-beasts",
+"name": "tortoise",
+"w": 188,
+"h": 117,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 4
+},
+"birds-beasts/scorpion": {
+"cat": "birds-beasts",
+"name": "scorpion",
+"w": 146,
+"h": 143,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 5
+},
+"birds-beasts/grasshopper": {
+"cat": "birds-beasts",
+"name": "grasshopper",
+"w": 161,
+"h": 131,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 6
+},
+"birds-beasts/bee": {
+"cat": "birds-beasts",
+"name": "bee",
+"w": 142,
+"h": 124,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 7
+},
+"birds-beasts/ladybird": {
+"cat": "birds-beasts",
+"name": "ladybird",
+"w": 111,
+"h": 126,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 8
+},
+"birds-beasts/dragonfly": {
+"cat": "birds-beasts",
+"name": "dragonfly",
+"w": 144,
+"h": 140,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 3,
+"col": 9
+},
+"birds-beasts/dragon": {
+"cat": "birds-beasts",
+"name": "dragon",
+"w": 163,
+"h": 185,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 0
+},
+"birds-beasts/griffin": {
+"cat": "birds-beasts",
+"name": "griffin",
+"w": 152,
+"h": 198,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 1
+},
+"birds-beasts/unicorn": {
+"cat": "birds-beasts",
+"name": "unicorn",
+"w": 161,
+"h": 201,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 2
+},
+"birds-beasts/cockatrice": {
+"cat": "birds-beasts",
+"name": "cockatrice",
+"w": 142,
+"h": 184,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 3
+},
+"birds-beasts/winged-lion": {
+"cat": "birds-beasts",
+"name": "winged-lion",
+"w": 177,
+"h": 192,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 4
+},
+"birds-beasts/winged-beast": {
+"cat": "birds-beasts",
+"name": "winged-beast",
+"w": 139,
+"h": 179,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 5
+},
+"birds-beasts/pegasus": {
+"cat": "birds-beasts",
+"name": "pegasus",
+"w": 145,
+"h": 202,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 6
+},
+"birds-beasts/sphinx": {
+"cat": "birds-beasts",
+"name": "sphinx",
+"w": 147,
+"h": 181,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 7
+},
+"birds-beasts/wyvern": {
+"cat": "birds-beasts",
+"name": "wyvern",
+"w": 147,
+"h": 187,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 8
+},
+"birds-beasts/griffin-white": {
+"cat": "birds-beasts",
+"name": "griffin-white",
+"w": 111,
+"h": 170,
+"sheet": "kit/props-src/birds-beasts.png",
+"row": 4,
+"col": 9
+},
+"animals/horse-white-caparison": {
+"cat": "animals",
+"name": "horse-white-caparison",
+"w": 193,
+"h": 197,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 0
+},
+"animals/horse-red": {
+"cat": "animals",
+"name": "horse-red",
+"w": 182,
+"h": 189,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 1
+},
+"animals/donkey-blue": {
+"cat": "animals",
+"name": "donkey-blue",
+"w": 167,
+"h": 188,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 2
+},
+"animals/donkey-cream": {
+"cat": "animals",
+"name": "donkey-cream",
+"w": 171,
+"h": 186,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 3
+},
+"animals/horse-red-caparison": {
+"cat": "animals",
+"name": "horse-red-caparison",
+"w": 162,
+"h": 201,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 4
+},
+"animals/horse-brown": {
+"cat": "animals",
+"name": "horse-brown",
+"w": 162,
+"h": 189,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 5
+},
+"animals/horse-cream-saddle": {
+"cat": "animals",
+"name": "horse-cream-saddle",
+"w": 167,
+"h": 195,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 6
+},
+"animals/horse-blue-caparison": {
+"cat": "animals",
+"name": "horse-blue-caparison",
+"w": 162,
+"h": 188,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 7
+},
+"animals/mule-brown": {
+"cat": "animals",
+"name": "mule-brown",
+"w": 180,
+"h": 178,
+"sheet": "kit/props-src/animals.png",
+"row": 0,
+"col": 8
+},
+"animals/sheep": {
+"cat": "animals",
+"name": "sheep",
+"w": 169,
+"h": 157,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 0
+},
+"animals/ram": {
+"cat": "animals",
+"name": "ram",
+"w": 160,
+"h": 149,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 1
+},
+"animals/lamb": {
+"cat": "animals",
+"name": "lamb",
+"w": 117,
+"h": 109,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 2
+},
+"animals/sheep-2": {
+"cat": "animals",
+"name": "sheep-2",
+"w": 149,
+"h": 130,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 3
+},
+"animals/goat-blue": {
+"cat": "animals",
+"name": "goat-blue",
+"w": 141,
+"h": 148,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 4
+},
+"animals/goat-white": {
+"cat": "animals",
+"name": "goat-white",
+"w": 153,
+"h": 162,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 5
+},
+"animals/ram-orange": {
+"cat": "animals",
+"name": "ram-orange",
+"w": 146,
+"h": 155,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 6
+},
+"animals/sheep-3": {
+"cat": "animals",
+"name": "sheep-3",
+"w": 145,
+"h": 137,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 7
+},
+"animals/goat-black": {
+"cat": "animals",
+"name": "goat-black",
+"w": 203,
+"h": 163,
+"sheet": "kit/props-src/animals.png",
+"row": 1,
+"col": 8
+},
+"animals/ox-red": {
+"cat": "animals",
+"name": "ox-red",
+"w": 171,
+"h": 161,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 0
+},
+"animals/ox-blue": {
+"cat": "animals",
+"name": "ox-blue",
+"w": 170,
+"h": 141,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 1
+},
+"animals/calf": {
+"cat": "animals",
+"name": "calf",
+"w": 156,
+"h": 161,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 2
+},
+"animals/cow-brown": {
+"cat": "animals",
+"name": "cow-brown",
+"w": 149,
+"h": 145,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 3
+},
+"animals/ox-blue-2": {
+"cat": "animals",
+"name": "ox-blue-2",
+"w": 143,
+"h": 146,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 4
+},
+"animals/bull-curled-horns": {
+"cat": "animals",
+"name": "bull-curled-horns",
+"w": 159,
+"h": 150,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 5
+},
+"animals/cow-spotted": {
+"cat": "animals",
+"name": "cow-spotted",
+"w": 151,
+"h": 144,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 6
+},
+"animals/bull-black": {
+"cat": "animals",
+"name": "bull-black",
+"w": 157,
+"h": 153,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 7
+},
+"animals/boar": {
+"cat": "animals",
+"name": "boar",
+"w": 205,
+"h": 133,
+"sheet": "kit/props-src/animals.png",
+"row": 2,
+"col": 8
+},
+"animals/dog-yellow": {
+"cat": "animals",
+"name": "dog-yellow",
+"w": 172,
+"h": 162,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 0
+},
+"animals/wolf-grey": {
+"cat": "animals",
+"name": "wolf-grey",
+"w": 179,
+"h": 166,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 1
+},
+"animals/fox": {
+"cat": "animals",
+"name": "fox",
+"w": 177,
+"h": 152,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 2
+},
+"animals/wolf-blue": {
+"cat": "animals",
+"name": "wolf-blue",
+"w": 158,
+"h": 162,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 3
+},
+"animals/cat-cream": {
+"cat": "animals",
+"name": "cat-cream",
+"w": 132,
+"h": 158,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 4
+},
+"animals/cat-black": {
+"cat": "animals",
+"name": "cat-black",
+"w": 149,
+"h": 155,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 5
+},
+"animals/rabbit-white": {
+"cat": "animals",
+"name": "rabbit-white",
+"w": 151,
+"h": 152,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 6
+},
+"animals/hare-brown": {
+"cat": "animals",
+"name": "hare-brown",
+"w": 167,
+"h": 148,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 7
+},
+"animals/rabbit-grey": {
+"cat": "animals",
+"name": "rabbit-grey",
+"w": 92,
+"h": 143,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 8
+},
+"animals/hare-leaping": {
+"cat": "animals",
+"name": "hare-leaping",
+"w": 119,
+"h": 134,
+"sheet": "kit/props-src/animals.png",
+"row": 3,
+"col": 9
+},
+"animals/lion": {
+"cat": "animals",
+"name": "lion",
+"w": 220,
+"h": 201,
+"sheet": "kit/props-src/animals.png",
+"row": 4,
+"col": 0
+},
+"animals/bear": {
+"cat": "animals",
+"name": "bear",
+"w": 220,
+"h": 179,
+"sheet": "kit/props-src/animals.png",
+"row": 4,
+"col": 1
+},
+"animals/doe": {
+"cat": "animals",
+"name": "doe",
+"w": 196,
+"h": 195,
+"sheet": "kit/props-src/animals.png",
+"row": 4,
+"col": 2
+},
+"animals/stag": {
+"cat": "animals",
+"name": "stag",
+"w": 184,
+"h": 208,
+"sheet": "kit/props-src/animals.png",
+"row": 4,
+"col": 3
+},
+"animals/fawn-lying": {
+"cat": "animals",
+"name": "fawn-lying",
+"w": 164,
+"h": 136,
+"sheet": "kit/props-src/animals.png",
+"row": 4,
+"col": 4
+},
+"animals/camel": {
+"cat": "animals",
+"name": "camel",
+"w": 217,
+"h": 203,
+"sheet": "kit/props-src/animals.png",
+"row": 4,
+"col": 5
+},
+"animals/elephant": {
+"cat": "animals",
+"name": "elephant",
+"w": 309,
+"h": 197,
+"sheet": "kit/props-src/animals.png",
+"row": 4,
+"col": 6
+},
+"wings/wing-spread-a-white": {
+"cat": "wings",
+"name": "wing-spread-a-white",
+"w": 203,
+"h": 212,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 0
+},
+"wings/wing-spread-a-cream": {
+"cat": "wings",
+"name": "wing-spread-a-cream",
+"w": 182,
+"h": 203,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 1
+},
+"wings/wing-spread-a-gold": {
+"cat": "wings",
+"name": "wing-spread-a-gold",
+"w": 185,
+"h": 205,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 2
+},
+"wings/wing-spread-a-red": {
+"cat": "wings",
+"name": "wing-spread-a-red",
+"w": 175,
+"h": 211,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 3
+},
+"wings/wing-spread-a-blue": {
+"cat": "wings",
+"name": "wing-spread-a-blue",
+"w": 175,
+"h": 203,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 4
+},
+"wings/wing-spread-a-green-multi": {
+"cat": "wings",
+"name": "wing-spread-a-green-multi",
+"w": 172,
+"h": 208,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 5
+},
+"wings/wing-spread-a-gold-blue": {
+"cat": "wings",
+"name": "wing-spread-a-gold-blue",
+"w": 181,
+"h": 211,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 6
+},
+"wings/wing-spread-a-ivory": {
+"cat": "wings",
+"name": "wing-spread-a-ivory",
+"w": 137,
+"h": 186,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 7
+},
+"wings/wing-spread-a-black": {
+"cat": "wings",
+"name": "wing-spread-a-black",
+"w": 151,
+"h": 202,
+"sheet": "kit/props-src/wings.png",
+"row": 0,
+"col": 8
+},
+"wings/wing-spread-b-white": {
+"cat": "wings",
+"name": "wing-spread-b-white",
+"w": 184,
+"h": 194,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 0
+},
+"wings/wing-spread-b-cream": {
+"cat": "wings",
+"name": "wing-spread-b-cream",
+"w": 174,
+"h": 192,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 1
+},
+"wings/wing-spread-b-gold": {
+"cat": "wings",
+"name": "wing-spread-b-gold",
+"w": 174,
+"h": 192,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 2
+},
+"wings/wing-spread-b-red": {
+"cat": "wings",
+"name": "wing-spread-b-red",
+"w": 174,
+"h": 196,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 3
+},
+"wings/wing-spread-b-blue": {
+"cat": "wings",
+"name": "wing-spread-b-blue",
+"w": 175,
+"h": 203,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 4
+},
+"wings/wing-spread-b-green-multi": {
+"cat": "wings",
+"name": "wing-spread-b-green-multi",
+"w": 177,
+"h": 213,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 5
+},
+"wings/wing-spread-b-gold-blue": {
+"cat": "wings",
+"name": "wing-spread-b-gold-blue",
+"w": 157,
+"h": 222,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 6
+},
+"wings/wing-spread-b-ivory": {
+"cat": "wings",
+"name": "wing-spread-b-ivory",
+"w": 147,
+"h": 186,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 7
+},
+"wings/wing-spread-b-black": {
+"cat": "wings",
+"name": "wing-spread-b-black",
+"w": 120,
+"h": 187,
+"sheet": "kit/props-src/wings.png",
+"row": 1,
+"col": 8
+},
+"wings/wing-folded-a-white": {
+"cat": "wings",
+"name": "wing-folded-a-white",
+"w": 135,
+"h": 247,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 0
+},
+"wings/wing-folded-a-cream": {
+"cat": "wings",
+"name": "wing-folded-a-cream",
+"w": 140,
+"h": 249,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 1
+},
+"wings/wing-folded-a-gold": {
+"cat": "wings",
+"name": "wing-folded-a-gold",
+"w": 142,
+"h": 243,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 2
+},
+"wings/wing-folded-a-red": {
+"cat": "wings",
+"name": "wing-folded-a-red",
+"w": 138,
+"h": 233,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 3
+},
+"wings/wing-folded-a-blue": {
+"cat": "wings",
+"name": "wing-folded-a-blue",
+"w": 139,
+"h": 235,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 4
+},
+"wings/wing-folded-a-green-multi": {
+"cat": "wings",
+"name": "wing-folded-a-green-multi",
+"w": 143,
+"h": 238,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 5
+},
+"wings/wing-folded-a-gold-blue": {
+"cat": "wings",
+"name": "wing-folded-a-gold-blue",
+"w": 154,
+"h": 244,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 6
+},
+"wings/wing-folded-a-ivory": {
+"cat": "wings",
+"name": "wing-folded-a-ivory",
+"w": 110,
+"h": 216,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 7
+},
+"wings/wing-folded-a-black": {
+"cat": "wings",
+"name": "wing-folded-a-black",
+"w": 123,
+"h": 237,
+"sheet": "kit/props-src/wings.png",
+"row": 2,
+"col": 8
+},
+"wings/wing-folded-b-white": {
+"cat": "wings",
+"name": "wing-folded-b-white",
+"w": 166,
+"h": 241,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 0
+},
+"wings/wing-folded-b-cream": {
+"cat": "wings",
+"name": "wing-folded-b-cream",
+"w": 146,
+"h": 244,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 1
+},
+"wings/wing-folded-b-gold": {
+"cat": "wings",
+"name": "wing-folded-b-gold",
+"w": 132,
+"h": 247,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 2
+},
+"wings/wing-folded-b-red": {
+"cat": "wings",
+"name": "wing-folded-b-red",
+"w": 133,
+"h": 246,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 3
+},
+"wings/wing-folded-b-blue": {
+"cat": "wings",
+"name": "wing-folded-b-blue",
+"w": 147,
+"h": 247,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 4
+},
+"wings/wing-folded-b-green-multi": {
+"cat": "wings",
+"name": "wing-folded-b-green-multi",
+"w": 131,
+"h": 247,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 5
+},
+"wings/wing-folded-b-gold-blue": {
+"cat": "wings",
+"name": "wing-folded-b-gold-blue",
+"w": 130,
+"h": 252,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 6
+},
+"wings/wing-folded-b-ivory": {
+"cat": "wings",
+"name": "wing-folded-b-ivory",
+"w": 115,
+"h": 229,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 7
+},
+"wings/wing-folded-b-black": {
+"cat": "wings",
+"name": "wing-folded-b-black",
+"w": 134,
+"h": 244,
+"sheet": "kit/props-src/wings.png",
+"row": 3,
+"col": 8
+},
+"liturgy-passion/cross": {
+"cat": "liturgy-passion",
+"name": "cross",
+"w": 124,
+"h": 181,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 0
+},
+"liturgy-passion/crucifix": {
+"cat": "liturgy-passion",
+"name": "crucifix",
+"w": 135,
+"h": 191,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 1
+},
+"liturgy-passion/orthodox-cross": {
+"cat": "liturgy-passion",
+"name": "orthodox-cross",
+"w": 108,
+"h": 190,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 2
+},
+"liturgy-passion/processional-cross": {
+"cat": "liturgy-passion",
+"name": "processional-cross",
+"w": 114,
+"h": 202,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 3
+},
+"liturgy-passion/rosary": {
+"cat": "liturgy-passion",
+"name": "rosary",
+"w": 128,
+"h": 198,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 4
+},
+"liturgy-passion/chalice": {
+"cat": "liturgy-passion",
+"name": "chalice",
+"w": 94,
+"h": 183,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 5
+},
+"liturgy-passion/bowl": {
+"cat": "liturgy-passion",
+"name": "bowl",
+"w": 146,
+"h": 94,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 6
+},
+"liturgy-passion/monstrance": {
+"cat": "liturgy-passion",
+"name": "monstrance",
+"w": 126,
+"h": 210,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 7
+},
+"liturgy-passion/censer": {
+"cat": "liturgy-passion",
+"name": "censer",
+"w": 79,
+"h": 201,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 8
+},
+"liturgy-passion/ciborium": {
+"cat": "liturgy-passion",
+"name": "ciborium",
+"w": 113,
+"h": 203,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 0,
+"col": 9
+},
+"liturgy-passion/crown-of-thorns": {
+"cat": "liturgy-passion",
+"name": "crown-of-thorns",
+"w": 152,
+"h": 125,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 0
+},
+"liturgy-passion/nails": {
+"cat": "liturgy-passion",
+"name": "nails",
+"w": 131,
+"h": 132,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 1
+},
+"liturgy-passion/hammer": {
+"cat": "liturgy-passion",
+"name": "hammer",
+"w": 90,
+"h": 159,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 2
+},
+"liturgy-passion/spear": {
+"cat": "liturgy-passion",
+"name": "spear",
+"w": 81,
+"h": 191,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 3
+},
+"liturgy-passion/sponge-on-reed": {
+"cat": "liturgy-passion",
+"name": "sponge-on-reed",
+"w": 97,
+"h": 177,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 4
+},
+"liturgy-passion/veronica-veil": {
+"cat": "liturgy-passion",
+"name": "veronica-veil",
+"w": 131,
+"h": 162,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 5
+},
+"liturgy-passion/veronica-veil-framed": {
+"cat": "liturgy-passion",
+"name": "veronica-veil-framed",
+"w": 138,
+"h": 161,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 6
+},
+"liturgy-passion/thirty-silver": {
+"cat": "liturgy-passion",
+"name": "thirty-silver",
+"w": 145,
+"h": 94,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 7
+},
+"liturgy-passion/rooster": {
+"cat": "liturgy-passion",
+"name": "rooster",
+"w": 138,
+"h": 159,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 8
+},
+"liturgy-passion/purple-robe": {
+"cat": "liturgy-passion",
+"name": "purple-robe",
+"w": 120,
+"h": 159,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 1,
+"col": 9
+},
+"liturgy-passion/tablets-of-law": {
+"cat": "liturgy-passion",
+"name": "tablets-of-law",
+"w": 144,
+"h": 148,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 0
+},
+"liturgy-passion/ark-of-covenant": {
+"cat": "liturgy-passion",
+"name": "ark-of-covenant",
+"w": 151,
+"h": 153,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 1
+},
+"liturgy-passion/burning-bush": {
+"cat": "liturgy-passion",
+"name": "burning-bush",
+"w": 118,
+"h": 162,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 2
+},
+"liturgy-passion/bronze-serpent": {
+"cat": "liturgy-passion",
+"name": "bronze-serpent",
+"w": 77,
+"h": 169,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 3
+},
+"liturgy-passion/shofar": {
+"cat": "liturgy-passion",
+"name": "shofar",
+"w": 129,
+"h": 107,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 4
+},
+"liturgy-passion/golden-calf": {
+"cat": "liturgy-passion",
+"name": "golden-calf",
+"w": 149,
+"h": 123,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 5
+},
+"liturgy-passion/sling": {
+"cat": "liturgy-passion",
+"name": "sling",
+"w": 139,
+"h": 137,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 6
+},
+"liturgy-passion/stone": {
+"cat": "liturgy-passion",
+"name": "stone",
+"w": 144,
+"h": 105,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 7
+},
+"liturgy-passion/basket-loaves": {
+"cat": "liturgy-passion",
+"name": "basket-loaves",
+"w": 138,
+"h": 137,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 8
+},
+"liturgy-passion/incense-altar": {
+"cat": "liturgy-passion",
+"name": "incense-altar",
+"w": 85,
+"h": 160,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 2,
+"col": 9
+},
+"liturgy-passion/keys-crossed": {
+"cat": "liturgy-passion",
+"name": "keys-crossed",
+"w": 139,
+"h": 147,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 0
+},
+"liturgy-passion/sword": {
+"cat": "liturgy-passion",
+"name": "sword",
+"w": 83,
+"h": 187,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 1
+},
+"liturgy-passion/scallop-shell": {
+"cat": "liturgy-passion",
+"name": "scallop-shell",
+"w": 154,
+"h": 138,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 2
+},
+"liturgy-passion/staff": {
+"cat": "liturgy-passion",
+"name": "staff",
+"w": 65,
+"h": 195,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 3
+},
+"liturgy-passion/crozier": {
+"cat": "liturgy-passion",
+"name": "crozier",
+"w": 114,
+"h": 194,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 4
+},
+"liturgy-passion/papal-tiara": {
+"cat": "liturgy-passion",
+"name": "papal-tiara",
+"w": 113,
+"h": 184,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 5
+},
+"liturgy-passion/mitre": {
+"cat": "liturgy-passion",
+"name": "mitre",
+"w": 116,
+"h": 185,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 6
+},
+"liturgy-passion/lily": {
+"cat": "liturgy-passion",
+"name": "lily",
+"w": 123,
+"h": 195,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 7
+},
+"liturgy-passion/palm": {
+"cat": "liturgy-passion",
+"name": "palm",
+"w": 122,
+"h": 190,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 8
+},
+"liturgy-passion/gospel-book": {
+"cat": "liturgy-passion",
+"name": "gospel-book",
+"w": 119,
+"h": 170,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 3,
+"col": 9
+},
+"liturgy-passion/wheel": {
+"cat": "liturgy-passion",
+"name": "wheel",
+"w": 167,
+"h": 185,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 0
+},
+"liturgy-passion/gridiron": {
+"cat": "liturgy-passion",
+"name": "gridiron",
+"w": 115,
+"h": 177,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 1
+},
+"liturgy-passion/arrows": {
+"cat": "liturgy-passion",
+"name": "arrows",
+"w": 135,
+"h": 185,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 2
+},
+"liturgy-passion/tower": {
+"cat": "liturgy-passion",
+"name": "tower",
+"w": 118,
+"h": 191,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 3
+},
+"liturgy-passion/pincers-tooth": {
+"cat": "liturgy-passion",
+"name": "pincers-tooth",
+"w": 98,
+"h": 197,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 4
+},
+"liturgy-passion/ointment-jar": {
+"cat": "liturgy-passion",
+"name": "ointment-jar",
+"w": 113,
+"h": 171,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 5
+},
+"liturgy-passion/church": {
+"cat": "liturgy-passion",
+"name": "church",
+"w": 151,
+"h": 203,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 6
+},
+"liturgy-passion/skull": {
+"cat": "liturgy-passion",
+"name": "skull",
+"w": 140,
+"h": 150,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 7
+},
+"liturgy-passion/crown": {
+"cat": "liturgy-passion",
+"name": "crown",
+"w": 146,
+"h": 140,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 8
+},
+"liturgy-passion/halo": {
+"cat": "liturgy-passion",
+"name": "halo",
+"w": 127,
+"h": 94,
+"sheet": "kit/props-src/liturgy-passion.png",
+"row": 4,
+"col": 9
+},
+"weapons-tools/sword-gold": {
+"cat": "weapons-tools",
+"name": "sword-gold",
+"w": 71,
+"h": 217,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 0
+},
+"weapons-tools/sword-blue": {
+"cat": "weapons-tools",
+"name": "sword-blue",
+"w": 55,
+"h": 208,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 1
+},
+"weapons-tools/dagger-red": {
+"cat": "weapons-tools",
+"name": "dagger-red",
+"w": 72,
+"h": 189,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 2
+},
+"weapons-tools/spear": {
+"cat": "weapons-tools",
+"name": "spear",
+"w": 33,
+"h": 206,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 3
+},
+"weapons-tools/halberd": {
+"cat": "weapons-tools",
+"name": "halberd",
+"w": 74,
+"h": 216,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 4
+},
+"weapons-tools/axe": {
+"cat": "weapons-tools",
+"name": "axe",
+"w": 113,
+"h": 194,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 5
+},
+"weapons-tools/mace": {
+"cat": "weapons-tools",
+"name": "mace",
+"w": 94,
+"h": 206,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 6
+},
+"weapons-tools/war-hammer": {
+"cat": "weapons-tools",
+"name": "war-hammer",
+"w": 107,
+"h": 194,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 7
+},
+"weapons-tools/bow": {
+"cat": "weapons-tools",
+"name": "bow",
+"w": 96,
+"h": 224,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 8
+},
+"weapons-tools/crossbow": {
+"cat": "weapons-tools",
+"name": "crossbow",
+"w": 151,
+"h": 201,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 0,
+"col": 9
+},
+"weapons-tools/shield-round": {
+"cat": "weapons-tools",
+"name": "shield-round",
+"w": 139,
+"h": 139,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 0
+},
+"weapons-tools/shield-roman": {
+"cat": "weapons-tools",
+"name": "shield-roman",
+"w": 101,
+"h": 165,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 1
+},
+"weapons-tools/shield-cross": {
+"cat": "weapons-tools",
+"name": "shield-cross",
+"w": 113,
+"h": 157,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 2
+},
+"weapons-tools/shield-lion": {
+"cat": "weapons-tools",
+"name": "shield-lion",
+"w": 125,
+"h": 154,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 3
+},
+"weapons-tools/arrows": {
+"cat": "weapons-tools",
+"name": "arrows",
+"w": 104,
+"h": 156,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 4
+},
+"weapons-tools/quiver": {
+"cat": "weapons-tools",
+"name": "quiver",
+"w": 105,
+"h": 173,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 5
+},
+"weapons-tools/chain": {
+"cat": "weapons-tools",
+"name": "chain",
+"w": 110,
+"h": 146,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 6
+},
+"weapons-tools/shackles": {
+"cat": "weapons-tools",
+"name": "shackles",
+"w": 153,
+"h": 126,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 7
+},
+"weapons-tools/rope": {
+"cat": "weapons-tools",
+"name": "rope",
+"w": 129,
+"h": 149,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 8
+},
+"weapons-tools/ladder": {
+"cat": "weapons-tools",
+"name": "ladder",
+"w": 86,
+"h": 175,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 1,
+"col": 9
+},
+"weapons-tools/hammer": {
+"cat": "weapons-tools",
+"name": "hammer",
+"w": 91,
+"h": 162,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 0
+},
+"weapons-tools/saw": {
+"cat": "weapons-tools",
+"name": "saw",
+"w": 184,
+"h": 160,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 1
+},
+"weapons-tools/chisel": {
+"cat": "weapons-tools",
+"name": "chisel",
+"w": 93,
+"h": 154,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 2
+},
+"weapons-tools/pincers": {
+"cat": "weapons-tools",
+"name": "pincers",
+"w": 99,
+"h": 175,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 3
+},
+"weapons-tools/anvil-stump": {
+"cat": "weapons-tools",
+"name": "anvil-stump",
+"w": 174,
+"h": 147,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 4
+},
+"weapons-tools/spade": {
+"cat": "weapons-tools",
+"name": "spade",
+"w": 95,
+"h": 184,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 5
+},
+"weapons-tools/pickaxe": {
+"cat": "weapons-tools",
+"name": "pickaxe",
+"w": 160,
+"h": 166,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 6
+},
+"weapons-tools/scythe": {
+"cat": "weapons-tools",
+"name": "scythe",
+"w": 168,
+"h": 175,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 7
+},
+"weapons-tools/sickle": {
+"cat": "weapons-tools",
+"name": "sickle",
+"w": 107,
+"h": 159,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 8
+},
+"weapons-tools/mattock": {
+"cat": "weapons-tools",
+"name": "mattock",
+"w": 117,
+"h": 182,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 2,
+"col": 9
+},
+"weapons-tools/shepherd-crook": {
+"cat": "weapons-tools",
+"name": "shepherd-crook",
+"w": 61,
+"h": 198,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 0
+},
+"weapons-tools/staff": {
+"cat": "weapons-tools",
+"name": "staff",
+"w": 42,
+"h": 201,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 1
+},
+"weapons-tools/fishing-rod": {
+"cat": "weapons-tools",
+"name": "fishing-rod",
+"w": 173,
+"h": 186,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 2
+},
+"weapons-tools/net": {
+"cat": "weapons-tools",
+"name": "net",
+"w": 150,
+"h": 192,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 3
+},
+"weapons-tools/oar": {
+"cat": "weapons-tools",
+"name": "oar",
+"w": 126,
+"h": 211,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 4
+},
+"weapons-tools/anchor": {
+"cat": "weapons-tools",
+"name": "anchor",
+"w": 125,
+"h": 176,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 5
+},
+"weapons-tools/saddle": {
+"cat": "weapons-tools",
+"name": "saddle",
+"w": 136,
+"h": 172,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 6
+},
+"weapons-tools/bridle": {
+"cat": "weapons-tools",
+"name": "bridle",
+"w": 111,
+"h": 182,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 7
+},
+"weapons-tools/horseshoe": {
+"cat": "weapons-tools",
+"name": "horseshoe",
+"w": 117,
+"h": 131,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 8
+},
+"weapons-tools/whip": {
+"cat": "weapons-tools",
+"name": "whip",
+"w": 142,
+"h": 181,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 3,
+"col": 9
+},
+"weapons-tools/amphora": {
+"cat": "weapons-tools",
+"name": "amphora",
+"w": 110,
+"h": 185,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 0
+},
+"weapons-tools/mortar-pestle": {
+"cat": "weapons-tools",
+"name": "mortar-pestle",
+"w": 145,
+"h": 175,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 1
+},
+"weapons-tools/scroll-roll": {
+"cat": "weapons-tools",
+"name": "scroll-roll",
+"w": 142,
+"h": 144,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 2
+},
+"weapons-tools/scales": {
+"cat": "weapons-tools",
+"name": "scales",
+"w": 169,
+"h": 170,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 3
+},
+"weapons-tools/telescope": {
+"cat": "weapons-tools",
+"name": "telescope",
+"w": 165,
+"h": 172,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 4
+},
+"weapons-tools/compass-rose": {
+"cat": "weapons-tools",
+"name": "compass-rose",
+"w": 119,
+"h": 158,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 5
+},
+"weapons-tools/trumpet": {
+"cat": "weapons-tools",
+"name": "trumpet",
+"w": 194,
+"h": 118,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 6
+},
+"weapons-tools/lute": {
+"cat": "weapons-tools",
+"name": "lute",
+"w": 150,
+"h": 205,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 7
+},
+"weapons-tools/harp": {
+"cat": "weapons-tools",
+"name": "harp",
+"w": 123,
+"h": 185,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 8
+},
+"weapons-tools/drum": {
+"cat": "weapons-tools",
+"name": "drum",
+"w": 108,
+"h": 158,
+"sheet": "kit/props-src/weapons-tools.png",
+"row": 4,
+"col": 9
+},
+"household/amphora": {
+"cat": "household",
+"name": "amphora",
+"w": 117,
+"h": 170,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 0
+},
+"household/jug": {
+"cat": "household",
+"name": "jug",
+"w": 108,
+"h": 159,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 1
+},
+"household/bucket": {
+"cat": "household",
+"name": "bucket",
+"w": 104,
+"h": 159,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 2
+},
+"household/barrel": {
+"cat": "household",
+"name": "barrel",
+"w": 120,
+"h": 161,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 3
+},
+"household/cup": {
+"cat": "household",
+"name": "cup",
+"w": 101,
+"h": 115,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 4
+},
+"household/goblet": {
+"cat": "household",
+"name": "goblet",
+"w": 106,
+"h": 158,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 5
+},
+"household/bowl": {
+"cat": "household",
+"name": "bowl",
+"w": 144,
+"h": 107,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 6
+},
+"household/plate": {
+"cat": "household",
+"name": "plate",
+"w": 136,
+"h": 75,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 7
+},
+"household/cauldron": {
+"cat": "household",
+"name": "cauldron",
+"w": 138,
+"h": 105,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 8
+},
+"household/frying-pan": {
+"cat": "household",
+"name": "frying-pan",
+"w": 141,
+"h": 120,
+"sheet": "kit/props-src/household.png",
+"row": 0,
+"col": 9
+},
+"household/bread": {
+"cat": "household",
+"name": "bread",
+"w": 155,
+"h": 90,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 0
+},
+"household/fish": {
+"cat": "household",
+"name": "fish",
+"w": 155,
+"h": 82,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 1
+},
+"household/grapes": {
+"cat": "household",
+"name": "grapes",
+"w": 130,
+"h": 149,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 2
+},
+"household/apple": {
+"cat": "household",
+"name": "apple",
+"w": 94,
+"h": 118,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 3
+},
+"household/figs": {
+"cat": "household",
+"name": "figs",
+"w": 125,
+"h": 89,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 4
+},
+"household/olives": {
+"cat": "household",
+"name": "olives",
+"w": 141,
+"h": 115,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 5
+},
+"household/cheese": {
+"cat": "household",
+"name": "cheese",
+"w": 129,
+"h": 113,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 6
+},
+"household/wheat-sheaf": {
+"cat": "household",
+"name": "wheat-sheaf",
+"w": 115,
+"h": 159,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 7
+},
+"household/basket-food": {
+"cat": "household",
+"name": "basket-food",
+"w": 131,
+"h": 132,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 8
+},
+"household/roast-chicken": {
+"cat": "household",
+"name": "roast-chicken",
+"w": 142,
+"h": 121,
+"sheet": "kit/props-src/household.png",
+"row": 1,
+"col": 9
+},
+"household/book-closed": {
+"cat": "household",
+"name": "book-closed",
+"w": 121,
+"h": 152,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 0
+},
+"household/book-open": {
+"cat": "household",
+"name": "book-open",
+"w": 160,
+"h": 112,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 1
+},
+"household/scroll": {
+"cat": "household",
+"name": "scroll",
+"w": 137,
+"h": 151,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 2
+},
+"household/quill": {
+"cat": "household",
+"name": "quill",
+"w": 102,
+"h": 175,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 3
+},
+"household/inkwell": {
+"cat": "household",
+"name": "inkwell",
+"w": 98,
+"h": 108,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 4
+},
+"household/letter-sealed": {
+"cat": "household",
+"name": "letter-sealed",
+"w": 136,
+"h": 101,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 5
+},
+"household/wax-seal": {
+"cat": "household",
+"name": "wax-seal",
+"w": 112,
+"h": 116,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 6
+},
+"household/writing-slate": {
+"cat": "household",
+"name": "writing-slate",
+"w": 132,
+"h": 152,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 7
+},
+"household/abacus": {
+"cat": "household",
+"name": "abacus",
+"w": 128,
+"h": 158,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 8
+},
+"household/hourglass": {
+"cat": "household",
+"name": "hourglass",
+"w": 119,
+"h": 163,
+"sheet": "kit/props-src/household.png",
+"row": 2,
+"col": 9
+},
+"household/purse-red": {
+"cat": "household",
+"name": "purse-red",
+"w": 148,
+"h": 140,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 0
+},
+"household/coins": {
+"cat": "household",
+"name": "coins",
+"w": 155,
+"h": 115,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 1
+},
+"household/sack": {
+"cat": "household",
+"name": "sack",
+"w": 114,
+"h": 148,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 2
+},
+"household/basket": {
+"cat": "household",
+"name": "basket",
+"w": 136,
+"h": 157,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 3
+},
+"household/satchel": {
+"cat": "household",
+"name": "satchel",
+"w": 143,
+"h": 134,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 4
+},
+"household/box": {
+"cat": "household",
+"name": "box",
+"w": 132,
+"h": 101,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 5
+},
+"household/chest-blue": {
+"cat": "household",
+"name": "chest-blue",
+"w": 142,
+"h": 123,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 6
+},
+"household/casket-open": {
+"cat": "household",
+"name": "casket-open",
+"w": 141,
+"h": 175,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 7
+},
+"household/necklace": {
+"cat": "household",
+"name": "necklace",
+"w": 129,
+"h": 149,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 8
+},
+"household/ring": {
+"cat": "household",
+"name": "ring",
+"w": 104,
+"h": 102,
+"sheet": "kit/props-src/household.png",
+"row": 3,
+"col": 9
+},
+"household/candle": {
+"cat": "household",
+"name": "candle",
+"w": 87,
+"h": 205,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 0
+},
+"household/oil-lamp": {
+"cat": "household",
+"name": "oil-lamp",
+"w": 151,
+"h": 174,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 1
+},
+"household/lantern": {
+"cat": "household",
+"name": "lantern",
+"w": 108,
+"h": 209,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 2
+},
+"household/torch": {
+"cat": "household",
+"name": "torch",
+"w": 105,
+"h": 209,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 3
+},
+"household/broom": {
+"cat": "household",
+"name": "broom",
+"w": 140,
+"h": 212,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 4
+},
+"household/mirror": {
+"cat": "household",
+"name": "mirror",
+"w": 107,
+"h": 199,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 5
+},
+"household/comb": {
+"cat": "household",
+"name": "comb",
+"w": 132,
+"h": 151,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 6
+},
+"household/scissors": {
+"cat": "household",
+"name": "scissors",
+"w": 110,
+"h": 164,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 7
+},
+"household/towel-folded": {
+"cat": "household",
+"name": "towel-folded",
+"w": 149,
+"h": 110,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 8
+},
+"household/blanket": {
+"cat": "household",
+"name": "blanket",
+"w": 147,
+"h": 123,
+"sheet": "kit/props-src/household.png",
+"row": 4,
+"col": 9
+},
+"architecture-furniture/arch-round-red": {
+"cat": "architecture-furniture",
+"name": "arch-round-red",
+"w": 151,
+"h": 176,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 0
+},
+"architecture-furniture/arch-round": {
+"cat": "architecture-furniture",
+"name": "arch-round",
+"w": 145,
+"h": 174,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 1
+},
+"architecture-furniture/arch-round-cream": {
+"cat": "architecture-furniture",
+"name": "arch-round-cream",
+"w": 139,
+"h": 177,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 2
+},
+"architecture-furniture/arch-round-blue": {
+"cat": "architecture-furniture",
+"name": "arch-round-blue",
+"w": 123,
+"h": 175,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 3
+},
+"architecture-furniture/column": {
+"cat": "architecture-furniture",
+"name": "column",
+"w": 68,
+"h": 174,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 4
+},
+"architecture-furniture/column-twisted": {
+"cat": "architecture-furniture",
+"name": "column-twisted",
+"w": 74,
+"h": 173,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 5
+},
+"architecture-furniture/arch-pointed-red": {
+"cat": "architecture-furniture",
+"name": "arch-pointed-red",
+"w": 139,
+"h": 177,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 6
+},
+"architecture-furniture/arch-gothic-vault": {
+"cat": "architecture-furniture",
+"name": "arch-gothic-vault",
+"w": 150,
+"h": 177,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 7
+},
+"architecture-furniture/arch-tracery": {
+"cat": "architecture-furniture",
+"name": "arch-tracery",
+"w": 135,
+"h": 179,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 8
+},
+"architecture-furniture/arcade": {
+"cat": "architecture-furniture",
+"name": "arcade",
+"w": 163,
+"h": 152,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 9
+},
+"architecture-furniture/capital": {
+"cat": "architecture-furniture",
+"name": "capital",
+"w": 107,
+"h": 170,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 0,
+"col": 10
+},
+"architecture-furniture/door-wood": {
+"cat": "architecture-furniture",
+"name": "door-wood",
+"w": 116,
+"h": 152,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 0
+},
+"architecture-furniture/door-iron-hinges": {
+"cat": "architecture-furniture",
+"name": "door-iron-hinges",
+"w": 124,
+"h": 158,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 1
+},
+"architecture-furniture/door-blue": {
+"cat": "architecture-furniture",
+"name": "door-blue",
+"w": 133,
+"h": 166,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 2
+},
+"architecture-furniture/door-red": {
+"cat": "architecture-furniture",
+"name": "door-red",
+"w": 115,
+"h": 160,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 3
+},
+"architecture-furniture/door-pointed": {
+"cat": "architecture-furniture",
+"name": "door-pointed",
+"w": 103,
+"h": 158,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 4
+},
+"architecture-furniture/window-lancet": {
+"cat": "architecture-furniture",
+"name": "window-lancet",
+"w": 89,
+"h": 154,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 5
+},
+"architecture-furniture/window-double": {
+"cat": "architecture-furniture",
+"name": "window-double",
+"w": 93,
+"h": 151,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 6
+},
+"architecture-furniture/window-quatrefoil": {
+"cat": "architecture-furniture",
+"name": "window-quatrefoil",
+"w": 99,
+"h": 145,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 7
+},
+"architecture-furniture/window-shutters": {
+"cat": "architecture-furniture",
+"name": "window-shutters",
+"w": 131,
+"h": 147,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 8
+},
+"architecture-furniture/window-barred": {
+"cat": "architecture-furniture",
+"name": "window-barred",
+"w": 126,
+"h": 148,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 9
+},
+"architecture-furniture/grille": {
+"cat": "architecture-furniture",
+"name": "grille",
+"w": 106,
+"h": 141,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 1,
+"col": 10
+},
+"architecture-furniture/stairs-straight": {
+"cat": "architecture-furniture",
+"name": "stairs-straight",
+"w": 141,
+"h": 159,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 0
+},
+"architecture-furniture/stairs-railing": {
+"cat": "architecture-furniture",
+"name": "stairs-railing",
+"w": 162,
+"h": 158,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 1
+},
+"architecture-furniture/stairs-spiral": {
+"cat": "architecture-furniture",
+"name": "stairs-spiral",
+"w": 114,
+"h": 159,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 2
+},
+"architecture-furniture/steps": {
+"cat": "architecture-furniture",
+"name": "steps",
+"w": 144,
+"h": 109,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 3
+},
+"architecture-furniture/fireplace": {
+"cat": "architecture-furniture",
+"name": "fireplace",
+"w": 154,
+"h": 162,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 4
+},
+"architecture-furniture/oven": {
+"cat": "architecture-furniture",
+"name": "oven",
+"w": 124,
+"h": 129,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 5
+},
+"architecture-furniture/altar": {
+"cat": "architecture-furniture",
+"name": "altar",
+"w": 269,
+"h": 183,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 6
+},
+"architecture-furniture/pulpit": {
+"cat": "architecture-furniture",
+"name": "pulpit",
+"w": 149,
+"h": 179,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 7
+},
+"architecture-furniture/niche-statue": {
+"cat": "architecture-furniture",
+"name": "niche-statue",
+"w": 113,
+"h": 189,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 2,
+"col": 8
+},
+"architecture-furniture/throne": {
+"cat": "architecture-furniture",
+"name": "throne",
+"w": 116,
+"h": 182,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 0
+},
+"architecture-furniture/chair": {
+"cat": "architecture-furniture",
+"name": "chair",
+"w": 105,
+"h": 163,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 1
+},
+"architecture-furniture/chair-carved": {
+"cat": "architecture-furniture",
+"name": "chair-carved",
+"w": 99,
+"h": 158,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 2
+},
+"architecture-furniture/folding-stool": {
+"cat": "architecture-furniture",
+"name": "folding-stool",
+"w": 96,
+"h": 123,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 3
+},
+"architecture-furniture/bench": {
+"cat": "architecture-furniture",
+"name": "bench",
+"w": 242,
+"h": 118,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 4
+},
+"architecture-furniture/bishops-throne": {
+"cat": "architecture-furniture",
+"name": "bishops-throne",
+"w": 125,
+"h": 168,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 5
+},
+"architecture-furniture/stool": {
+"cat": "architecture-furniture",
+"name": "stool",
+"w": 81,
+"h": 110,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 6
+},
+"architecture-furniture/table-draped": {
+"cat": "architecture-furniture",
+"name": "table-draped",
+"w": 190,
+"h": 121,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 7
+},
+"architecture-furniture/lectern": {
+"cat": "architecture-furniture",
+"name": "lectern",
+"w": 141,
+"h": 145,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 8
+},
+"architecture-furniture/table": {
+"cat": "architecture-furniture",
+"name": "table",
+"w": 111,
+"h": 124,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 3,
+"col": 9
+},
+"architecture-furniture/bed-canopy": {
+"cat": "architecture-furniture",
+"name": "bed-canopy",
+"w": 175,
+"h": 165,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 0
+},
+"architecture-furniture/bed": {
+"cat": "architecture-furniture",
+"name": "bed",
+"w": 121,
+"h": 152,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 1
+},
+"architecture-furniture/bed-low": {
+"cat": "architecture-furniture",
+"name": "bed-low",
+"w": 127,
+"h": 122,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 2
+},
+"architecture-furniture/cradle": {
+"cat": "architecture-furniture",
+"name": "cradle",
+"w": 160,
+"h": 140,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 3
+},
+"architecture-furniture/wardrobe": {
+"cat": "architecture-furniture",
+"name": "wardrobe",
+"w": 124,
+"h": 175,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 4
+},
+"architecture-furniture/bookshelf": {
+"cat": "architecture-furniture",
+"name": "bookshelf",
+"w": 165,
+"h": 156,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 5
+},
+"architecture-furniture/chest": {
+"cat": "architecture-furniture",
+"name": "chest",
+"w": 130,
+"h": 127,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 6
+},
+"architecture-furniture/chest-fleur-de-lis": {
+"cat": "architecture-furniture",
+"name": "chest-fleur-de-lis",
+"w": 135,
+"h": 124,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 7
+},
+"architecture-furniture/cabinet": {
+"cat": "architecture-furniture",
+"name": "cabinet",
+"w": 131,
+"h": 168,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 8
+},
+"architecture-furniture/cabinet-gothic": {
+"cat": "architecture-furniture",
+"name": "cabinet-gothic",
+"w": 128,
+"h": 179,
+"sheet": "kit/props-src/architecture-furniture.png",
+"row": 4,
+"col": 9
+},
+"water/water-calm": {
+"cat": "water",
+"name": "water-calm",
+"w": 142,
+"h": 85,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 0
+},
+"water/water-calm-2": {
+"cat": "water",
+"name": "water-calm-2",
+"w": 142,
+"h": 84,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 1
+},
+"water/waves-small": {
+"cat": "water",
+"name": "waves-small",
+"w": 141,
+"h": 61,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 2
+},
+"water/waves-curl": {
+"cat": "water",
+"name": "waves-curl",
+"w": 140,
+"h": 75,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 3
+},
+"water/wave-crest-double": {
+"cat": "water",
+"name": "wave-crest-double",
+"w": 129,
+"h": 113,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 4
+},
+"water/wave-big": {
+"cat": "water",
+"name": "wave-big",
+"w": 147,
+"h": 122,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 5
+},
+"water/water-calm-3": {
+"cat": "water",
+"name": "water-calm-3",
+"w": 138,
+"h": 89,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 6
+},
+"water/waves-medium": {
+"cat": "water",
+"name": "waves-medium",
+"w": 138,
+"h": 87,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 7
+},
+"water/waves-foam": {
+"cat": "water",
+"name": "waves-foam",
+"w": 138,
+"h": 96,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 8
+},
+"water/waves-storm": {
+"cat": "water",
+"name": "waves-storm",
+"w": 135,
+"h": 107,
+"sheet": "kit/props-src/water.png",
+"row": 0,
+"col": 9
+},
+"water/water-flat": {
+"cat": "water",
+"name": "water-flat",
+"w": 140,
+"h": 87,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 0
+},
+"water/river": {
+"cat": "water",
+"name": "river",
+"w": 145,
+"h": 138,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 1
+},
+"water/river-banks": {
+"cat": "water",
+"name": "river-banks",
+"w": 140,
+"h": 125,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 2
+},
+"water/river-banks-2": {
+"cat": "water",
+"name": "river-banks-2",
+"w": 138,
+"h": 124,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 3
+},
+"water/river-banks-path": {
+"cat": "water",
+"name": "river-banks-path",
+"w": 128,
+"h": 121,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 4
+},
+"water/pond": {
+"cat": "water",
+"name": "pond",
+"w": 147,
+"h": 112,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 5
+},
+"water/pond-reeds": {
+"cat": "water",
+"name": "pond-reeds",
+"w": 143,
+"h": 110,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 6
+},
+"water/pond-grass": {
+"cat": "water",
+"name": "pond-grass",
+"w": 142,
+"h": 95,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 7
+},
+"water/pond-small": {
+"cat": "water",
+"name": "pond-small",
+"w": 137,
+"h": 99,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 8
+},
+"water/pond-green": {
+"cat": "water",
+"name": "pond-green",
+"w": 137,
+"h": 102,
+"sheet": "kit/props-src/water.png",
+"row": 1,
+"col": 9
+},
+"water/waterfall-cliff": {
+"cat": "water",
+"name": "waterfall-cliff",
+"w": 147,
+"h": 156,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 0
+},
+"water/waterfall-rocks": {
+"cat": "water",
+"name": "waterfall-rocks",
+"w": 145,
+"h": 143,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 1
+},
+"water/waterfall-arch": {
+"cat": "water",
+"name": "waterfall-arch",
+"w": 140,
+"h": 151,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 2
+},
+"water/waterfall-wide": {
+"cat": "water",
+"name": "waterfall-wide",
+"w": 141,
+"h": 129,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 3
+},
+"water/spring-grotto": {
+"cat": "water",
+"name": "spring-grotto",
+"w": 140,
+"h": 150,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 4
+},
+"water/fountain": {
+"cat": "water",
+"name": "fountain",
+"w": 126,
+"h": 155,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 5
+},
+"water/fountain-tiered": {
+"cat": "water",
+"name": "fountain-tiered",
+"w": 129,
+"h": 153,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 6
+},
+"water/well": {
+"cat": "water",
+"name": "well",
+"w": 135,
+"h": 160,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 7
+},
+"water/font-cross": {
+"cat": "water",
+"name": "font-cross",
+"w": 130,
+"h": 142,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 8
+},
+"water/basin-octagonal": {
+"cat": "water",
+"name": "basin-octagonal",
+"w": 139,
+"h": 103,
+"sheet": "kit/props-src/water.png",
+"row": 2,
+"col": 9
+},
+"water/shore-sand": {
+"cat": "water",
+"name": "shore-sand",
+"w": 145,
+"h": 111,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 0
+},
+"water/shore-rocks": {
+"cat": "water",
+"name": "shore-rocks",
+"w": 142,
+"h": 131,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 1
+},
+"water/sea-rocks-peaks": {
+"cat": "water",
+"name": "sea-rocks-peaks",
+"w": 139,
+"h": 117,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 2
+},
+"water/shore-grass": {
+"cat": "water",
+"name": "shore-grass",
+"w": 140,
+"h": 123,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 3
+},
+"water/shore-trees": {
+"cat": "water",
+"name": "shore-trees",
+"w": 131,
+"h": 132,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 4
+},
+"water/island-trees": {
+"cat": "water",
+"name": "island-trees",
+"w": 145,
+"h": 134,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 5
+},
+"water/island-wood": {
+"cat": "water",
+"name": "island-wood",
+"w": 144,
+"h": 119,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 6
+},
+"water/island-tree": {
+"cat": "water",
+"name": "island-tree",
+"w": 135,
+"h": 149,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 7
+},
+"water/cliff-tower": {
+"cat": "water",
+"name": "cliff-tower",
+"w": 137,
+"h": 149,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 8
+},
+"water/cliff": {
+"cat": "water",
+"name": "cliff",
+"w": 126,
+"h": 136,
+"sheet": "kit/props-src/water.png",
+"row": 3,
+"col": 9
+},
+"water/splash": {
+"cat": "water",
+"name": "splash",
+"w": 144,
+"h": 131,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 0
+},
+"water/foam-surf": {
+"cat": "water",
+"name": "foam-surf",
+"w": 145,
+"h": 111,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 1
+},
+"water/spray": {
+"cat": "water",
+"name": "spray",
+"w": 136,
+"h": 105,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 2
+},
+"water/ripples": {
+"cat": "water",
+"name": "ripples",
+"w": 137,
+"h": 79,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 3
+},
+"water/whirlpool": {
+"cat": "water",
+"name": "whirlpool",
+"w": 141,
+"h": 104,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 4
+},
+"water/surf-big": {
+"cat": "water",
+"name": "surf-big",
+"w": 149,
+"h": 109,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 5
+},
+"water/parted-sea": {
+"cat": "water",
+"name": "parted-sea",
+"w": 140,
+"h": 131,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 6
+},
+"water/parted-sea-path": {
+"cat": "water",
+"name": "parted-sea-path",
+"w": 139,
+"h": 127,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 7
+},
+"water/wave-curl-big": {
+"cat": "water",
+"name": "wave-curl-big",
+"w": 139,
+"h": 140,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 8
+},
+"water/splash-small": {
+"cat": "water",
+"name": "splash-small",
+"w": 127,
+"h": 120,
+"sheet": "kit/props-src/water.png",
+"row": 4,
+"col": 9
+},
+"trees-plants/tree-oak": {
+"cat": "trees-plants",
+"name": "tree-oak",
+"w": 156,
+"h": 172,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 0
+},
+"trees-plants/tree-umbrella": {
+"cat": "trees-plants",
+"name": "tree-umbrella",
+"w": 150,
+"h": 181,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 1
+},
+"trees-plants/tree-fruit": {
+"cat": "trees-plants",
+"name": "tree-fruit",
+"w": 146,
+"h": 173,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 2
+},
+"trees-plants/cypress": {
+"cat": "trees-plants",
+"name": "cypress",
+"w": 84,
+"h": 198,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 3
+},
+"trees-plants/tree-clusters": {
+"cat": "trees-plants",
+"name": "tree-clusters",
+"w": 148,
+"h": 176,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 4
+},
+"trees-plants/tree-blue": {
+"cat": "trees-plants",
+"name": "tree-blue",
+"w": 158,
+"h": 174,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 5
+},
+"trees-plants/tree-red-blossom": {
+"cat": "trees-plants",
+"name": "tree-red-blossom",
+"w": 123,
+"h": 174,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 6
+},
+"trees-plants/tree-veined": {
+"cat": "trees-plants",
+"name": "tree-veined",
+"w": 153,
+"h": 179,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 7
+},
+"trees-plants/tree-yellow": {
+"cat": "trees-plants",
+"name": "tree-yellow",
+"w": 132,
+"h": 173,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 8
+},
+"trees-plants/tree-leaf": {
+"cat": "trees-plants",
+"name": "tree-leaf",
+"w": 114,
+"h": 190,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 0,
+"col": 9
+},
+"trees-plants/olive": {
+"cat": "trees-plants",
+"name": "olive",
+"w": 157,
+"h": 164,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 0
+},
+"trees-plants/palm": {
+"cat": "trees-plants",
+"name": "palm",
+"w": 153,
+"h": 173,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 1
+},
+"trees-plants/cypress-slim": {
+"cat": "trees-plants",
+"name": "cypress-slim",
+"w": 55,
+"h": 171,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 2
+},
+"trees-plants/palm-2": {
+"cat": "trees-plants",
+"name": "palm-2",
+"w": 155,
+"h": 170,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 3
+},
+"trees-plants/olive-2": {
+"cat": "trees-plants",
+"name": "olive-2",
+"w": 146,
+"h": 158,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 4
+},
+"trees-plants/tree-round": {
+"cat": "trees-plants",
+"name": "tree-round",
+"w": 145,
+"h": 169,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 5
+},
+"trees-plants/cypress-2": {
+"cat": "trees-plants",
+"name": "cypress-2",
+"w": 62,
+"h": 175,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 6
+},
+"trees-plants/tree-blue-2": {
+"cat": "trees-plants",
+"name": "tree-blue-2",
+"w": 168,
+"h": 170,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 7
+},
+"trees-plants/palm-red": {
+"cat": "trees-plants",
+"name": "palm-red",
+"w": 125,
+"h": 171,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 8
+},
+"trees-plants/tree-broad": {
+"cat": "trees-plants",
+"name": "tree-broad",
+"w": 136,
+"h": 164,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 1,
+"col": 9
+},
+"trees-plants/fir": {
+"cat": "trees-plants",
+"name": "fir",
+"w": 133,
+"h": 175,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 0
+},
+"trees-plants/fir-2": {
+"cat": "trees-plants",
+"name": "fir-2",
+"w": 136,
+"h": 177,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 1
+},
+"trees-plants/fir-ornate": {
+"cat": "trees-plants",
+"name": "fir-ornate",
+"w": 117,
+"h": 178,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 2
+},
+"trees-plants/fir-sparse": {
+"cat": "trees-plants",
+"name": "fir-sparse",
+"w": 124,
+"h": 177,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 3
+},
+"trees-plants/fir-3": {
+"cat": "trees-plants",
+"name": "fir-3",
+"w": 102,
+"h": 177,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 4
+},
+"trees-plants/tree-bare": {
+"cat": "trees-plants",
+"name": "tree-bare",
+"w": 141,
+"h": 164,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 5
+},
+"trees-plants/tree-bare-gnarled": {
+"cat": "trees-plants",
+"name": "tree-bare-gnarled",
+"w": 129,
+"h": 178,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 6
+},
+"trees-plants/tree-bare-2": {
+"cat": "trees-plants",
+"name": "tree-bare-2",
+"w": 109,
+"h": 158,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 7
+},
+"trees-plants/tree-buds": {
+"cat": "trees-plants",
+"name": "tree-buds",
+"w": 121,
+"h": 169,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 8
+},
+"trees-plants/tree-sapling": {
+"cat": "trees-plants",
+"name": "tree-sapling",
+"w": 104,
+"h": 172,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 2,
+"col": 9
+},
+"trees-plants/bush": {
+"cat": "trees-plants",
+"name": "bush",
+"w": 160,
+"h": 121,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 0
+},
+"trees-plants/bush-berries": {
+"cat": "trees-plants",
+"name": "bush-berries",
+"w": 136,
+"h": 113,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 1
+},
+"trees-plants/tulips": {
+"cat": "trees-plants",
+"name": "tulips",
+"w": 140,
+"h": 135,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 2
+},
+"trees-plants/thorn-bush": {
+"cat": "trees-plants",
+"name": "thorn-bush",
+"w": 136,
+"h": 145,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 3
+},
+"trees-plants/plant-blue": {
+"cat": "trees-plants",
+"name": "plant-blue",
+"w": 118,
+"h": 129,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 4
+},
+"trees-plants/bush-2": {
+"cat": "trees-plants",
+"name": "bush-2",
+"w": 152,
+"h": 114,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 5
+},
+"trees-plants/holly": {
+"cat": "trees-plants",
+"name": "holly",
+"w": 149,
+"h": 127,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 6
+},
+"trees-plants/rose-bush": {
+"cat": "trees-plants",
+"name": "rose-bush",
+"w": 127,
+"h": 140,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 7
+},
+"trees-plants/vine-grapes": {
+"cat": "trees-plants",
+"name": "vine-grapes",
+"w": 147,
+"h": 147,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 8
+},
+"trees-plants/vine-scroll": {
+"cat": "trees-plants",
+"name": "vine-scroll",
+"w": 117,
+"h": 152,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 3,
+"col": 9
+},
+"trees-plants/flowers-white": {
+"cat": "trees-plants",
+"name": "flowers-white",
+"w": 116,
+"h": 181,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 0
+},
+"trees-plants/flowers-blue": {
+"cat": "trees-plants",
+"name": "flowers-blue",
+"w": 128,
+"h": 180,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 1
+},
+"trees-plants/flower-red": {
+"cat": "trees-plants",
+"name": "flower-red",
+"w": 133,
+"h": 184,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 2
+},
+"trees-plants/grass": {
+"cat": "trees-plants",
+"name": "grass",
+"w": 130,
+"h": 189,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 3
+},
+"trees-plants/iris": {
+"cat": "trees-plants",
+"name": "iris",
+"w": 124,
+"h": 180,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 4
+},
+"trees-plants/iris-2": {
+"cat": "trees-plants",
+"name": "iris-2",
+"w": 124,
+"h": 177,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 5
+},
+"trees-plants/wheat": {
+"cat": "trees-plants",
+"name": "wheat",
+"w": 112,
+"h": 187,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 6
+},
+"trees-plants/clover": {
+"cat": "trees-plants",
+"name": "clover",
+"w": 128,
+"h": 171,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 7
+},
+"trees-plants/flower-red-2": {
+"cat": "trees-plants",
+"name": "flower-red-2",
+"w": 115,
+"h": 180,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 8
+},
+"trees-plants/lily": {
+"cat": "trees-plants",
+"name": "lily",
+"w": 110,
+"h": 181,
+"sheet": "kit/props-src/trees-plants.png",
+"row": 4,
+"col": 9
+},
+"mountains-rocks/mountain-snow-blue": {
+"cat": "mountains-rocks",
+"name": "mountain-snow-blue",
+"w": 163,
+"h": 158,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 0
+},
+"mountains-rocks/mountain-red": {
+"cat": "mountains-rocks",
+"name": "mountain-red",
+"w": 149,
+"h": 142,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 1
+},
+"mountains-rocks/peaks-blue": {
+"cat": "mountains-rocks",
+"name": "peaks-blue",
+"w": 151,
+"h": 151,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 2
+},
+"mountains-rocks/mountain-green-snow": {
+"cat": "mountains-rocks",
+"name": "mountain-green-snow",
+"w": 150,
+"h": 131,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 3
+},
+"mountains-rocks/peaks-stone": {
+"cat": "mountains-rocks",
+"name": "peaks-stone",
+"w": 147,
+"h": 158,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 4
+},
+"mountains-rocks/mountain-blue-banded": {
+"cat": "mountains-rocks",
+"name": "mountain-blue-banded",
+"w": 150,
+"h": 134,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 5
+},
+"mountains-rocks/mountain-red-double": {
+"cat": "mountains-rocks",
+"name": "mountain-red-double",
+"w": 157,
+"h": 125,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 6
+},
+"mountains-rocks/mountain-snow-blue-2": {
+"cat": "mountains-rocks",
+"name": "mountain-snow-blue-2",
+"w": 141,
+"h": 145,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 7
+},
+"mountains-rocks/mountain-green-path": {
+"cat": "mountains-rocks",
+"name": "mountain-green-path",
+"w": 155,
+"h": 128,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 8
+},
+"mountains-rocks/mountain-snow-blue-3": {
+"cat": "mountains-rocks",
+"name": "mountain-snow-blue-3",
+"w": 146,
+"h": 136,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 0,
+"col": 9
+},
+"mountains-rocks/rock-boulder": {
+"cat": "mountains-rocks",
+"name": "rock-boulder",
+"w": 155,
+"h": 120,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 0
+},
+"mountains-rocks/rock-block": {
+"cat": "mountains-rocks",
+"name": "rock-block",
+"w": 136,
+"h": 100,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 1
+},
+"mountains-rocks/rocks-round": {
+"cat": "mountains-rocks",
+"name": "rocks-round",
+"w": 142,
+"h": 106,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 2
+},
+"mountains-rocks/rock-spires": {
+"cat": "mountains-rocks",
+"name": "rock-spires",
+"w": 138,
+"h": 143,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 3
+},
+"mountains-rocks/rock-slab": {
+"cat": "mountains-rocks",
+"name": "rock-slab",
+"w": 144,
+"h": 73,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 4
+},
+"mountains-rocks/boulders": {
+"cat": "mountains-rocks",
+"name": "boulders",
+"w": 143,
+"h": 117,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 5
+},
+"mountains-rocks/rock-pinnacles": {
+"cat": "mountains-rocks",
+"name": "rock-pinnacles",
+"w": 135,
+"h": 142,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 6
+},
+"mountains-rocks/rock-arch": {
+"cat": "mountains-rocks",
+"name": "rock-arch",
+"w": 137,
+"h": 120,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 7
+},
+"mountains-rocks/rock-crag": {
+"cat": "mountains-rocks",
+"name": "rock-crag",
+"w": 134,
+"h": 140,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 8
+},
+"mountains-rocks/rock-mesa": {
+"cat": "mountains-rocks",
+"name": "rock-mesa",
+"w": 142,
+"h": 102,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 1,
+"col": 9
+},
+"mountains-rocks/hill-green": {
+"cat": "mountains-rocks",
+"name": "hill-green",
+"w": 163,
+"h": 112,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 0
+},
+"mountains-rocks/hill-terraced": {
+"cat": "mountains-rocks",
+"name": "hill-terraced",
+"w": 142,
+"h": 86,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 1
+},
+"mountains-rocks/hill-plants": {
+"cat": "mountains-rocks",
+"name": "hill-plants",
+"w": 144,
+"h": 99,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 2
+},
+"mountains-rocks/hill-blue": {
+"cat": "mountains-rocks",
+"name": "hill-blue",
+"w": 148,
+"h": 105,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 3
+},
+"mountains-rocks/hill-green-2": {
+"cat": "mountains-rocks",
+"name": "hill-green-2",
+"w": 139,
+"h": 94,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 4
+},
+"mountains-rocks/hill-cypresses": {
+"cat": "mountains-rocks",
+"name": "hill-cypresses",
+"w": 143,
+"h": 97,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 5
+},
+"mountains-rocks/hill-trees": {
+"cat": "mountains-rocks",
+"name": "hill-trees",
+"w": 155,
+"h": 103,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 6
+},
+"mountains-rocks/hill-fields": {
+"cat": "mountains-rocks",
+"name": "hill-fields",
+"w": 143,
+"h": 90,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 7
+},
+"mountains-rocks/hill-cypresses-2": {
+"cat": "mountains-rocks",
+"name": "hill-cypresses-2",
+"w": 145,
+"h": 104,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 8
+},
+"mountains-rocks/hill-ploughed": {
+"cat": "mountains-rocks",
+"name": "hill-ploughed",
+"w": 140,
+"h": 77,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 2,
+"col": 9
+},
+"mountains-rocks/dune": {
+"cat": "mountains-rocks",
+"name": "dune",
+"w": 155,
+"h": 91,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 0
+},
+"mountains-rocks/dunes": {
+"cat": "mountains-rocks",
+"name": "dunes",
+"w": 146,
+"h": 80,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 1
+},
+"mountains-rocks/hill-red": {
+"cat": "mountains-rocks",
+"name": "hill-red",
+"w": 141,
+"h": 95,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 2
+},
+"mountains-rocks/desert-crags": {
+"cat": "mountains-rocks",
+"name": "desert-crags",
+"w": 137,
+"h": 91,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 3
+},
+"mountains-rocks/dune-low": {
+"cat": "mountains-rocks",
+"name": "dune-low",
+"w": 152,
+"h": 72,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 4
+},
+"mountains-rocks/mesa-low": {
+"cat": "mountains-rocks",
+"name": "mesa-low",
+"w": 155,
+"h": 91,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 5
+},
+"mountains-rocks/desert-rocky": {
+"cat": "mountains-rocks",
+"name": "desert-rocky",
+"w": 147,
+"h": 95,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 6
+},
+"mountains-rocks/desert-grass": {
+"cat": "mountains-rocks",
+"name": "desert-grass",
+"w": 151,
+"h": 84,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 7
+},
+"mountains-rocks/hill-red-2": {
+"cat": "mountains-rocks",
+"name": "hill-red-2",
+"w": 130,
+"h": 93,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 8
+},
+"mountains-rocks/sand-mound": {
+"cat": "mountains-rocks",
+"name": "sand-mound",
+"w": 139,
+"h": 73,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 3,
+"col": 9
+},
+"mountains-rocks/cliff-grass": {
+"cat": "mountains-rocks",
+"name": "cliff-grass",
+"w": 152,
+"h": 153,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 0
+},
+"mountains-rocks/cliff-grass-2": {
+"cat": "mountains-rocks",
+"name": "cliff-grass-2",
+"w": 127,
+"h": 153,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 1
+},
+"mountains-rocks/plateau": {
+"cat": "mountains-rocks",
+"name": "plateau",
+"w": 153,
+"h": 130,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 2
+},
+"mountains-rocks/plateau-2": {
+"cat": "mountains-rocks",
+"name": "plateau-2",
+"w": 137,
+"h": 142,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 3
+},
+"mountains-rocks/crag": {
+"cat": "mountains-rocks",
+"name": "crag",
+"w": 138,
+"h": 147,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 4
+},
+"mountains-rocks/cliff-terraced": {
+"cat": "mountains-rocks",
+"name": "cliff-terraced",
+"w": 150,
+"h": 153,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 5
+},
+"mountains-rocks/cliff-red": {
+"cat": "mountains-rocks",
+"name": "cliff-red",
+"w": 137,
+"h": 160,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 6
+},
+"mountains-rocks/cliff-wide": {
+"cat": "mountains-rocks",
+"name": "cliff-wide",
+"w": 153,
+"h": 152,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 7
+},
+"mountains-rocks/rock-round": {
+"cat": "mountains-rocks",
+"name": "rock-round",
+"w": 139,
+"h": 132,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 8
+},
+"mountains-rocks/cliff-3": {
+"cat": "mountains-rocks",
+"name": "cliff-3",
+"w": 131,
+"h": 145,
+"sheet": "kit/props-src/mountains-rocks.png",
+"row": 4,
+"col": 9
+},
+"castles-churches/wall-gate": {
+"cat": "castles-churches",
+"name": "wall-gate",
+"w": 156,
+"h": 94,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 0
+},
+"castles-churches/tower-red-roof": {
+"cat": "castles-churches",
+"name": "tower-red-roof",
+"w": 86,
+"h": 165,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 1
+},
+"castles-churches/tower-round": {
+"cat": "castles-churches",
+"name": "tower-round",
+"w": 83,
+"h": 140,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 2
+},
+"castles-churches/wall-gate-2": {
+"cat": "castles-churches",
+"name": "wall-gate-2",
+"w": 146,
+"h": 99,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 3
+},
+"castles-churches/gatehouse": {
+"cat": "castles-churches",
+"name": "gatehouse",
+"w": 139,
+"h": 132,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 4
+},
+"castles-churches/tower-blue-roof": {
+"cat": "castles-churches",
+"name": "tower-blue-roof",
+"w": 80,
+"h": 165,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 5
+},
+"castles-churches/wall-arch": {
+"cat": "castles-churches",
+"name": "wall-arch",
+"w": 172,
+"h": 100,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 6
+},
+"castles-churches/tower-square": {
+"cat": "castles-churches",
+"name": "tower-square",
+"w": 86,
+"h": 142,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 7
+},
+"castles-churches/castle-chapel": {
+"cat": "castles-churches",
+"name": "castle-chapel",
+"w": 130,
+"h": 135,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 8
+},
+"castles-churches/wall-small": {
+"cat": "castles-churches",
+"name": "wall-small",
+"w": 120,
+"h": 91,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 0,
+"col": 9
+},
+"castles-churches/castle-many-towers": {
+"cat": "castles-churches",
+"name": "castle-many-towers",
+"w": 163,
+"h": 168,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 0
+},
+"castles-churches/castle-on-rock": {
+"cat": "castles-churches",
+"name": "castle-on-rock",
+"w": 147,
+"h": 165,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 1
+},
+"castles-churches/castle-keep": {
+"cat": "castles-churches",
+"name": "castle-keep",
+"w": 127,
+"h": 149,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 2
+},
+"castles-churches/castle-blue": {
+"cat": "castles-churches",
+"name": "castle-blue",
+"w": 139,
+"h": 150,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 3
+},
+"castles-churches/castle-red": {
+"cat": "castles-churches",
+"name": "castle-red",
+"w": 157,
+"h": 169,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 4
+},
+"castles-churches/castle-hill": {
+"cat": "castles-churches",
+"name": "castle-hill",
+"w": 148,
+"h": 167,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 5
+},
+"castles-churches/palace-blue": {
+"cat": "castles-churches",
+"name": "palace-blue",
+"w": 149,
+"h": 141,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 6
+},
+"castles-churches/castle-red-towers": {
+"cat": "castles-churches",
+"name": "castle-red-towers",
+"w": 118,
+"h": 159,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 7
+},
+"castles-churches/castle-flag": {
+"cat": "castles-churches",
+"name": "castle-flag",
+"w": 137,
+"h": 140,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 8
+},
+"castles-churches/castle-blue-2": {
+"cat": "castles-churches",
+"name": "castle-blue-2",
+"w": 131,
+"h": 154,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 1,
+"col": 9
+},
+"castles-churches/temple-red": {
+"cat": "castles-churches",
+"name": "temple-red",
+"w": 156,
+"h": 157,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 0
+},
+"castles-churches/temple-blue": {
+"cat": "castles-churches",
+"name": "temple-blue",
+"w": 153,
+"h": 146,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 1
+},
+"castles-churches/rotunda-dome": {
+"cat": "castles-churches",
+"name": "rotunda-dome",
+"w": 120,
+"h": 163,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 2
+},
+"castles-churches/temple-steps": {
+"cat": "castles-churches",
+"name": "temple-steps",
+"w": 146,
+"h": 152,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 3
+},
+"castles-churches/church-romanesque": {
+"cat": "castles-churches",
+"name": "church-romanesque",
+"w": 139,
+"h": 175,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 4
+},
+"castles-churches/cathedral-gothic": {
+"cat": "castles-churches",
+"name": "cathedral-gothic",
+"w": 110,
+"h": 179,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 5
+},
+"castles-churches/church-tower": {
+"cat": "castles-churches",
+"name": "church-tower",
+"w": 148,
+"h": 170,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 6
+},
+"castles-churches/basilica-blue": {
+"cat": "castles-churches",
+"name": "basilica-blue",
+"w": 141,
+"h": 145,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 7
+},
+"castles-churches/cathedral-rose-window": {
+"cat": "castles-churches",
+"name": "cathedral-rose-window",
+"w": 129,
+"h": 166,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 8
+},
+"castles-churches/chapel": {
+"cat": "castles-churches",
+"name": "chapel",
+"w": 120,
+"h": 174,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 2,
+"col": 9
+},
+"castles-churches/cave": {
+"cat": "castles-churches",
+"name": "cave",
+"w": 161,
+"h": 131,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 0
+},
+"castles-churches/cave-chapel": {
+"cat": "castles-churches",
+"name": "cave-chapel",
+"w": 138,
+"h": 136,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 1
+},
+"castles-churches/tomb-rolling-stone": {
+"cat": "castles-churches",
+"name": "tomb-rolling-stone",
+"w": 147,
+"h": 141,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 2
+},
+"castles-churches/rock-tomb": {
+"cat": "castles-churches",
+"name": "rock-tomb",
+"w": 141,
+"h": 129,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 3
+},
+"castles-churches/cave-dwellings": {
+"cat": "castles-churches",
+"name": "cave-dwellings",
+"w": 150,
+"h": 131,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 4
+},
+"castles-churches/temple-tomb": {
+"cat": "castles-churches",
+"name": "temple-tomb",
+"w": 147,
+"h": 138,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 5
+},
+"castles-churches/tholos": {
+"cat": "castles-churches",
+"name": "tholos",
+"w": 138,
+"h": 132,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 6
+},
+"castles-churches/dolmen": {
+"cat": "castles-churches",
+"name": "dolmen",
+"w": 128,
+"h": 112,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 7
+},
+"castles-churches/pyramid": {
+"cat": "castles-churches",
+"name": "pyramid",
+"w": 144,
+"h": 138,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 8
+},
+"castles-churches/cave-cross": {
+"cat": "castles-churches",
+"name": "cave-cross",
+"w": 131,
+"h": 148,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 3,
+"col": 9
+},
+"castles-churches/ruin-wall": {
+"cat": "castles-churches",
+"name": "ruin-wall",
+"w": 148,
+"h": 130,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 0
+},
+"castles-churches/ruin-window": {
+"cat": "castles-churches",
+"name": "ruin-window",
+"w": 145,
+"h": 144,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 1
+},
+"castles-churches/ruin-arch": {
+"cat": "castles-churches",
+"name": "ruin-arch",
+"w": 129,
+"h": 149,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 2
+},
+"castles-churches/column-fallen": {
+"cat": "castles-churches",
+"name": "column-fallen",
+"w": 149,
+"h": 79,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 3
+},
+"castles-churches/column": {
+"cat": "castles-churches",
+"name": "column",
+"w": 74,
+"h": 162,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 4
+},
+"castles-churches/column-broken": {
+"cat": "castles-churches",
+"name": "column-broken",
+"w": 118,
+"h": 121,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 5
+},
+"castles-churches/aqueduct": {
+"cat": "castles-churches",
+"name": "aqueduct",
+"w": 179,
+"h": 131,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 6
+},
+"castles-churches/ruin-house": {
+"cat": "castles-churches",
+"name": "ruin-house",
+"w": 143,
+"h": 140,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 7
+},
+"castles-churches/ruin-tower": {
+"cat": "castles-churches",
+"name": "ruin-tower",
+"w": 113,
+"h": 159,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 8
+},
+"castles-churches/ruin-column": {
+"cat": "castles-churches",
+"name": "ruin-column",
+"w": 128,
+"h": 142,
+"sheet": "kit/props-src/castles-churches.png",
+"row": 4,
+"col": 9
+},
+"buildings-eras/house-simple": {
+"cat": "buildings-eras",
+"name": "house-simple",
+"w": 124,
+"h": 148,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 0
+},
+"buildings-eras/hut-thatched": {
+"cat": "buildings-eras",
+"name": "hut-thatched",
+"w": 142,
+"h": 145,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 1
+},
+"buildings-eras/house-tall": {
+"cat": "buildings-eras",
+"name": "house-tall",
+"w": 114,
+"h": 155,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 2
+},
+"buildings-eras/house-stepped": {
+"cat": "buildings-eras",
+"name": "house-stepped",
+"w": 141,
+"h": 136,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 3
+},
+"buildings-eras/house-dome": {
+"cat": "buildings-eras",
+"name": "house-dome",
+"w": 129,
+"h": 145,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 4
+},
+"buildings-eras/house-wood-porch": {
+"cat": "buildings-eras",
+"name": "house-wood-porch",
+"w": 134,
+"h": 139,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 5
+},
+"buildings-eras/temple-egyptian": {
+"cat": "buildings-eras",
+"name": "temple-egyptian",
+"w": 131,
+"h": 143,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 6
+},
+"buildings-eras/ziggurat": {
+"cat": "buildings-eras",
+"name": "ziggurat",
+"w": 149,
+"h": 142,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 7
+},
+"buildings-eras/palace-assyrian": {
+"cat": "buildings-eras",
+"name": "palace-assyrian",
+"w": 137,
+"h": 131,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 8
+},
+"buildings-eras/tower-crenellated": {
+"cat": "buildings-eras",
+"name": "tower-crenellated",
+"w": 113,
+"h": 144,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 0,
+"col": 9
+},
+"buildings-eras/villa-portico": {
+"cat": "buildings-eras",
+"name": "villa-portico",
+"w": 145,
+"h": 134,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 0
+},
+"buildings-eras/house-roman-arches": {
+"cat": "buildings-eras",
+"name": "house-roman-arches",
+"w": 126,
+"h": 136,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 1
+},
+"buildings-eras/temple-roman": {
+"cat": "buildings-eras",
+"name": "temple-roman",
+"w": 139,
+"h": 135,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 2
+},
+"buildings-eras/villa-tiered": {
+"cat": "buildings-eras",
+"name": "villa-tiered",
+"w": 147,
+"h": 143,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 3
+},
+"buildings-eras/palace-arcades": {
+"cat": "buildings-eras",
+"name": "palace-arcades",
+"w": 146,
+"h": 134,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 4
+},
+"buildings-eras/villa-cypresses": {
+"cat": "buildings-eras",
+"name": "villa-cypresses",
+"w": 142,
+"h": 139,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 5
+},
+"buildings-eras/basilica-roman": {
+"cat": "buildings-eras",
+"name": "basilica-roman",
+"w": 142,
+"h": 132,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 6
+},
+"buildings-eras/palazzo-balcony": {
+"cat": "buildings-eras",
+"name": "palazzo-balcony",
+"w": 133,
+"h": 135,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 7
+},
+"buildings-eras/temple-roman-2": {
+"cat": "buildings-eras",
+"name": "temple-roman-2",
+"w": 130,
+"h": 132,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 8
+},
+"buildings-eras/house-roman": {
+"cat": "buildings-eras",
+"name": "house-roman",
+"w": 138,
+"h": 134,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 1,
+"col": 9
+},
+"buildings-eras/house-half-timbered-blue": {
+"cat": "buildings-eras",
+"name": "house-half-timbered-blue",
+"w": 133,
+"h": 162,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 0
+},
+"buildings-eras/house-half-timbered": {
+"cat": "buildings-eras",
+"name": "house-half-timbered",
+"w": 126,
+"h": 154,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 1
+},
+"buildings-eras/house-stone": {
+"cat": "buildings-eras",
+"name": "house-stone",
+"w": 138,
+"h": 155,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 2
+},
+"buildings-eras/house-jettied": {
+"cat": "buildings-eras",
+"name": "house-jettied",
+"w": 119,
+"h": 166,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 3
+},
+"buildings-eras/tower-house": {
+"cat": "buildings-eras",
+"name": "tower-house",
+"w": 97,
+"h": 168,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 4
+},
+"buildings-eras/house-stone-2": {
+"cat": "buildings-eras",
+"name": "house-stone-2",
+"w": 135,
+"h": 151,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 5
+},
+"buildings-eras/house-timbered-blue": {
+"cat": "buildings-eras",
+"name": "house-timbered-blue",
+"w": 136,
+"h": 153,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 6
+},
+"buildings-eras/tower-crenellated-2": {
+"cat": "buildings-eras",
+"name": "tower-crenellated-2",
+"w": 109,
+"h": 168,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 7
+},
+"buildings-eras/house-gabled": {
+"cat": "buildings-eras",
+"name": "house-gabled",
+"w": 111,
+"h": 157,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 8
+},
+"buildings-eras/guildhall": {
+"cat": "buildings-eras",
+"name": "guildhall",
+"w": 150,
+"h": 156,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 2,
+"col": 9
+},
+"buildings-eras/palazzo-classical": {
+"cat": "buildings-eras",
+"name": "palazzo-classical",
+"w": 143,
+"h": 161,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 0
+},
+"buildings-eras/palazzo-baroque": {
+"cat": "buildings-eras",
+"name": "palazzo-baroque",
+"w": 121,
+"h": 171,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 1
+},
+"buildings-eras/palace-blue-roof": {
+"cat": "buildings-eras",
+"name": "palace-blue-roof",
+"w": 129,
+"h": 161,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 2
+},
+"buildings-eras/palazzo-balconies": {
+"cat": "buildings-eras",
+"name": "palazzo-balconies",
+"w": 133,
+"h": 147,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 3
+},
+"buildings-eras/church-dome": {
+"cat": "buildings-eras",
+"name": "church-dome",
+"w": 123,
+"h": 178,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 4
+},
+"buildings-eras/palazzo-plain": {
+"cat": "buildings-eras",
+"name": "palazzo-plain",
+"w": 124,
+"h": 150,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 5
+},
+"buildings-eras/town-hall-bell": {
+"cat": "buildings-eras",
+"name": "town-hall-bell",
+"w": 118,
+"h": 177,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 6
+},
+"buildings-eras/palazzo-red": {
+"cat": "buildings-eras",
+"name": "palazzo-red",
+"w": 139,
+"h": 157,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 7
+},
+"buildings-eras/church-clock": {
+"cat": "buildings-eras",
+"name": "church-clock",
+"w": 120,
+"h": 161,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 8
+},
+"buildings-eras/palazzo-arcades": {
+"cat": "buildings-eras",
+"name": "palazzo-arcades",
+"w": 125,
+"h": 169,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 3,
+"col": 9
+},
+"buildings-eras/house-modern": {
+"cat": "buildings-eras",
+"name": "house-modern",
+"w": 130,
+"h": 129,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 0
+},
+"buildings-eras/townhouse-balconies": {
+"cat": "buildings-eras",
+"name": "townhouse-balconies",
+"w": 101,
+"h": 129,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 1
+},
+"buildings-eras/apartment-yellow": {
+"cat": "buildings-eras",
+"name": "apartment-yellow",
+"w": 113,
+"h": 137,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 2
+},
+"buildings-eras/apartment-block": {
+"cat": "buildings-eras",
+"name": "apartment-block",
+"w": 97,
+"h": 155,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 3
+},
+"buildings-eras/house-balcony": {
+"cat": "buildings-eras",
+"name": "house-balcony",
+"w": 111,
+"h": 132,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 4
+},
+"buildings-eras/house-garage": {
+"cat": "buildings-eras",
+"name": "house-garage",
+"w": 141,
+"h": 126,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 5
+},
+"buildings-eras/apartment-tall": {
+"cat": "buildings-eras",
+"name": "apartment-tall",
+"w": 104,
+"h": 144,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 6
+},
+"buildings-eras/factory": {
+"cat": "buildings-eras",
+"name": "factory",
+"w": 139,
+"h": 155,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 7
+},
+"buildings-eras/apartment-modern": {
+"cat": "buildings-eras",
+"name": "apartment-modern",
+"w": 119,
+"h": 134,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 8
+},
+"buildings-eras/warehouse": {
+"cat": "buildings-eras",
+"name": "warehouse",
+"w": 127,
+"h": 128,
+"sheet": "kit/props-src/buildings-eras.png",
+"row": 4,
+"col": 9
+},
+"houses-large/house-porch": {
+"cat": "houses-large",
+"name": "house-porch",
+"w": 444,
+"h": 426,
+"sheet": "kit/props-src/houses-large.png",
+"row": 0,
+"col": 0
+},
+"houses-large/house-blue-band": {
+"cat": "houses-large",
+"name": "house-blue-band",
+"w": 315,
+"h": 452,
+"sheet": "kit/props-src/houses-large.png",
+"row": 0,
+"col": 1
+},
+"houses-large/manor-crenellated": {
+"cat": "houses-large",
+"name": "manor-crenellated",
+"w": 460,
+"h": 468,
+"sheet": "kit/props-src/houses-large.png",
+"row": 0,
+"col": 2
+},
+"houses-large/house-half-timbered": {
+"cat": "houses-large",
+"name": "house-half-timbered",
+"w": 400,
+"h": 458,
+"sheet": "kit/props-src/houses-large.png",
+"row": 1,
+"col": 0
+},
+"houses-large/house-cluster": {
+"cat": "houses-large",
+"name": "house-cluster",
+"w": 430,
+"h": 439,
+"sheet": "kit/props-src/houses-large.png",
+"row": 1,
+"col": 1
+},
+"houses-large/church-bell-tower": {
+"cat": "houses-large",
+"name": "church-bell-tower",
+"w": 431,
+"h": 477,
+"sheet": "kit/props-src/houses-large.png",
+"row": 1,
+"col": 2
+},
+"ancient-large/house-dome-awning": {
+"cat": "ancient-large",
+"name": "house-dome-awning",
+"w": 441,
+"h": 381,
+"sheet": "kit/props-src/ancient-large.png",
+"row": 0,
+"col": 0
+},
+"ancient-large/temple-egyptian": {
+"cat": "ancient-large",
+"name": "temple-egyptian",
+"w": 438,
+"h": 339,
+"sheet": "kit/props-src/ancient-large.png",
+"row": 0,
+"col": 1
+},
+"ancient-large/ziggurat-blue": {
+"cat": "ancient-large",
+"name": "ziggurat-blue",
+"w": 428,
+"h": 409,
+"sheet": "kit/props-src/ancient-large.png",
+"row": 0,
+"col": 2
+},
+"ancient-large/villa-roman": {
+"cat": "ancient-large",
+"name": "villa-roman",
+"w": 420,
+"h": 379,
+"sheet": "kit/props-src/ancient-large.png",
+"row": 1,
+"col": 0
+},
+"ancient-large/temple-greek": {
+"cat": "ancient-large",
+"name": "temple-greek",
+"w": 401,
+"h": 411,
+"sheet": "kit/props-src/ancient-large.png",
+"row": 1,
+"col": 1
+},
+"ancient-large/villa-tower": {
+"cat": "ancient-large",
+"name": "villa-tower",
+"w": 410,
+"h": 375,
+"sheet": "kit/props-src/ancient-large.png",
+"row": 1,
+"col": 2
+}
+}
