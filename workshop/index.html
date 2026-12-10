@@ -446,12 +446,16 @@ let drag = null, sel = 'H';
 const pc = document.createElement('canvas'); pc.width = pc.height = 1; const px = pc.getContext('2d', { willReadFrequently: true });
 function pick(x, y) {
   if (!cur || !cur.parts) return null;
-  for (let i = cur.parts.length - 1; i >= 0; i--) {
-    const q = cur.parts[i], l = q.m.inverse().transformPoint({ x, y });
-    if (l.x < q.x || l.y < q.y || l.x > q.x + q.w || l.y > q.y + q.h) continue;
-    px.clearRect(0, 0, 1, 1);
-    px.drawImage(q.src, (l.x - q.x) / q.w * q.src.width | 0, (l.y - q.y) / q.h * q.src.height | 0, 1, 1, 0, 0, 1, 1);
-    if (px.getImageData(0, 0, 1, 1).data[3] > 24) return q.k;
+  // Сначала руки и предметы (даже если голова нарисована поверх них), голова берётся последней и только по плотным пикселям
+  for (const headPass of [false, true]) {
+    for (let i = cur.parts.length - 1; i >= 0; i--) {
+      const q = cur.parts[i]; if ((q.k === 'H') !== headPass) continue;
+      const l = q.m.inverse().transformPoint({ x, y });
+      if (l.x < q.x || l.y < q.y || l.x > q.x + q.w || l.y > q.y + q.h) continue;
+      px.clearRect(0, 0, 1, 1);
+      px.drawImage(q.src, (l.x - q.x) / q.w * q.src.width | 0, (l.y - q.y) / q.h * q.src.height | 0, 1, 1, 0, 0, 1, 1);
+      if (px.getImageData(0, 0, 1, 1).data[3] > (headPass ? 160 : 24)) return q.k;
+    }
   }
   return null;
 }
