@@ -1,0 +1,87 @@
+{
+"arm-cloth": {
+"w": 184,
+"h": 413,
+"kind": "arm"
+},
+"arm-sleeve": {
+"w": 173,
+"h": 394,
+"kind": "arm"
+},
+"arm-short": {
+"w": 163,
+"h": 397,
+"kind": "arm"
+},
+"arm-mail": {
+"w": 177,
+"h": 392,
+"kind": "arm"
+},
+"arm-bare": {
+"w": 163,
+"h": 391,
+"kind": "arm"
+},
+"fore-cloth": {
+"w": 190,
+"h": 256,
+"kind": "fore"
+},
+"fore-sleeve": {
+"w": 157,
+"h": 246,
+"kind": "fore"
+},
+"fore-bare": {
+"w": 161,
+"h": 243,
+"kind": "fore"
+},
+"fore-mail": {
+"w": 168,
+"h": 254,
+"kind": "fore"
+},
+"fore-bare2": {
+"w": 171,
+"h": 250,
+"kind": "fore"
+},
+"hand-open": {
+"w": 234,
+"h": 177,
+"kind": "hand"
+},
+"hand-bless": {
+"w": 123,
+"h": 223,
+"kind": "hand"
+},
+"hand-fist": {
+"w": 165,
+"h": 154,
+"kind": "hand"
+},
+"hand-point": {
+"w": 234,
+"h": 145,
+"kind": "hand"
+},
+"hand-pray": {
+"w": 233,
+"h": 251,
+"kind": "hand"
+},
+"hand-up-l": {
+"w": 121,
+"h": 243,
+"kind": "hand"
+},
+"hand-up-r": {
+"w": 131,
+"h": 245,
+"kind": "hand"
+}
+}
