@@ -28,6 +28,8 @@ so follow them exactly. Do not improvise placements by eye.
   Regroup or resize in `rig/props/classify.py` and rerun it.
 
 ## A figure holding things
+**Herman's rule: no hand-held props by default.** A figure holds something only when the story needs it (a saint's known attribute, a pilgrim's staff). Otherwise leave `hold` empty. Random/auto layouts in the Workshop are the only place props are dropped by chance, for training.
+
 `Kit().render(head, body, hold={'F': 'liturgy-passion/crozier', 'B': 'liturgy-passion/gospel-book'}, wings='wings/wing-spread-a-gold', halo=True)`.
 F = right hand (viewer-left), B = left hand. The grip lands on the hand point found on each arm (`arms.json` `hand`); long poles stand on the ground,
 small things are drawn over the fingers, shafts under them.
