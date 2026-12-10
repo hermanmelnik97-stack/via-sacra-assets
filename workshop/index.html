@@ -120,16 +120,32 @@ function sync() {
   document.querySelectorAll('#bodies button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === bodyName));
   document.querySelectorAll('#heads button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === headName));
 }
-// Автомат, выученный на посадках: по умолчанию голова крупнее в 1.36 раза и чуть вперёд-вверх.
-// Если эту голову уже сажали на другие тела — берём медиану её посадок.
-const BASE = { dx: 0.06, dy: -0.09, scale: 1.36, rot: 0, over: false };
-const med = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+// Автомат учится на всех сохранённых посадках, пересчитывается после каждого сохранения.
+// 1) общая норма — медианы по всем посадкам; 2) своя норма головы — медианы её посадок;
+// 3) поправка тела — насколько на этом теле посадки отличались от нормы их голов; 4) поверх/под — как чаще делали на этом теле.
+const DEF = { dx: 0.06, dy: -0.09, scale: 1.36, rot: 0 };
+const med = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[n >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+const all = () => Object.values(fits);
+function norm(list, base) {
+  const moved = list.filter(f => f.dx || f.dy);
+  return { dx: med(moved.map(f => f.dx)) ?? base.dx, dy: med(moved.map(f => f.dy)) ?? base.dy,
+           scale: med(list.map(f => f.scale)) ?? base.scale, rot: med(list.map(f => f.rot || 0)) ?? base.rot };
+}
 function auto() {
-  const mine = Object.values(fits).filter(f => f.head === headName);
-  if (!mine.length) return { ...BASE };
-  const moved = mine.filter(f => f.dx || f.dy);
-  return { dx: moved.length ? med(moved.map(f => f.dx)) : BASE.dx, dy: moved.length ? med(moved.map(f => f.dy)) : BASE.dy,
-           scale: med(mine.map(f => f.scale)), rot: 0, over: false };
+  const F = all(), G = F.length >= 5 ? norm(F, DEF) : DEF;
+  const headNorm = h => { const m = F.filter(f => f.head === h); return m.length ? norm(m, G) : G; };
+  const h = headNorm(headName);
+  const onBody = F.filter(f => f.body === bodyName);
+  let ddx = 0, ddy = 0, ks = 1, over = false;
+  if (onBody.length) {
+    const r = onBody.map(f => { const n = headNorm(f.head); return { dx: f.dx - n.dx, dy: f.dy - n.dy, k: f.scale / n.scale }; });
+    ddx = med(r.map(x => x.dx)); ddy = med(r.map(x => x.dy)); ks = med(r.map(x => x.k));
+    over = onBody.filter(f => f.over).length * 2 > onBody.length;
+  } else {
+    const sheet = bodyName.split('-')[0], same = F.filter(f => f.body.split('-')[0] === sheet);
+    over = same.length >= 2 && same.filter(f => f.over).length * 2 > same.length;
+  }
+  return { dx: +(h.dx + ddx).toFixed(3), dy: +(h.dy + ddy).toFixed(3), scale: +(h.scale * ks).toFixed(2), rot: +h.rot.toFixed(1), over };
 }
 function load() {
   const f = fits[key()];
