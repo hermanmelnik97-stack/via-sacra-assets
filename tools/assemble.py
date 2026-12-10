@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""
+Via Sacra figure assembler (headless port of workshop/index.html).
+
+Builds one medieval-manuscript figure from a head + an armless body + two arms,
+using exactly the rules and the learned placement from the Workshop.
+
+    python3 tools/assemble.py render m-young-01 s3-01 out.png            # auto fit, random arms
+    python3 tools/assemble.py render m-young-01 s3-01 out.png --seed 7   # reproducible
+    python3 tools/assemble.py random 12 outdir/ --sex m                  # 12 random valid figures
+    python3 tools/assemble.py pairs --sex f --robe 0 --limit 20          # list valid head/body pairs
+    python3 tools/assemble.py sheet outdir/                              # contact sheet of PNGs in outdir
+
+As a library:  from assemble import Kit;  k = Kit();  k.render(head, body, seed=1).save('x.png')
+
+Read docs/COMPOSITION_RULES.md first: every number below is explained there.
+All coordinates are in units of H, the body's own height unit (bodies.json -> H, about body height / 6.8).
+"""
+import argparse, json, math, os, random, sys
+from statistics import median
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WS = os.path.join(ROOT, 'workshop')
+DATA = os.path.join(ROOT, 'data')
+
+DEF = dict(dx=0.06, dy=-0.09, scale=1.36, rot=0.0)          # global fallback head fit
+HEAD_H = 1.45        # head (with neck) height in H at scale 1.0
+NECK_DROP = 0.30     # bottom of the neck sits 0.30 H below the collar notch
+ARM_K = 2.9          # arm image height = 2.9 H * s  (arms.json 'ref' = reference height)
+ARM_ANCHOR = 0.28    # shoulder cap sits 0.28 of arm-image width from its left edge
+LEAN = 14            # right hanging arms lean 14 deg outward (the drawings lean inward)
+ARM_FALLBACK = {     # used until saved fits teach better numbers (slot F = right arm, B = left arm)
+    'F': {False: dict(x=-0.88, y=0.06, s=1.12, front=True), True: dict(x=-0.80, y=0.15, s=1.12, front=True)},
+    'B': {False: dict(x=0.80, y=0.07, s=1.0, front=True), True: dict(x=1.06, y=0.15, s=1.0, front=False)},
+}
+
+
+def med(a):
+    return float(median(a)) if len(a) else None
+
+
+def is_raised(arm_id):
+    """open / fist / low arms are 'raised'; down / downfist / downopen hang."""
+    return any(f'-{p}-' in (arm_id or '') for p in ('open', 'fist', 'low'))
+
+
+def is_down(arm_id):
+    return any(f'-{p}-' in (arm_id or '') for p in ('down', 'downfist', 'downopen'))
+
+
+class Kit:
+    def __init__(self, root=ROOT):
+        self.root = root
+        j = lambda *p: json.load(open(os.path.join(root, *p)))
+        self.index = j('workshop', 'index.json')
+        self.bodies = j('workshop', 'bodies.json')
+        self.arms = j('workshop', 'arms.json')
+        self.tags = j('workshop', 'tags.json')
+        self.over = j('data', 'tag_overrides.json')
+        self.arm_tags = j('data', 'arm_tags.json')
+        self.fits = self._load_fits()
+        self.arm_fits = self._load_arm_fits()
+        self._img = {}
+        self._tint = {}
+
+    # ------------------------------------------------------------------ data
+    def _load_fits(self):
+        out = []
+        for line in open(os.path.join(self.root, 'data', 'fits.tsv'), encoding='utf-8'):
+            if line.startswith('#') or not line.strip():
+                continue
+            h, b, dx, dy, sc, rot, over = line.rstrip('\n').split('\t')
+            out.append(dict(head=h, body=b, dx=float(dx), dy=float(dy), scale=float(sc), rot=float(rot), over=over == '1'))
+        return out
+
+    def _load_arm_fits(self):
+        out = []
+        for line in open(os.path.join(self.root, 'data', 'arm_fits.tsv'), encoding='utf-8'):
+            if line.startswith('#') or not line.strip():
+                continue
+            h, b, slot, aid, x, y, s, front, flip, rot = line.rstrip('\n').split('\t')
+            out.append(dict(head=h, body=b, slot=slot, id=aid, x=float(x), y=float(y), s=float(s), front=front == '1', flip=flip == '1', rot=float(rot)))
+        return out
+
+    # ------------------------------------------------------------------ tags and rules
+    def body_tag(self, n):
+        t = {'sex': 'u', 'role': 'common', **self.tags['bodies'].get(n, {}), **self.over['bodies'].get(n, {})}
+        if 'robe' not in t:
+            t['robe'] = t['role'] in ('monk', 'clergy', 'nun')
+        return t
+
+    def head_tag(self, n):
+        return {'sex': 'm', 'grot': False, 'hat': 'none', **self.tags['heads'].get(n, {}), **self.over['heads'].get(n, {})}
+
+    def why(self, head, body):
+        """'' if the pair is allowed, otherwise the reason. THE TWO PAIRING RULES (plus children)."""
+        H, B = self.head_tag(head), self.body_tag(body)
+        if H['sex'] == 'child':
+            return 'child head on adult body'
+        if B['sex'] != 'u' and H['sex'] != B['sex']:
+            return 'male head on female body' if B['sex'] == 'f' else 'female head on male body'
+        if H['grot'] and B['robe']:
+            return 'grotesque head on robe / vestment'
+        return ''
+
+    def side(self, arm_id):
+        return self.arm_tags.get(arm_id, {}).get('side') or 'R'
+
+    def both(self, arm_id):
+        return bool(self.arm_tags.get(arm_id, {}).get('both'))
+
+    # ------------------------------------------------------------------ learned head fit
+    @staticmethod
+    def _norm(lst, base):
+        moved = [f for f in lst if f['dx'] or f['dy']]
+        return dict(dx=med([f['dx'] for f in moved]) if moved else base['dx'],
+                    dy=med([f['dy'] for f in moved]) if moved else base['dy'],
+                    scale=med([f['scale'] for f in lst]) if lst else base['scale'],
+                    rot=med([f.get('rot', 0) for f in lst]) if lst else base['rot'])
+
+    def auto_fit(self, head, body, fits=None):
+        """Global median -> per-head norm -> per-body correction -> over/under by body (or sheet) majority."""
+        F = self.fits if fits is None else fits
+        G = self._norm(F, DEF) if len(F) >= 5 else DEF
+        head_norm = lambda h: (self._norm([f for f in F if f['head'] == h], G) if any(f['head'] == h for f in F) else G)
+        h = head_norm(head)
+        on_body = [f for f in F if f['body'] == body]
+        ddx = ddy = 0.0; ks = 1.0; over = False
+        if on_body:
+            r = []
+            for f in on_body:
+                n = head_norm(f['head'])
+                r.append((f['dx'] - n['dx'], f['dy'] - n['dy'], f['scale'] / n['scale']))
+            ddx, ddy, ks = (med([x[i] for x in r]) for i in range(3))
+            over = sum(f['over'] for f in on_body) * 2 > len(on_body)
+        else:
+            sheet = body.split('-')[0]
+            same = [f for f in F if f['body'].split('-')[0] == sheet]
+            over = len(same) >= 2 and sum(f['over'] for f in same) * 2 > len(same)
+        return dict(dx=round(h['dx'] + ddx, 3), dy=round(h['dy'] + ddy, 3), scale=round(h['scale'] * ks, 2), rot=round(h['rot'], 1), over=over)
+
+    # ------------------------------------------------------------------ learned arm placement
+    def arm_default(self, slot, raised, body):
+        rows = [f for f in self.arm_fits if f['slot'] == slot and is_raised(f['id']) == raised]
+        mine = [f for f in rows if f['body'] == body]
+        use = mine if mine else (rows if len(rows) >= 3 else None)
+        fb = ARM_FALLBACK[slot][raised]
+        if not use:
+            return dict(fb)
+        return dict(x=round(med([f['x'] for f in use]), 3), y=round(med([f['y'] for f in use]), 3), s=round(med([f['s'] for f in use]), 3),
+                    front=sum(f['front'] for f in use) * 2 >= len(use))
+
+    def make_arm(self, slot, arm_id, body):
+        want = 'R' if slot == 'F' else 'L'
+        nat = self.side(arm_id)
+        flip = nat != want          # only legal when the arm is tagged both
+        if flip and not self.both(arm_id):
+            raise ValueError(f'{arm_id} is a {nat} arm and is not tagged "both": it may not be mirrored onto the {want} side')
+        raised = is_raised(arm_id)
+        rot = (-LEAN if flip else LEAN) if (is_down(arm_id) and nat == 'R') else 0
+        return dict(id=arm_id, flip=flip, rot=rot, raised=raised, **self.arm_default(slot, raised, body))
+
+    def random_arms(self, body, rng):
+        ids = list(self.arms)
+        sleeve = lambda i: i.split('-')[1]
+        pool = lambda sv, side: [i for i in ids if sleeve(i) == sv and (self.side(i) == side or self.both(i))]
+        ok = lambda sv: pool(sv, 'R') and pool(sv, 'L')
+        used = [sleeve(a['id']) for f in self.arm_fits if f['body'] == body for a in [f]]   # sleeve already used on this body
+        used = [s for s in used if ok(s)]
+        allsl = sorted({sleeve(i) for i in ids})
+        plain = [s for s in allsl if ok(s) and s not in ('bare', 'mail')]
+        sv = rng.choice(used) if used else rng.choice(plain or [s for s in allsl if ok(s)])
+
+        def choose(side, p_raised):
+            P = pool(sv, side)
+            up = [i for i in P if is_raised(i)]; dn = [i for i in P if not is_raised(i)]
+            want = up if rng.random() < p_raised else dn
+            return rng.choice(want or P or ids)
+        return dict(F=self.make_arm('F', choose('R', 0.35), body), B=self.make_arm('B', choose('L', 0.40), body))
+
+    # ------------------------------------------------------------------ valid pairs
+    def pairs(self, sex=None, robe=None, role=None):
+        for b in self.index['bodies']:
+            B = self.body_tag(b)
+            if sex and B['sex'] not in (sex, 'u'):
+                continue
+            if robe is not None and bool(B['robe']) != bool(robe):
+                continue
+            if role and B['role'] != role:
+                continue
+            for h in self.index['heads']:
+                if not self.why(h, b):
+                    yield h, b
+
+    # ------------------------------------------------------------------ images
+    def _open(self, rel):
+        if rel not in self._img:
+            self._img[rel] = Image.open(os.path.join(self.root, rel)).convert('RGBA')
+        return self._img[rel]
+
+    def shoulder_color(self, body):
+        """Median garment colour under the right shoulder: a 0.35H x 0.4H window at neck.x-0.1H, neck.y+0.3H."""
+        b = self.bodies[body]; H = b['H']; im = np.array(self._open(f'workshop/bodies/{body}.webp'))
+        x0, y0 = int(round(b['neck'][0] - .1 * H)), int(round(b['neck'][1] + .3 * H)); w, h = int(round(.35 * H)), int(round(.4 * H))
+        win = im[y0:y0 + h, x0:x0 + w].reshape(-1, 4)
+        win = win[(win[:, 3] >= 250) & (win[:, :3].mean(1) >= 70)]
+        if not len(win):
+            return (200, 200, 200)
+        return tuple(int(np.median(win[:, i])) for i in range(3))
+
+    def tinted_arm(self, arm_id, col):
+        """Recolour the sleeve to the garment colour, keep ink and skin (hand) untouched."""
+        if self.arms[arm_id].get('notint') or col is None:
+            return self._open(f'workshop/arms/{arm_id}.webp')
+        key = (arm_id, col)
+        if key in self._tint:
+            return self._tint[key]
+        a = np.array(self._open(f'workshop/arms/{arm_id}.webp')).astype(np.float32)
+        r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+        lum = (r + g + b) / 3
+        skin = (r > g) & (g > b) & (r - b > 48) & (r > 150)
+        cloth = (al > 0) & ~skin & (lum > 80)
+        ref = np.median(lum[cloth]) if cloth.any() else 185.0
+        k = np.minimum(1.3, lum / ref)
+        for i, c in enumerate(col):
+            a[..., i] = np.where(cloth, np.minimum(255, c * k), a[..., i])
+        out = Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
+        self._tint[key] = out
+        return out
+
+    # ------------------------------------------------------------------ render
+    @staticmethod
+    def _matrix(tx, ty, rot_deg, flip, x0, y0, w, h, iw, ih, S, ox, oy):
+        """Affine map image px -> canvas px for a part: translate(tx,ty) rotate(rot) [flip] then rect (x0,y0,w,h) in local H-space px."""
+        th = math.radians(rot_deg); c, s = math.cos(th), math.sin(th)
+        sx = w / iw; sy = h / ih
+        fx = -1.0 if flip else 1.0
+        # local point = (x0 + u*sx, y0 + v*sy); flip about local x=0; rotate; translate; scale to canvas
+        a = fx * sx; b = fx * x0; d = sy; e = y0
+        # after flip: X = fx*(x0+u*sx) ; Y = y0 + v*sy ; rotate: X' = c X - s Y ; Y' = s X + c Y
+        m = np.array([[c * fx * sx, -s * sy, c * fx * x0 - s * y0 + tx],
+                      [s * fx * sx, c * sy, s * fx * x0 + c * y0 + ty],
+                      [0, 0, 1]], dtype=np.float64)
+        T = np.array([[S, 0, ox * S], [0, S, oy * S], [0, 0, 1]], dtype=np.float64)
+        return T @ m
+
+    def render(self, head, body, fit=None, arms=None, seed=None, scale=3, tint=None, allow_invalid=False):
+        """Return an RGBA PIL image of the assembled figure.
+
+        fit   {dx,dy,scale,rot,over}  default: learned auto_fit
+        arms  {'F': arm dict or None, 'B': arm dict or None}  default: random_arms(seed)
+              an arm dict is {id,x,y,s,rot,flip,front}; build with make_arm()
+        """
+        reason = self.why(head, body)
+        if reason and not allow_invalid:
+            raise ValueError(f'{head} on {body}: {reason}')
+        rng = random.Random(seed)
+        b = self.bodies[body]; H = b['H']; nx, ny = b['neck']
+        fit = fit or self.auto_fit(head, body)
+        arms = arms if arms is not None else self.random_arms(body, rng)
+        bim = self._open(f'workshop/bodies/{body}.webp'); him = self._open(f'workshop/heads/{head}.webp')
+        hh = HEAD_H * H * fit['scale']; hw = him.width * hh / him.height
+        hx, hy = nx + fit['dx'] * H, ny + NECK_DROP * H + fit['dy'] * H
+        parts = []   # (z-name, image, matrix-args, brightness)
+        parts.append(('head', him, dict(tx=hx, ty=hy, rot=fit['rot'], flip=False, x0=-hw / 2, y0=-hh, w=hw, h=hh), 1.0))
+        col = tint or self.shoulder_color(body)
+        for slot in ('F', 'B'):
+            A = arms.get(slot)
+            if not A:
+                continue
+            m = self.arms[A['id']]; k = ARM_K * H / m['ref'] * A.get('s', 1)
+            parts.append((slot, self.tinted_arm(A['id'], col), dict(tx=nx + A['x'] * H, ty=ny + A['y'] * H, rot=A.get('rot', 0), flip=A.get('flip', False),
+                                                                     x0=-m['w'] * k * ARM_ANCHOR, y0=0, w=m['w'] * k, h=m['h'] * k), 0.8 if slot == 'B' else 1.0))
+        # canvas bounds (body px), including rotated part corners
+        pts = [(0, 0), (b['w'], b['h'])]
+        for _, im, g, _ in parts:
+            th = math.radians(g['rot']); c, s = math.cos(th), math.sin(th); fx = -1 if g['flip'] else 1
+            for u, v in ((g['x0'], g['y0']), (g['x0'] + g['w'], g['y0']), (g['x0'], g['y0'] + g['h']), (g['x0'] + g['w'], g['y0'] + g['h'])):
+                X, Y = fx * u, v
+                pts.append((c * X - s * Y + g['tx'], s * X + c * Y + g['ty']))
+        minx = min(p[0] for p in pts) - 6; miny = min(p[1] for p in pts) - 6; maxx = max(p[0] for p in pts) + 6; maxy = max(p[1] for p in pts) + 6
+        ox, oy = -minx, -miny; S = scale
+        W, Hh = int(math.ceil((maxx - minx) * S)), int(math.ceil((maxy - miny) * S))
+        canvas = Image.new('RGBA', (W, Hh), (0, 0, 0, 0))
+
+        def put(im, g, bright):
+            M = self._matrix(g['tx'], g['ty'], g['rot'], g['flip'], g['x0'], g['y0'], g['w'], g['h'], im.width, im.height, S, ox, oy)
+            inv = np.linalg.inv(M)
+            layer = im.transform((W, Hh), Image.AFFINE, tuple(inv[:2].reshape(-1)), resample=Image.BICUBIC)
+            if bright != 1.0:
+                arr = np.array(layer).astype(np.float32); arr[..., :3] *= bright; layer = Image.fromarray(arr.clip(0, 255).astype(np.uint8), 'RGBA')
+            canvas.alpha_composite(layer)
+
+        P = {n: (im, g, br) for n, im, g, br in parts}
+        order = []
+        if 'B' in P and not arms['B']['front']: order.append('B')
+        if 'F' in P and not arms['F']['front']: order.append('F')
+        if not fit['over']: order.append('head')
+        order.append('body')
+        if fit['over']: order.append('head')
+        if 'F' in P and arms['F']['front']: order.append('F')
+        if 'B' in P and arms['B']['front']: order.append('B')
+        for n in order:
+            if n == 'body':
+                g = dict(tx=0, ty=0, rot=0, flip=False, x0=0, y0=0, w=b['w'], h=b['h'])
+                put(bim, g, 1.0)
+            else:
+                put(*P[n])
+        bbox = canvas.getbbox()
+        return canvas.crop(bbox) if bbox else canvas
+
+
+# ---------------------------------------------------------------------- CLI
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sp = ap.add_subparsers(dest='cmd', required=True)
+    r = sp.add_parser('render'); r.add_argument('head'); r.add_argument('body'); r.add_argument('out')
+    r.add_argument('--seed', type=int); r.add_argument('--scale', type=float, default=3)
+    r.add_argument('--arm-right'); r.add_argument('--arm-left'); r.add_argument('--no-arms', action='store_true'); r.add_argument('--force', action='store_true')
+    rd = sp.add_parser('random'); rd.add_argument('n', type=int); rd.add_argument('outdir'); rd.add_argument('--sex'); rd.add_argument('--robe', type=int); rd.add_argument('--role'); rd.add_argument('--seed', type=int, default=1); rd.add_argument('--scale', type=float, default=3)
+    pr = sp.add_parser('pairs'); pr.add_argument('--sex'); pr.add_argument('--robe', type=int); pr.add_argument('--role'); pr.add_argument('--limit', type=int, default=50)
+    sh = sp.add_parser('sheet'); sh.add_argument('dir'); sh.add_argument('--cols', type=int, default=6)
+    a = ap.parse_args()
+    k = Kit()
+    if a.cmd == 'render':
+        arms = {}
+        if a.no_arms:
+            arms = {'F': None, 'B': None}
+        elif a.arm_right or a.arm_left:
+            arms = {'F': k.make_arm('F', a.arm_right, a.body) if a.arm_right else None, 'B': k.make_arm('B', a.arm_left, a.body) if a.arm_left else None}
+        else:
+            arms = None
+        k.render(a.head, a.body, arms=arms, seed=a.seed, scale=a.scale, allow_invalid=a.force).save(a.out)
+        print('saved', a.out)
+    elif a.cmd == 'random':
+        rng = random.Random(a.seed); os.makedirs(a.outdir, exist_ok=True)
+        allp = list(k.pairs(a.sex, a.robe, a.role)); rng.shuffle(allp)
+        for i, (h, b) in enumerate(allp[:a.n]):
+            p = os.path.join(a.outdir, f'{i:02d}_{h}__{b}.png')
+            k.render(h, b, seed=a.seed * 1000 + i, scale=a.scale).save(p); print(p)
+    elif a.cmd == 'pairs':
+        for i, (h, b) in enumerate(k.pairs(a.sex, a.robe, a.role)):
+            if i >= a.limit: break
+            print(h, b)
+    elif a.cmd == 'sheet':
+        fs = sorted(f for f in os.listdir(a.dir) if f.endswith('.png') and not f.startswith('_'))
+        ims = [Image.open(os.path.join(a.dir, f)).convert('RGBA') for f in fs]
+        cw = max(i.width for i in ims); ch = max(i.height for i in ims); rows = math.ceil(len(ims) / a.cols)
+        sheet = Image.new('RGBA', (cw * a.cols, ch * rows), (236, 226, 204, 255))
+        for n, im in enumerate(ims):
+            sheet.alpha_composite(im, ((n % a.cols) * cw + (cw - im.width) // 2, (n // a.cols) * ch + (ch - im.height)))
+        sheet.save(os.path.join(a.dir, '_sheet.png')); print('sheet', len(ims))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,84 @@
+{
+ "bodies": {
+  "s1-00": {
+   "sacred": false
+  },
+  "s1-06": {
+   "sacred": false
+  },
+  "s1-08": {
+   "sacred": false
+  },
+  "s1-09": {
+   "sacred": false
+  },
+  "s1-11": {
+   "sacred": false
+  },
+  "s11-03": {
+   "sacred": false
+  },
+  "s11-08": {
+   "sacred": false
+  },
+  "s12-01": {
+   "sacred": false
+  },
+  "s12-06": {
+   "sacred": false
+  },
+  "s13-01": {
+   "sacred": false
+  },
+  "s13-02": {
+   "sacred": false
+  },
+  "s13-07": {
+   "sacred": false
+  },
+  "s3-01": {
+   "sacred": false
+  },
+  "s3-04": {
+   "sacred": false
+  },
+  "s3-06": {
+   "sacred": false
+  },
+  "s3-09": {
+   "sacred": false
+  },
+  "s5-01": {
+   "sacred": false
+  },
+  "s5-03": {
+   "sacred": false
+  },
+  "s5-07": {
+   "sacred": false
+  },
+  "s5-08": {
+   "sacred": false
+  },
+  "s9-04": {
+   "sacred": false
+  },
+  "s9-09": {
+   "sacred": false
+  },
+  "s2-04": {
+   "role": "soldier"
+  }
+ },
+ "heads": {
+  "grotesque-05": {
+   "grot": false
+  },
+  "grotesque-16": {
+   "grot": false
+  },
+  "w-expr-13": {
+   "grot": true
+  }
+ }
+}

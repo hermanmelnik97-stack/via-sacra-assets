@@ -1,0 +1,162 @@
+{
+ "arm2-bare-down-a": {
+  "side": "R"
+ },
+ "arm2-bare-down-b": {
+  "side": "R",
+  "both": true
+ },
+ "arm2-bare-fist-a": {
+  "side": "R"
+ },
+ "arm2-bare-fist-b": {
+  "side": "R"
+ },
+ "arm2-bare-low-a": {
+  "side": "R"
+ },
+ "arm2-bare-low-b": {
+  "side": "R"
+ },
+ "arm2-bare-open-a": {
+  "side": "L"
+ },
+ "arm2-bare-open-b": {
+  "side": "L"
+ },
+ "arm2-long-down-a": {
+  "side": "R",
+  "both": true
+ },
+ "arm2-long-down-b": {
+  "side": "R"
+ },
+ "arm2-long-fist-a": {
+  "side": "R"
+ },
+ "arm2-long-fist-b": {
+  "side": "R"
+ },
+ "arm2-long-low-a": {
+  "side": "R"
+ },
+ "arm2-long-low-b": {
+  "side": "R"
+ },
+ "arm2-long-open-a": {
+  "side": "L"
+ },
+ "arm2-long-open-b": {
+  "side": "L"
+ },
+ "arm2-mail-down-a": {
+  "side": "R"
+ },
+ "arm2-mail-down-b": {
+  "side": "R"
+ },
+ "arm2-mail-fist-a": {
+  "side": "R"
+ },
+ "arm2-mail-fist-b": {
+  "side": "R"
+ },
+ "arm2-mail-low-a": {
+  "side": "R"
+ },
+ "arm2-mail-low-b": {
+  "side": "R"
+ },
+ "arm2-mail-open-a": {
+  "side": "L"
+ },
+ "arm2-mail-open-b": {
+  "side": "L"
+ },
+ "arm2-short-down-a": {
+  "side": "R",
+  "both": true
+ },
+ "arm2-short-down-b": {
+  "side": "R"
+ },
+ "arm2-short-fist-a": {
+  "side": "R"
+ },
+ "arm2-short-fist-b": {
+  "side": "R"
+ },
+ "arm2-short-low-a": {
+  "side": "R"
+ },
+ "arm2-short-low-b": {
+  "side": "R"
+ },
+ "arm2-short-open-a": {
+  "side": "L"
+ },
+ "arm2-short-open-b": {
+  "side": "L"
+ },
+ "arm2-tight-down-a": {
+  "side": "R"
+ },
+ "arm2-tight-down-b": {
+  "side": "R"
+ },
+ "arm2-tight-fist-a": {
+  "side": "R"
+ },
+ "arm2-tight-fist-b": {
+  "side": "R"
+ },
+ "arm2-tight-low-a": {
+  "side": "R"
+ },
+ "arm2-tight-low-b": {
+  "side": "R"
+ },
+ "arm2-tight-open-a": {
+  "side": "L"
+ },
+ "arm2-tight-open-b": {
+  "side": "L"
+ },
+ "arm2-wide-down-a": {
+  "side": "R",
+  "both": true
+ },
+ "arm2-wide-down-b": {
+  "side": "L"
+ },
+ "arm2-wide-downfist-a": {
+  "side": "R"
+ },
+ "arm2-wide-downfist-b": {
+  "side": "L"
+ },
+ "arm2-wide-downopen-a": {
+  "side": "L"
+ },
+ "arm2-wide-downopen-b": {
+  "side": "L"
+ },
+ "arm2-wide-fist-a": {
+  "side": "R"
+ },
+ "arm2-wide-fist-b": {
+  "side": "L"
+ },
+ "arm2-wide-low-a": {
+  "side": "R"
+ },
+ "arm2-wide-low-b": {
+  "side": "L"
+ },
+ "arm2-wide-open-a": {
+  "side": "L"
+ },
+ "arm2-wide-open-b": {
+  "side": "L"
+ }
+}
