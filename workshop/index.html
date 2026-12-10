@@ -79,9 +79,9 @@ h2{font-size:20px;margin:18px 0 8px}
       <button class="btn" id="over" aria-pressed="false">Голова поверх тела</button>
     </div>
     <h2>Руки</h2>
-    <p class="hint">Руки есть всегда: ближняя перед телом, дальняя за ним, цвет рукава берётся с одежды. Дальняя повторяет позу ближней, пока не переключишь «Правлю: дальнюю руку». Выбери позу, при необходимости переключи «Двигаю: руку» и поправь положение, поворот и размер.</p>
+    <p class="hint">Руки есть всегда, цвет рукава берётся с одежды. Правая рука стоит слева на картинке, левая справа, у каждой своя поза. Нажми на руку в сетке — она встанет на свою сторону. Зеркалятся только руки с отметкой «↔»: отметь их кнопкой «Годится на обе стороны» или правым кликом по руке. Тяни за голову или за руку прямо на картинке.</p>
     <div class="grid" id="arms"></div>
-    <div class="btns"><button class="btn" id="tgt">Правлю: ближнюю руку</button><button class="btn" id="pside">Какая рука?</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
+    <div class="btns"><button class="btn" id="tgt">Правлю: ближнюю руку</button><button class="btn" id="pside">Годится на обе стороны</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
     <div class="row"><label for="pr">Поворот</label><input type="range" id="pr" min="-90" max="90" step="1" value="0"><output id="pr-o">0</output></div>
     <div class="row"><label for="ps">Размер</label><input type="range" id="ps" min="0.6" max="1.5" step="0.01" value="1"><output id="ps-o">1.00</output></div>
     <h2>Тела</h2>
@@ -141,21 +141,13 @@ function tinted(name, im, col) {
   x.putImageData(d, 0, 0); return tintCache[k] = c;
 }
 // Правая рука стоит слева на картинке (F), левая справа (B). Сторона руки — метка из сетки (без метки = правая).
-// Если у позы нет родной руки нужной стороны, берётся зеркальная копия руки с другой стороны.
+// Руки не зеркалятся сами: левая остаётся левой, правая правой. Зеркалить можно только руки с меткой «обе стороны».
 const ARM0 = { id: 'arm2-long-down-a', x: -0.78, y: 0.10, rot: 14, s: 1, front: true, tint: 'auto', flip: false };
-const BACK0 = { id: 'arm2-long-down-a', x: 0.78, y: 0.10, rot: -14, s: 1, front: true, tint: 'auto', flip: true };
+const BACK0 = { id: 'arm2-wide-down-b', x: 0.78, y: 0.10, rot: 0, s: 1, front: true, tint: 'auto', flip: false };
 const armSide = (id, saved) => { const t = (tagFix['a:' + id] || {}).side; if (t !== undefined) return t; return saved ? '' : (/-b$/.test(id) ? 'L' : 'R'); };
-function armBadges() { document.querySelectorAll('#arms button').forEach(x => { const t = (tagFix['a:' + x.dataset.n] || {}).side; badge(x, t === 'R' ? 'П' : t === 'L' ? 'Л' : '?'); x.style.opacity = t ? 1 : .6; }); }
+function armBadges() { document.querySelectorAll('#arms button').forEach(x => { const t = (tagFix['a:' + x.dataset.n] || {}).side; badge(x, (sideOf(x.dataset.n) === 'L' ? 'Л' : 'П') + (bothOf(x.dataset.n) ? ' ↔' : '')); x.style.opacity = 1; }); }
 const sideOf = id => (tagFix['a:' + id] || {}).side || 'R';
-const poseOf = id => { const m = id.match(/^arm2-(\w+?)-(.+)-([ab])$/); return m ? { sl: m[1], po: m[2], v: m[3] } : null; };
-// рука нужной стороны в той же позе: родная, иначе зеркальная копия этой же руки
-function counterpart(id, side) {
-  const P = poseOf(id); if (!P) return { id, flip: sideOf(id) !== side };
-  if (sideOf(id) === side) return { id, flip: false };
-  const same = Object.keys(ARMS).filter(n => { const Q = poseOf(n); return Q && Q.sl === P.sl && Q.po === P.po && sideOf(n) === side; });
-  const pick = same.find(n => poseOf(n).v === P.v) || same[0];
-  return pick ? { id: pick, flip: false } : { id, flip: true };
-}
+const bothOf = id => !!(tagFix['a:' + id] || {}).both;
 let back = { ...BACK0 }, target = 'F';
 let arm = { ...ARM0 }, moveParts = false, picking = false; const autoCol = {};
 async function shoulderColor(b, bi) {   // медиана цвета одежды под ближним плечом
@@ -347,7 +339,7 @@ function openMenu(btn, x, y) {
       bt2.onclick = async () => { await fix(k, { [key]: v }); openMenu(btn, x, y); }; w.append(bt2); }
     r.append(b, w); menu.append(r); };
   const hdr = document.createElement('b'); hdr.textContent = n; menu.append(hdr);
-  if (isArm) row('Какая рука', [['R', 'правая (ближняя)'], ['L', 'левая (дальняя)'], ['', 'не знаю']], armSide(n, true), 'side');
+  if (isArm) row('Годится на обе стороны (можно зеркалить)', [[true, 'да'], [false, 'нет']], bothOf(n), 'both');
   else if (isHead) { const H = ht(n); row('Пол', [['m', 'мужская'], ['f', 'женская'], ['child', 'детская']], H.sex, 'sex'); row('Вид', [[false, 'обычная'], [true, 'гротеск']], H.grot, 'grot'); }
   else { const B = bt(n); row('Пол', [['m', 'мужское'], ['f', 'женское'], ['u', 'любое']], B.sex, 'sex'); row('Ряса или облачение', [[true, 'да'], [false, 'нет']], B.robe, 'robe'); }
   document.body.append(menu);
@@ -373,18 +365,18 @@ function syncPart() {
   $('tgt').textContent = target === 'F' ? 'Правлю: правую руку (слева)' : 'Правлю: левую руку (справа)';
   document.querySelectorAll('#arms button').forEach(b => b.setAttribute('aria-pressed', !!T() && b.dataset.n === T().id));
   const A = T(); $('pr').value = A?.rot || 0; $('pr-o').textContent = A?.rot || 0; $('ps').value = A?.s || 1; $('ps-o').textContent = (+(A?.s || 1)).toFixed(2);
-  $('pside').textContent = A ? 'Это ' + ({ R: 'правая рука', L: 'левая рука' }[(tagFix['a:' + A.id] || {}).side] || 'рука: ?') : 'Какая рука?';
+  $('pside').textContent = A ? (bothOf(A.id) ? 'Годится на обе стороны: да' : 'Годится на обе стороны: нет') : 'Годится на обе стороны';
   $('pfront').textContent = A && !A.front ? 'Перед телом' : 'За телом'; $('pnone').textContent = A ? 'Убрать эту руку' : 'Вернуть руку';
 }
 $('arms').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.n;
-  // выбранная рука встаёт на свою сторону, вторая рука берётся в той же позе с другой стороны
-  const mine = target === 'F' ? 'R' : 'L', other = target === 'F' ? 'L' : 'R', a = counterpart(n, mine), o = counterpart(n, other);
-  const lean = (id, slot) => /-(down|downfist|downopen)-/.test(id) ? (slot === 'F' ? 14 : -14) : 0;
-  const mk1 = (cur, base, c, slot) => ({ ...(cur || base), id: c.id, flip: c.flip, rot: lean(c.id, slot) });
-  if (target === 'F') { arm = mk1(arm, ARM0, a, 'F'); if (back) back = mk1(back, BACK0, o, 'B'); }
-  else { back = mk1(back, BACK0, a, 'B'); if (arm) arm = mk1(arm, ARM0, o, 'F'); }
+  // рука встаёт на свою сторону; зеркалится только если помечена «обе стороны» и выбрана другая сторона
+  const side = sideOf(n), slot = bothOf(n) ? target : side === 'R' ? 'F' : 'B', flip = bothOf(n) && side !== (slot === 'F' ? 'R' : 'L');
+  const down = /-(down|downfist|downopen)-/.test(n), rot = down && side === 'R' ? (flip ? -14 : 14) : 0;
+  const base = slot === 'F' ? ARM0 : BACK0, cur = slot === 'F' ? arm : back, v = { ...(cur || base), id: n, flip, rot };
+  if (slot === 'F') arm = v; else back = v;
+  target = sel = slot;
   syncPart(); draw(); };
-$('pside').onclick = () => { const A = T(); if (!A) return; const c = (tagFix['a:' + A.id] || {}).side; fix('a:' + A.id, { side: c === 'R' ? 'L' : c === 'L' ? '' : 'R' }).then(syncPart); };
+$('pside').onclick = () => { const A = T(); if (!A) return; fix('a:' + A.id, { both: !bothOf(A.id) }).then(syncPart); };
 $('tgt').onclick = () => { target = target === 'F' ? 'B' : 'F'; sel = target; syncPart(); draw(); };
 $('pick').onclick = () => { picking = !picking; $('pick').setAttribute('aria-pressed', picking); if (picking) say('Нажми на одежду, чтобы взять её цвет для рукава.'); };
 $('pauto').onclick = () => { if (T()) { T().tint = 'auto'; draw(); } };
