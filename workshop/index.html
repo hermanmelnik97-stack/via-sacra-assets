@@ -460,13 +460,14 @@ function pick(x, y) {
   };
   const R = (cv.width / cv.getBoundingClientRect().width) * 14, offs = [[0, 0]];
   for (let k = 0; k < 8; k++) offs.push([Math.cos(k * Math.PI / 4) * R, Math.sin(k * Math.PI / 4) * R]);
-  for (const [near, headPass] of [[false, false], [true, false], [false, true]]) {
-    for (let i = cur.parts.length - 1; i >= 0; i--) {
-      const q = cur.parts[i]; if ((q.k === 'H') !== headPass) continue;
-      if (headPass) { if (hitQ(q, x, y, 160)) return q.k; continue; }
-      for (const [dx, dy] of near ? offs.slice(1) : offs.slice(0, 1)) if (hitQ(q, x + dx, y + dy, 24)) return q.k;
-    }
-  }
+  // 1) точное попадание в предмет или руку; 2) палец рядом: берём то, чего палец касается больше всего точек вокруг; 3) голова
+  for (let i = cur.parts.length - 1; i >= 0; i--) { const q = cur.parts[i]; if (q.k !== 'H' && hitQ(q, x, y, 24)) return q.k; }
+  let bestK = null, best = 0;
+  for (let i = cur.parts.length - 1; i >= 0; i--) { const q = cur.parts[i]; if (q.k === 'H') continue;
+    let c = 0; for (const [dx, dy] of offs.slice(1)) if (hitQ(q, x + dx, y + dy, 24)) c++;
+    if (c > best) { best = c; bestK = q.k; } }
+  if (bestK) return bestK;
+  for (let i = cur.parts.length - 1; i >= 0; i--) { const q = cur.parts[i]; if (q.k === 'H' && hitQ(q, x, y, 160)) return q.k; }
   return null;
 }
 const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
