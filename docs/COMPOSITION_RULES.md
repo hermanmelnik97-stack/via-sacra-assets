@@ -202,3 +202,6 @@ The arm is recoloured to the garment so the sleeve matches the dress:
 5. For a recurring character keep `head`, `body`, `fit` and arms constant between shots; change only the pose arms and the background.
 6. Show Herman a contact sheet (`tools/assemble.py sheet`) of the figures chosen before building a film around them.
 7. When he corrects a figure in the Workshop it is saved to the database; export it again into `data/` (see DATA_FORMATS.md) so the next session learns it.
+
+## Руки: одна и та же рука на обе стороны не ставится
+Случайная раскладка берёт руку своей стороны (L/R по меткам), зеркальные «обе стороны» только если своей стороны с такой позой нет, и никогда не ставит один и тот же рисунок рукой на обе стороны. Старые сохранения, где левая рука это зеркальная копия правой, при открытии в Мастерской получают левую руку заново, а в `tools/assemble.py` их тоже стоит игнорировать.

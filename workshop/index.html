@@ -412,19 +412,22 @@ function randArms(body) {
   const used = all().filter(f => f.body === body).flatMap(f => [f.arm, f.back]).filter(a => a && ARMS[a.id]).map(a => sleeveOf(a.id)).filter(ok);
   const plain = [...new Set(ids.map(sleeveOf))].filter(sv => ok(sv) && sv !== 'bare' && sv !== 'mail');
   const sv = used.length ? rnd(used) : rnd(plain.length ? plain : [...new Set(ids.map(sleeveOf))].filter(ok));
-  const choose = (side, pRaised) => { const P = pool(sv, side), up = P.filter(isRaised), dn = P.filter(i => !isRaised(i)), want = Math.random() < pRaised ? up : dn;
-    return rnd(want.length ? want : P.length ? P : ids); };
-  return { arm: mkArm('F', choose('R', 0.35), body), back: mkArm('B', choose('L', 0.4), body) };
+  // своя сторона важнее зеркальных «обе стороны»; одна и та же рука на обе стороны не ставится никогда
+  const choose = (side, pRaised, not) => { const P = pool(sv, side).filter(i => i !== not), nat = P.filter(i => sideOf(i) === side && !bothOf(i)), isUp = Math.random() < pRaised,
+      pick = L => { const w = L.filter(i => isRaised(i) === isUp); return w.length ? w : L; };
+    return rnd(nat.length ? pick(nat) : P.length ? pick(P) : ids.filter(i => i !== not)); };
+  const a = choose('R', 0.35); return { arm: mkArm('F', a, body), back: mkArm('B', choose('L', 0.4, a), body) };
 }
 function load() {
-  const f = fits[key()];
+  const f = fits[key()]; let dup = false;
   fit = f ? { dx: 0, dy: 0, scale: 1, rot: 0, over: false, ...f } : auto();
-  if (f && 'arm' in f) { arm = f.arm ? { ...ARM0, ...f.arm } : null; back = f.back === undefined ? { ...BACK0 } : f.back ? { ...BACK0, ...f.back } : null; }
+  if (f && 'arm' in f) { arm = f.arm ? { ...ARM0, ...f.arm } : null; back = f.back === undefined ? { ...BACK0 } : f.back ? { ...BACK0, ...f.back } : null;
+    if (arm && back && arm.id === back.id && ARMS[arm.id]) { const r = randArms(bodyName); back = r.back.id === arm.id ? back : r.back; dup = true; } }
   else { const r = randArms(bodyName); arm = r.arm; back = r.back; }
   if (f && Array.isArray(f.props)) props = f.props.map(p => ({ ...p })); else if (!keepProps) props = [];
   selP = -1; if (String(sel)[0] === 'P') sel = 'H'; syncProp();
   lastBody = bodyName; syncPart();
-  say(f ? 'Эта пара уже сохранена — можно поправить.' : ''); sync(); draw();
+  say(dup ? 'В сохранении были две одинаковые руки: левую заменил. Проверь и сохрани.' : f ? 'Эта пара уже сохранена — можно поправить.' : ''); sync(); draw();
 }
 function marks() {
   const hs = new Set(), bs = new Set();
