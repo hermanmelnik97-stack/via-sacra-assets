@@ -205,3 +205,10 @@ The arm is recoloured to the garment so the sleeve matches the dress:
 
 ## Руки: одна и та же рука на обе стороны не ставится
 Случайная раскладка берёт руку своей стороны (L/R по меткам), зеркальные «обе стороны» только если своей стороны с такой позой нет, и никогда не ставит один и тот же рисунок рукой на обе стороны. Старые сохранения, где левая рука это зеркальная копия правой, при открытии в Мастерской получают левую руку заново, а в `tools/assemble.py` их тоже стоит игнорировать.
+
+## Left arms (Herman, 2026-12-10)
+The 18 arms that were tagged `L` in the Workshop (`was: "L"` in `data/arm_tags.json`) are in fact RIGHT arms: used unmirrored in the left slot (B)
+they look wrong in films. They are now tagged `side: R, both: true`, so the left slot (B) always gets a mirrored right arm. There are no native left arms in the kit.
+
+Update, same day: mirrored right arms in the left slot also look wrong (Herman). Until proper left arms are drawn, films and `random_arms` leave the left arm out
+(`LEFT_ARM = False` in `tools/assemble.py`): the mantle/robe covers that side and the figure reads naturally. The Workshop still has the left slot for manual work.

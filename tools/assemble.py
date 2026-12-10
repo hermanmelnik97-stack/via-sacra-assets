@@ -25,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WS = os.path.join(ROOT, 'workshop')
 DATA = os.path.join(ROOT, 'data')
 
+LEFT_ARM = False     # True = random_arms also fills the left slot (B). Off until proper left arms exist.
 DEF = dict(dx=0.06, dy=-0.09, scale=1.36, rot=0.0)          # global fallback head fit
 HEAD_H = 1.45        # head (with neck) height in H at scale 1.0
 NECK_DROP = 0.30     # bottom of the neck sits 0.30 H below the collar notch
@@ -180,6 +181,8 @@ class Kit:
             w = [i for i in L if is_raised(i) == (rng.random() < p_raised)]
             return rng.choice(w or L or [i for i in ids if i != not_id])
         a = choose('R', 0.35)
+        if not LEFT_ARM:     # Herman 2026-12-10: the kit has no usable left arm (L-tagged arms are right arms; mirrored ones look wrong)
+            return dict(F=self.make_arm('F', a, body), B=None)
         return dict(F=self.make_arm('F', a, body), B=self.make_arm('B', choose('L', 0.40, a), body))
 
     # ------------------------------------------------------------------ valid pairs
@@ -337,8 +340,7 @@ class Kit:
             parts.append(('P' + slot, im, dict(tx=hand_pts[slot][0], ty=hand_pts[slot][1], rot=0, flip=False,
                                                x0=-gx * kx, y0=-gy * ky, w=im.width * kx, h=ph), 0.8 if slot == 'B' else 1.0))
         if halo:
-            key = halo if isinstance(halo, str) else 'liturgy-passion/halo'
-            im = self.prop_image(key); d = hw * 1.25
+            im = self.prop_image(halo) if isinstance(halo, str) else drawn_halo(); d = hw * 1.25
             cy = hy - hh * .62
             parts.append(('halo', im, dict(tx=hx, ty=cy, rot=fit['rot'], flip=False, x0=-d / 2, y0=-d * im.height / im.width / 2, w=d,
                                            h=d * im.height / im.width), 1.0))
@@ -399,6 +401,35 @@ class Kit:
         to = lambda x, y: ((x + ox) * S - bbox[0], (y + oy) * S - bbox[1])
         return out, dict(feet=to(b['w'] / 2, b['h']), hands={k: to(*v) for k, v in hand_pts.items()},
                          H=H * S, seated=self.is_seated(body), head_top=to(hx, hy - hh))
+
+
+# ---------------------------------------------------------------------- drawn halo
+_HALO = None
+def drawn_halo(n=640):
+    """Herman: the cut-out halos look wrong, so halos are drawn: a flat gold disc behind the head, ink outline,
+    darker rim band, an inner ring and a ring of punched dots (gold leaf, as in the manuscripts)."""
+    global _HALO
+    if _HALO is not None:
+        return _HALO
+    import cv2
+    rng = np.random.default_rng(3); c = n // 2; r = int(n * .47)
+    img = np.zeros((n, n, 4), np.uint8)
+    base = np.zeros((n, n, 3), np.float32) + np.array([226, 176, 72], np.float32)
+    g = cv2.resize(rng.random((n // 4, n // 4)).astype(np.float32), (n, n), interpolation=cv2.INTER_CUBIC)
+    base *= (.92 + .16 * g)[..., None]
+    yy, xx = np.mgrid[0:n, 0:n]; dd = np.hypot(xx - c, yy - c)
+    base *= np.where(dd > r * .86, .82, 1.0)[..., None]
+    rgb = np.ascontiguousarray(np.clip(base, 0, 255).astype(np.uint8))
+    cv2.circle(rgb, (c, c), int(r * .80), (150, 104, 40), 3, cv2.LINE_AA)
+    for i in range(36):
+        a = 2 * math.pi * i / 36
+        cv2.circle(rgb, (int(c + r * .92 * math.cos(a)), int(c + r * .92 * math.sin(a))), 5, (120, 76, 30), -1, cv2.LINE_AA)
+        cv2.circle(rgb, (int(c + r * .92 * math.cos(a) - 1), int(c + r * .92 * math.sin(a) - 1)), 2, (250, 232, 170), -1, cv2.LINE_AA)
+    cv2.circle(rgb, (c, c), r, (58, 38, 26), 7, cv2.LINE_AA)
+    img[..., :3] = rgb
+    m = np.zeros((n, n), np.uint8); cv2.circle(m, (c, c), r + 3, 255, -1, cv2.LINE_AA); img[..., 3] = m
+    _HALO = Image.fromarray(img, 'RGBA')
+    return _HALO
 
 
 # ---------------------------------------------------------------------- CLI
