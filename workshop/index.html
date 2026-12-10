@@ -90,14 +90,12 @@ h2{font-size:20px;margin:18px 0 8px}
     </div>
     <h2>Тела</h2>
     <div class="filters"><select id="f-bs"><option value="">любой пол</option><option value="m">мужские</option><option value="f">женские</option><option value="u">для всех</option></select>
-      <select id="f-bsa"><option value="">сакральные и нет</option><option value="1">сакральные</option><option value="0">не сакральные</option></select>
-      <select id="f-br"><option value="">любой сан</option></select></div>
+      <select id="f-br"><option value="">любая одежда</option><option value="1">рясы и облачения</option><option value="0">обычная одежда</option></select></div>
     <p class="hint">Правой кнопкой мыши или касанием двумя пальцами по картинке — быстро поменять метки.</p>
     <div class="grid tall" id="bodies"></div>
     <h2>Головы</h2>
     <div class="filters"><select id="f-hs"><option value="">любой пол</option><option value="m">мужские</option><option value="f">женские</option><option value="child">детские</option></select>
       <select id="f-hg"><option value="">обычные и гротеск</option><option value="0">обычные</option><option value="1">гротеск</option></select>
-      <select id="f-hh"><option value="">любой убор</option></select>
       <button class="btn" id="allh" aria-pressed="false">Не только подходящие</button></div>
     <p class="hint" id="h-empty" hidden>Под эти условия голов нет. Сбрось фильтры или нажми «Не только подходящие».</p>
     <div class="grid" id="heads"></div>
@@ -112,16 +110,14 @@ const idx = await (await fetch('index.json')).json();
 const BODY = await (await fetch('bodies.json')).json();
 const TAGS = await (await fetch('tags.json')).json().catch(() => ({ bodies: {}, heads: {}, rules: { sacred: [], hats: {} } }));
 let tagFix = {};   // правки меток из базы: 'b:имя' / 'h:имя'
-const bt = n => { const t = { sex: 'u', role: 'common', ...(TAGS.bodies[n] || {}), ...(tagFix['b:' + n] || {}) }; if (t.sacred === undefined) t.sacred = (TAGS.rules?.sacred || []).includes(t.role); return t; };
+const bt = n => { const t = { sex: 'u', role: 'common', ...(TAGS.bodies[n] || {}), ...(tagFix['b:' + n] || {}) }; if (t.robe === undefined) t.robe = ['monk', 'clergy', 'nun'].includes(t.role); return t; };
 const ht = n => ({ sex: 'm', grot: false, hat: 'none', ...(TAGS.heads[n] || {}), ...(tagFix['h:' + n] || {}) });
 const R = TAGS.rules;
 function why(h, b) {   // пустая строка — пара допустима, иначе причина
   const H = ht(h), B = bt(b);
   if (H.sex === 'child') return 'детская голова на взрослом теле';
-  if (H.hat === 'demon') return 'голова демона';
   if (B.sex !== 'u' && H.sex !== B.sex) return B.sex === 'f' ? 'мужская голова на женском теле' : 'женская голова на мужском теле';
-  if (H.grot && B.sacred) return 'гротескная голова на сакральном теле';
-  if (!(R.hats[B.role] || []).includes(H.hat)) return 'головной убор «' + HAT[H.hat] + '» не подходит: ' + ROLE[B.role].toLowerCase();
+  if (H.grot && B.robe) return 'гротескная голова на рясе или облачении';
   return '';
 }
 const ROLE = { holy: 'Библейский/святой', clergy: 'Духовенство', monk: 'Монах', nun: 'Монахиня', royal: 'Знать', ancient: 'Античность', soldier: 'Воин', common: 'Простой люд', poor: 'Бедняк' };
@@ -198,13 +194,13 @@ function sync() {
   $('hr').value = fit.rot; $('hr-o').textContent = fit.rot;
   $('over').setAttribute('aria-pressed', !!fit.over);
   document.querySelectorAll('#bodies button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === bodyName));
-  const fv = id => $(id).value, headFilter = !!(fv('f-hs') || fv('f-hg') || fv('f-hh'));
+  const fv = id => $(id).value, headFilter = !!(fv('f-hs') || fv('f-hg'));
   document.querySelectorAll('#heads button').forEach(x => { const n = x.dataset.n, H = ht(n); x.setAttribute('aria-pressed', n === headName); const bad = why(n, bodyName);
-    const pass = (!fv('f-hs') || H.sex === fv('f-hs')) && (!fv('f-hg') || +H.grot === +fv('f-hg')) && (!fv('f-hh') || H.hat === fv('f-hh'));
+    const pass = (!fv('f-hs') || H.sex === fv('f-hs')) && (!fv('f-hg') || +H.grot === +fv('f-hg'));
     x.hidden = !pass || (!!bad && !showAll && !headFilter); x.classList.toggle('off', !!bad); badge(x, (H.sex === 'f' ? '♀' : H.sex === 'child' ? 'реб' : '♂') + (H.grot ? ' гр' : '')); });
   document.querySelectorAll('#bodies button').forEach(x => { const B = bt(x.dataset.n);
-    x.hidden = !((!fv('f-bs') || B.sex === fv('f-bs')) && (!fv('f-bsa') || +B.sacred === +fv('f-bsa')) && (!fv('f-br') || B.role === fv('f-br')));
-    badge(x, (B.sex === 'f' ? '♀' : B.sex === 'm' ? '♂' : '⚥') + (B.sacred ? ' ✝' : '')); });
+    x.hidden = !((!fv('f-bs') || B.sex === fv('f-bs')) && (!fv('f-br') || +B.robe === +fv('f-br')));
+    badge(x, (B.sex === 'f' ? '♀' : B.sex === 'm' ? '♂' : '⚥') + (B.robe ? ' ✝' : '')); });
   const nh = [...document.querySelectorAll('#heads button')].filter(x => !x.hidden).length;
   $('h-empty').hidden = nh > 0;
   tagLine();
@@ -215,14 +211,12 @@ async function fix(k, patch) { tagFix[k] = { ...(tagFix[k] || {}), ...patch }; s
   try { await db.doc('tags/' + k.replace(':', '_')).set({ key: k, ...tagFix[k], at: Date.now() }); } catch (e) { say('Метка не сохранилась: ' + (e.message || e)); } }
 function tagLine() {
   const B = bt(bodyName), H = ht(headName), w = why(headName, bodyName);
-  $('tags').innerHTML = `<div class="line"><b>Тело</b><select id="t-bs">${opt({ m: 'мужское', f: 'женское', u: 'любое' }, B.sex)}</select><select id="t-br">${opt(ROLE, B.role)}</select><select id="t-bsa">${opt({ 1: 'сакральное', 0: 'не сакральное' }, B.sacred ? '1' : '0')}</select></div>
-  <div class="line"><b>Голова</b><select id="t-hs">${opt({ m: 'мужская', f: 'женская', child: 'детская' }, H.sex)}</select><select id="t-hh">${opt(HAT, H.hat)}</select><select id="t-hg">${opt({ 0: 'обычная', 1: 'гротеск' }, H.grot ? '1' : '0')}</select></div>
-  <div class="line ${w ? 'warn' : ''}">${w ? 'Не подходит: ' + w : 'Пара подходит по правилам.'}</div>`;
-  $('t-bsa').onchange = e => fix('b:' + bodyName, { sacred: e.target.value === '1' });
+  $('tags').innerHTML = `<div class="line"><b>Тело</b><select id="t-bs">${opt({ m: 'мужское', f: 'женское', u: 'любое' }, B.sex)}</select><select id="t-br">${opt({ 0: 'обычная одежда', 1: 'ряса или облачение' }, B.robe ? '1' : '0')}</select></div>
+  <div class="line"><b>Голова</b><select id="t-hs">${opt({ m: 'мужская', f: 'женская', child: 'детская' }, H.sex)}</select><select id="t-hg">${opt({ 0: 'обычная', 1: 'гротеск' }, H.grot ? '1' : '0')}</select></div>
+  <div class="line ${w ? 'warn' : ''}">${w ? 'Не подходит: ' + w : 'Пара подходит.'}</div>`;
   $('t-bs').onchange = e => fix('b:' + bodyName, { sex: e.target.value });
-  $('t-br').onchange = e => fix('b:' + bodyName, { role: e.target.value });
+  $('t-br').onchange = e => fix('b:' + bodyName, { robe: e.target.value === '1' });
   $('t-hs').onchange = e => fix('h:' + headName, { sex: e.target.value });
-  $('t-hh').onchange = e => fix('h:' + headName, { hat: e.target.value });
   $('t-hg').onchange = e => fix('h:' + headName, { grot: e.target.value === '1' });
 }
 // Автомат учится на всех сохранённых посадках, пересчитывается после каждого сохранения.
@@ -297,9 +291,7 @@ $('rand').onclick = () => {
   for (let t = 0; t < 50; t++) { const b = idx.bodies[Math.random() * idx.bodies.length | 0], ok = idx.heads.filter(h => !why(h, b));
     if (ok.length) { bodyName = b; headName = ok[Math.random() * ok.length | 0]; break; } }
   load(); };
-Object.entries(ROLE).forEach(([k, t]) => $('f-br').add(new Option(t, k)));
-Object.entries(HAT).forEach(([k, t]) => $('f-hh').add(new Option(t, k)));
-['f-bs', 'f-bsa', 'f-br', 'f-hs', 'f-hg', 'f-hh'].forEach(id => $(id).onchange = sync);
+['f-bs', 'f-br', 'f-hs', 'f-hg'].forEach(id => $(id).onchange = sync);
 let menu = null;
 const closeMenu = () => { menu?.remove(); menu = null; };
 document.addEventListener('pointerdown', e => { if (menu && !menu.contains(e.target)) closeMenu(); });
@@ -312,7 +304,7 @@ function openMenu(btn, x, y) {
     r.append(b, w); menu.append(r); };
   const hdr = document.createElement('b'); hdr.textContent = n; menu.append(hdr);
   if (isHead) { const H = ht(n); row('Пол', [['m', 'мужская'], ['f', 'женская'], ['child', 'детская']], H.sex, 'sex'); row('Вид', [[false, 'обычная'], [true, 'гротеск']], H.grot, 'grot'); }
-  else { const B = bt(n); row('Пол', [['m', 'мужское'], ['f', 'женское'], ['u', 'любое']], B.sex, 'sex'); row('Сакральное', [[true, 'да'], [false, 'нет']], B.sacred, 'sacred'); }
+  else { const B = bt(n); row('Пол', [['m', 'мужское'], ['f', 'женское'], ['u', 'любое']], B.sex, 'sex'); row('Ряса или облачение', [[true, 'да'], [false, 'нет']], B.robe, 'robe'); }
   document.body.append(menu);
   const r = menu.getBoundingClientRect(); menu.style.left = Math.min(x, innerWidth - r.width - 8) + 'px'; menu.style.top = Math.min(y, innerHeight - r.height - 8) + 'px';
 }
