@@ -1,1 +1,506 @@
-{"arm2-long-down-a": {"w": 163, "h": 352, "ref": 352}, "arm2-long-down-b": {"w": 174, "h": 339, "ref": 352}, "arm2-long-fist-a": {"w": 218, "h": 227, "ref": 352}, "arm2-long-fist-b": {"w": 204, "h": 241, "ref": 352}, "arm2-long-low-a": {"w": 210, "h": 263, "ref": 352}, "arm2-long-low-b": {"w": 188, "h": 280, "ref": 352}, "arm2-long-open-a": {"w": 281, "h": 182, "ref": 352}, "arm2-long-open-b": {"w": 281, "h": 181, "ref": 352}, "arm2-short-down-a": {"w": 169, "h": 352, "ref": 352}, "arm2-short-down-b": {"w": 181, "h": 339, "ref": 352}, "arm2-short-fist-a": {"w": 218, "h": 190, "ref": 352}, "arm2-short-fist-b": {"w": 202, "h": 188, "ref": 352}, "arm2-short-low-a": {"w": 217, "h": 255, "ref": 352}, "arm2-short-low-b": {"w": 191, "h": 280, "ref": 352}, "arm2-short-open-a": {"w": 281, "h": 172, "ref": 352}, "arm2-short-open-b": {"w": 281, "h": 171, "ref": 352}, "arm2-bare-down-a": {"w": 150, "h": 351, "notint": true, "ref": 351}, "arm2-bare-low-a": {"w": 201, "h": 253, "notint": true, "ref": 351}, "arm2-bare-fist-a": {"w": 216, "h": 189, "notint": true, "ref": 351}, "arm2-bare-open-a": {"w": 282, "h": 169, "notint": true, "ref": 351}, "arm2-bare-down-b": {"w": 168, "h": 337, "notint": true, "ref": 351}, "arm2-bare-low-b": {"w": 181, "h": 278, "notint": true, "ref": 351}, "arm2-bare-fist-b": {"w": 194, "h": 186, "notint": true, "ref": 351}, "arm2-bare-open-b": {"w": 281, "h": 169, "notint": true, "ref": 351}, "arm2-mail-down-a": {"w": 156, "h": 352, "notint": true, "ref": 352}, "arm2-mail-low-a": {"w": 207, "h": 254, "notint": true, "ref": 352}, "arm2-mail-fist-a": {"w": 218, "h": 193, "notint": true, "ref": 352}, "arm2-mail-open-a": {"w": 281, "h": 176, "notint": true, "ref": 352}, "arm2-mail-down-b": {"w": 171, "h": 339, "notint": true, "ref": 352}, "arm2-mail-low-b": {"w": 187, "h": 280, "notint": true, "ref": 352}, "arm2-mail-fist-b": {"w": 198, "h": 200, "notint": true, "ref": 352}, "arm2-mail-open-b": {"w": 282, "h": 175, "notint": true, "ref": 352}, "arm2-tight-down-a": {"w": 155, "h": 352, "notint": false, "ref": 352}, "arm2-tight-low-a": {"w": 204, "h": 255, "notint": false, "ref": 352}, "arm2-tight-fist-a": {"w": 218, "h": 192, "notint": false, "ref": 352}, "arm2-tight-open-a": {"w": 281, "h": 174, "notint": false, "ref": 352}, "arm2-tight-down-b": {"w": 171, "h": 339, "notint": false, "ref": 352}, "arm2-tight-low-b": {"w": 185, "h": 280, "notint": false, "ref": 352}, "arm2-tight-fist-b": {"w": 198, "h": 200, "notint": false, "ref": 352}, "arm2-tight-open-b": {"w": 282, "h": 172, "notint": false, "ref": 352}, "arm2-wide-down-a": {"w": 75, "h": 259, "notint": false, "ref": 259}, "arm2-wide-downfist-a": {"w": 77, "h": 239, "notint": false, "ref": 259}, "arm2-wide-downopen-a": {"w": 81, "h": 259, "notint": false, "ref": 259}, "arm2-wide-low-a": {"w": 150, "h": 203, "notint": false, "ref": 259}, "arm2-wide-fist-a": {"w": 144, "h": 181, "notint": false, "ref": 259}, "arm2-wide-open-a": {"w": 171, "h": 164, "notint": false, "ref": 259}, "arm2-wide-down-b": {"w": 75, "h": 255, "notint": false, "ref": 259}, "arm2-wide-downfist-b": {"w": 81, "h": 237, "notint": false, "ref": 259}, "arm2-wide-downopen-b": {"w": 101, "h": 252, "notint": false, "ref": 259}, "arm2-wide-low-b": {"w": 149, "h": 198, "notint": false, "ref": 259}, "arm2-wide-fist-b": {"w": 134, "h": 169, "notint": false, "ref": 259}, "arm2-wide-open-b": {"w": 155, "h": 158, "notint": false, "ref": 259}}
+{
+"arm2-long-down-a": {
+"w": 163,
+"h": 352,
+"ref": 352,
+"hand": [
+131.5,
+319.6
+]
+},
+"arm2-long-down-b": {
+"w": 174,
+"h": 339,
+"ref": 352,
+"hand": [
+144.7,
+308.5
+]
+},
+"arm2-long-fist-a": {
+"w": 218,
+"h": 227,
+"ref": 352,
+"hand": [
+192.7,
+131.0
+]
+},
+"arm2-long-fist-b": {
+"w": 204,
+"h": 241,
+"ref": 352,
+"hand": [
+176.7,
+167.6
+]
+},
+"arm2-long-low-a": {
+"w": 210,
+"h": 263,
+"ref": 352,
+"hand": [
+184.7,
+226.5
+]
+},
+"arm2-long-low-b": {
+"w": 188,
+"h": 280,
+"ref": 352,
+"hand": [
+164.5,
+249.9
+]
+},
+"arm2-long-open-a": {
+"w": 281,
+"h": 182,
+"ref": 352,
+"hand": [
+251.7,
+45.9
+]
+},
+"arm2-long-open-b": {
+"w": 281,
+"h": 181,
+"ref": 352,
+"hand": [
+249.8,
+50.1
+]
+},
+"arm2-short-down-a": {
+"w": 169,
+"h": 352,
+"ref": 352,
+"hand": [
+137.7,
+316.9
+]
+},
+"arm2-short-down-b": {
+"w": 181,
+"h": 339,
+"ref": 352,
+"hand": [
+151.7,
+305.7
+]
+},
+"arm2-short-fist-a": {
+"w": 218,
+"h": 190,
+"ref": 352,
+"hand": [
+187.8,
+132.5
+]
+},
+"arm2-short-fist-b": {
+"w": 202,
+"h": 188,
+"ref": 352,
+"hand": [
+174.3,
+167.4
+]
+},
+"arm2-short-low-a": {
+"w": 217,
+"h": 255,
+"ref": 352,
+"hand": [
+192.4,
+225.2
+]
+},
+"arm2-short-low-b": {
+"w": 191,
+"h": 280,
+"ref": 352,
+"hand": [
+167.9,
+249.3
+]
+},
+"arm2-short-open-a": {
+"w": 281,
+"h": 172,
+"ref": 352,
+"hand": [
+251.7,
+46.0
+]
+},
+"arm2-short-open-b": {
+"w": 281,
+"h": 171,
+"ref": 352,
+"hand": [
+249.6,
+50.4
+]
+},
+"arm2-bare-down-a": {
+"w": 150,
+"h": 351,
+"notint": true,
+"ref": 351,
+"hand": [
+114.8,
+304.2
+]
+},
+"arm2-bare-low-a": {
+"w": 201,
+"h": 253,
+"notint": true,
+"ref": 351,
+"hand": [
+167.8,
+215.2
+]
+},
+"arm2-bare-fist-a": {
+"w": 216,
+"h": 189,
+"notint": true,
+"ref": 351,
+"hand": [
+155.6,
+140.9
+]
+},
+"arm2-bare-open-a": {
+"w": 282,
+"h": 169,
+"notint": true,
+"ref": 351,
+"hand": [
+227.5,
+60.4
+]
+},
+"arm2-bare-down-b": {
+"w": 168,
+"h": 337,
+"notint": true,
+"ref": 351,
+"hand": [
+133.5,
+293.5
+]
+},
+"arm2-bare-low-b": {
+"w": 181,
+"h": 278,
+"notint": true,
+"ref": 351,
+"hand": [
+151.1,
+237.3
+]
+},
+"arm2-bare-fist-b": {
+"w": 194,
+"h": 186,
+"notint": true,
+"ref": 351,
+"hand": [
+162.4,
+161.3
+]
+},
+"arm2-bare-open-b": {
+"w": 281,
+"h": 169,
+"notint": true,
+"ref": 351,
+"hand": [
+218.6,
+69.3
+]
+},
+"arm2-mail-down-a": {
+"w": 156,
+"h": 352,
+"notint": true,
+"ref": 352,
+"hand": [
+124.9,
+321.6
+]
+},
+"arm2-mail-low-a": {
+"w": 207,
+"h": 254,
+"notint": true,
+"ref": 352,
+"hand": [
+183.4,
+226.8
+]
+},
+"arm2-mail-fist-a": {
+"w": 218,
+"h": 193,
+"notint": true,
+"ref": 352,
+"hand": [
+193.3,
+131.1
+]
+},
+"arm2-mail-open-a": {
+"w": 281,
+"h": 176,
+"notint": true,
+"ref": 352,
+"hand": [
+252.3,
+45.3
+]
+},
+"arm2-mail-down-b": {
+"w": 171,
+"h": 339,
+"notint": true,
+"ref": 352,
+"hand": [
+140.9,
+309.7
+]
+},
+"arm2-mail-low-b": {
+"w": 187,
+"h": 280,
+"notint": true,
+"ref": 352,
+"hand": [
+164.3,
+252.0
+]
+},
+"arm2-mail-fist-b": {
+"w": 198,
+"h": 200,
+"notint": true,
+"ref": 352,
+"hand": [
+171.4,
+167.1
+]
+},
+"arm2-mail-open-b": {
+"w": 282,
+"h": 175,
+"notint": true,
+"ref": 352,
+"hand": [
+252.1,
+49.6
+]
+},
+"arm2-tight-down-a": {
+"w": 155,
+"h": 352,
+"notint": false,
+"ref": 352,
+"hand": [
+123.3,
+319.3
+]
+},
+"arm2-tight-low-a": {
+"w": 204,
+"h": 255,
+"notint": false,
+"ref": 352,
+"hand": [
+180.2,
+226.2
+]
+},
+"arm2-tight-fist-a": {
+"w": 218,
+"h": 192,
+"notint": false,
+"ref": 352,
+"hand": [
+192.9,
+131.4
+]
+},
+"arm2-tight-open-a": {
+"w": 281,
+"h": 174,
+"notint": false,
+"ref": 352,
+"hand": [
+252.4,
+45.3
+]
+},
+"arm2-tight-down-b": {
+"w": 171,
+"h": 339,
+"notint": false,
+"ref": 352,
+"hand": [
+142.0,
+308.0
+]
+},
+"arm2-tight-low-b": {
+"w": 185,
+"h": 280,
+"notint": false,
+"ref": 352,
+"hand": [
+162.4,
+250.8
+]
+},
+"arm2-tight-fist-b": {
+"w": 198,
+"h": 200,
+"notint": false,
+"ref": 352,
+"hand": [
+170.7,
+167.9
+]
+},
+"arm2-tight-open-b": {
+"w": 282,
+"h": 172,
+"notint": false,
+"ref": 352,
+"hand": [
+250.8,
+50.0
+]
+},
+"arm2-wide-down-a": {
+"w": 75,
+"h": 259,
+"notint": false,
+"ref": 259,
+"hand": [
+49.7,
+232.2
+]
+},
+"arm2-wide-downfist-a": {
+"w": 77,
+"h": 239,
+"notint": false,
+"ref": 259,
+"hand": [
+54.2,
+223.7
+]
+},
+"arm2-wide-downopen-a": {
+"w": 81,
+"h": 259,
+"notint": false,
+"ref": 259,
+"hand": [
+55.0,
+233.4
+]
+},
+"arm2-wide-low-a": {
+"w": 150,
+"h": 203,
+"notint": false,
+"ref": 259,
+"hand": [
+129.0,
+160.2
+]
+},
+"arm2-wide-fist-a": {
+"w": 144,
+"h": 181,
+"notint": false,
+"ref": 259,
+"hand": [
+121.4,
+113.4
+]
+},
+"arm2-wide-open-a": {
+"w": 171,
+"h": 164,
+"notint": false,
+"ref": 259,
+"hand": [
+145.7,
+77.7
+]
+},
+"arm2-wide-down-b": {
+"w": 75,
+"h": 255,
+"notint": false,
+"ref": 259,
+"hand": [
+58.2,
+228.9
+]
+},
+"arm2-wide-downfist-b": {
+"w": 81,
+"h": 237,
+"notint": false,
+"ref": 259,
+"hand": [
+63.8,
+220.2
+]
+},
+"arm2-wide-downopen-b": {
+"w": 101,
+"h": 252,
+"notint": false,
+"ref": 259,
+"hand": [
+75.9,
+228.5
+]
+},
+"arm2-wide-low-b": {
+"w": 149,
+"h": 198,
+"notint": false,
+"ref": 259,
+"hand": [
+127.8,
+154.1
+]
+},
+"arm2-wide-fist-b": {
+"w": 134,
+"h": 169,
+"notint": false,
+"ref": 259,
+"hand": [
+111.2,
+104.5
+]
+},
+"arm2-wide-open-b": {
+"w": 155,
+"h": 158,
+"notint": false,
+"ref": 259,
+"hand": [
+126.1,
+73.2
+]
+}
+}

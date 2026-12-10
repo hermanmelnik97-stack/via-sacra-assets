@@ -1,0 +1,286 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "kind": "outdoor",
+ "bg": "gold",
+ "seed": 11,
+ "palette": {
+  "ground": [
+   104,
+   124,
+   72
+  ]
+ },
+ "items": [
+  {
+   "id": "far0",
+   "prop": "mountains-rocks/peaks-blue",
+   "x": -0.007176439233830059,
+   "depth": 0.9781218055379763,
+   "scale": 0.9855496961798695,
+   "flip": false
+  },
+  {
+   "id": "far1",
+   "prop": "mountains-rocks/mountain-red",
+   "x": 0.2788259079292519,
+   "depth": 0.9511908639041806,
+   "scale": 1.0389648160650404,
+   "flip": false
+  },
+  {
+   "id": "far2",
+   "prop": "mountains-rocks/mountain-green-path",
+   "x": 0.6769245116641731,
+   "depth": 0.9141795129259457,
+   "scale": 1.0116080525733036,
+   "flip": false
+  },
+  {
+   "id": "far3",
+   "prop": "mountains-rocks/mountain-blue-banded",
+   "x": 1.0614523807008804,
+   "depth": 0.9396159976458235,
+   "scale": 0.9858984596742447,
+   "flip": false
+  },
+  {
+   "id": "hill0",
+   "prop": "mountains-rocks/desert-rocky",
+   "x": 0.6231284515187199,
+   "depth": 0.8581212112954971,
+   "scale": 0.8189494760175448
+  },
+  {
+   "id": "hill1",
+   "prop": "mountains-rocks/cliff-grass",
+   "x": 0.19020826279792913,
+   "depth": 0.781452591776478,
+   "scale": 0.8090247767674367
+  },
+  {
+   "id": "hill2",
+   "prop": "mountains-rocks/rock-arch",
+   "x": 0.32629335254826475,
+   "depth": 0.8268247276508475,
+   "scale": 0.8585964132527801
+  },
+  {
+   "id": "build0",
+   "prop": "castles-churches/chapel",
+   "x": 0.16726709282141072,
+   "depth": 0.5440563605814862,
+   "flip": false
+  },
+  {
+   "id": "tree0",
+   "prop": "trees-plants/tree-yellow",
+   "x": 0.8402155494928618,
+   "depth": 0.5831238485991798,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree1",
+   "prop": "trees-plants/palm",
+   "x": 0.7579900490467689,
+   "depth": 0.5051538565428255,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree2",
+   "prop": "trees-plants/cypress",
+   "x": 0.0702234995599259,
+   "depth": 0.6065151545641627,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree3",
+   "prop": "trees-plants/palm-red",
+   "x": 0.10780310516494229,
+   "depth": 0.41636115725789524,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "plant0",
+   "prop": "trees-plants/bush",
+   "x": 0.1694619546605609,
+   "depth": 0.13905632225081913,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "plant1",
+   "prop": "trees-plants/bush-2",
+   "x": 0.9960717882348584,
+   "depth": 0.0629687101465147,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "animal0",
+   "prop": "animals/wolf-grey",
+   "x": 0.2927980281651284,
+   "depth": 0.14265749157156424,
+   "flip": true,
+   "anim": {
+    "bob": 0.003
+   }
+  },
+  {
+   "id": "flyer0",
+   "prop": "birds-beasts/bird-flying-blue",
+   "x": 0.20767717508308856,
+   "depth": 0.5121048087650082,
+   "alt": 1.006573008268595,
+   "anim": {
+    "drift": [
+     0.03,
+     0.03
+    ]
+   }
+  },
+  {
+   "id": "fig0",
+   "figure": {
+    "head": "w-06",
+    "body": "s2-00",
+    "seed": 493,
+    "hold": {
+     "F": "weapons-tools/trumpet"
+    },
+    "halo": true,
+    "wings": "wings/wing-folded-a-cream",
+    "arms": {
+     "F": {
+      "id": "arm2-tight-down-b",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-tight-open-b",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.20264261328606634,
+   "depth": 0.039427463707205436,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "angel"
+  },
+  {
+   "id": "fig1",
+   "figure": {
+    "head": "m-mix-01",
+    "body": "s1-02",
+    "seed": 630491,
+    "hold": {
+     "F": "saint-symbols/skull",
+     "B": "saint-symbols/shamrock"
+    },
+    "halo": true,
+    "arms": {
+     "F": {
+      "id": "arm2-wide-fist-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": -0.839,
+      "y": 0.115,
+      "s": 1.145,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-open-b",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.4990234719957527,
+   "depth": 0.05745712454299476,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "saint"
+  },
+  {
+   "id": "fig2",
+   "figure": {
+    "head": "m-old-06",
+    "body": "s10-00",
+    "seed": 952551,
+    "hold": {
+     "F": "saint-symbols/patriarchal-cross",
+     "B": "liturgy-passion/crucifix"
+    },
+    "halo": true,
+    "arms": {
+     "F": {
+      "id": "arm2-wide-low-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": -0.839,
+      "y": 0.115,
+      "s": 1.145,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-down-b",
+      "flip": false,
+      "rot": 0,
+      "raised": false,
+      "x": 0.8,
+      "y": 0.07,
+      "s": 1.0,
+      "front": true
+     }
+    }
+   },
+   "x": 0.7877386365564487,
+   "depth": 0.05539311930283143,
+   "z": 10,
+   "flip": true,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "clergy"
+  }
+ ]
+}

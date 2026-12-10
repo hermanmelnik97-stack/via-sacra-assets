@@ -34,3 +34,12 @@ and `data/tag_overrides.json`, then commit. A fit document that has an `arm`/`ba
 with `parts` or without `flip` are old formats and only their head part is used.
 
 Document fields: `head, body, dx, dy, scale, rot, over, arm{id,x,y,s,rot,front,flip,tint,raised}, back{...}`.
+
+## `data/props_meta.json`: what each prop is and how it goes into a scene
+Key `category/name` (images in `kit/props/<key>.png`, web copies in `workshop/props/<key>.webp`, index `workshop/props.json`).
+`{group: env|hand|interior, role, fh, tags, grip?, front?, wscale?}`. Roles and meanings are in the docstring of `rig/props/classify.py`,
+which generates the file: edit the rules there and rerun. `grip` [u, v] in fractions of the image (u = null: centre of the shaft at height v),
+`front` 1 = drawn over the hand. `fh` is in heights of a standing figure.
+
+## `workshop/arms.json` `hand`
+Hand point [x, y] in arm-image pixels, found by `rig/props/hands.py` (skin farthest from the shoulder). Held props are anchored there.

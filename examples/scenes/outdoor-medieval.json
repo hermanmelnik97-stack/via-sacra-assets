@@ -1,0 +1,275 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "kind": "outdoor",
+ "bg": "gold",
+ "seed": 1,
+ "palette": {
+  "ground": [
+   112,
+   128,
+   70
+  ]
+ },
+ "items": [
+  {
+   "id": "far0",
+   "prop": "mountains-rocks/peaks-stone",
+   "x": -0.008307951567532085,
+   "depth": 0.9763774618976614,
+   "scale": 0.9265207077218265,
+   "flip": true
+  },
+  {
+   "id": "far1",
+   "prop": "mountains-rocks/mountain-snow-blue-3",
+   "x": 0.496669429229134,
+   "depth": 0.9379615223323727,
+   "scale": 0.9129864419114431,
+   "flip": true
+  },
+  {
+   "id": "far2",
+   "prop": "mountains-rocks/mountain-snow-blue-2",
+   "x": 1.0419320481486065,
+   "depth": 0.9762280082457941,
+   "scale": 0.8506318160053332,
+   "flip": true
+  },
+  {
+   "id": "hill0",
+   "prop": "mountains-rocks/hill-blue",
+   "x": 0.5911534350013039,
+   "depth": 0.7632895305543063,
+   "scale": 0.8952288896529154
+  },
+  {
+   "id": "hill1",
+   "prop": "mountains-rocks/cliff-3",
+   "x": 0.0254458609934608,
+   "depth": 0.8203836214631546,
+   "scale": 1.0817447488335532
+  },
+  {
+   "id": "hill2",
+   "prop": "mountains-rocks/hill-terraced",
+   "x": 0.6864838541790798,
+   "depth": 0.8759752845382329,
+   "scale": 1.0177557804339545
+  },
+  {
+   "id": "build0",
+   "prop": "buildings-eras/tower-house",
+   "x": 0.07098908324279807,
+   "depth": 0.47605409123592557,
+   "flip": false
+  },
+  {
+   "id": "build1",
+   "prop": "castles-churches/cathedral-gothic",
+   "x": 0.9675835583757104,
+   "depth": 0.5842671546457661,
+   "flip": false
+  },
+  {
+   "id": "build2",
+   "prop": "castles-churches/castle-chapel",
+   "x": 0.697017364870426,
+   "depth": 0.4265957911572774,
+   "flip": false
+  },
+  {
+   "id": "tree0",
+   "prop": "trees-plants/tree-leaf",
+   "x": 0.5007997001442356,
+   "depth": 0.686884109443745,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree1",
+   "prop": "trees-plants/tree-blue",
+   "x": 0.830035693274327,
+   "depth": 0.5681222265656284,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree2",
+   "prop": "trees-plants/olive-2",
+   "x": 0.28415936669394815,
+   "depth": 0.6893805619552105,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree3",
+   "prop": "trees-plants/tree-bare-gnarled",
+   "x": 0.8461974184283128,
+   "depth": 0.5021135282318401,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "plant0",
+   "prop": "trees-plants/thorn-bush",
+   "x": 0.9594808495108605,
+   "depth": 0.09971152824127011,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "plant1",
+   "prop": "trees-plants/iris-2",
+   "x": 0.9406081524131263,
+   "depth": 0.012970138459237246,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "animal0",
+   "prop": "animals/doe",
+   "x": 0.5188445758518306,
+   "depth": 0.22224632469069877,
+   "flip": true,
+   "anim": {
+    "bob": 0.003
+   }
+  },
+  {
+   "id": "fig0",
+   "figure": {
+    "head": "m-young-03",
+    "body": "s12-00",
+    "seed": 538728,
+    "hold": {
+     "F": "weapons-tools/trumpet",
+     "B": "saint-symbols/money-bag"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-long-down-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-long-down-a",
+      "flip": true,
+      "rot": -14,
+      "raised": false,
+      "x": 1.143,
+      "y": 0.186,
+      "s": 1.0,
+      "front": true
+     }
+    }
+   },
+   "x": 0.22955288881718944,
+   "depth": 0.06089448255085668,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "royal"
+  },
+  {
+   "id": "fig1",
+   "figure": {
+    "head": "m-young-10",
+    "body": "s16-01",
+    "seed": 628993,
+    "hold": {
+     "F": "liturgy-passion/hammer"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-short-down-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-short-open-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.503045375906435,
+   "depth": 0.018078399346030394,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "common"
+  },
+  {
+   "id": "fig2",
+   "figure": {
+    "head": "m-old-01",
+    "body": "s8-00",
+    "seed": 114807,
+    "hold": {
+     "F": "saint-symbols/shield-eagle",
+     "B": "weapons-tools/shield-lion"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-wide-down-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.967,
+      "y": -0.12,
+      "s": 1.14,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-open-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.7653129670891377,
+   "depth": 0.09519576517354321,
+   "z": 10,
+   "flip": true,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "soldier"
+  }
+ ]
+}

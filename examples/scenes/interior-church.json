@@ -1,0 +1,258 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "kind": "interior",
+ "seed": 4,
+ "wall_depth": 0.62,
+ "palette": {
+  "wall": [
+   214,
+   198,
+   166
+  ],
+  "floor": [
+   [
+    176,
+    74,
+    52
+   ],
+   [
+    226,
+    206,
+    166
+   ]
+  ]
+ },
+ "items": [
+  {
+   "id": "arch0",
+   "prop": "architecture-furniture/arch-gothic-vault",
+   "x": -0.18554008871822034,
+   "depth": 0.62,
+   "scale": 1.75,
+   "z": 0
+  },
+  {
+   "id": "arch1",
+   "prop": "architecture-furniture/arch-gothic-vault",
+   "x": 0.18554008871822034,
+   "depth": 0.62,
+   "scale": 1.75,
+   "z": 0
+  },
+  {
+   "id": "arch2",
+   "prop": "architecture-furniture/arch-gothic-vault",
+   "x": 0.556620266154661,
+   "depth": 0.62,
+   "scale": 1.75,
+   "z": 0
+  },
+  {
+   "id": "arch3",
+   "prop": "architecture-furniture/arch-gothic-vault",
+   "x": 0.9277004435911018,
+   "depth": 0.62,
+   "scale": 1.75,
+   "z": 0
+  },
+  {
+   "id": "arch4",
+   "prop": "architecture-furniture/arch-gothic-vault",
+   "x": 1.2987806210275425,
+   "depth": 0.62,
+   "scale": 1.75,
+   "z": 0
+  },
+  {
+   "id": "win1",
+   "prop": "architecture-furniture/window-lancet",
+   "x": 0.18554008871822034,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "win3",
+   "prop": "architecture-furniture/window-lancet",
+   "x": 0.9277004435911018,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "feature",
+   "prop": "architecture-furniture/pulpit",
+   "x": 0.5,
+   "depth": 0.5,
+   "z": 1
+  },
+  {
+   "id": "furn0",
+   "prop": "architecture-furniture/lectern",
+   "x": 0.15539470481402665,
+   "depth": 0.28277440470623033,
+   "flip": false,
+   "z": 2
+  },
+  {
+   "id": "small0",
+   "prop": "saint-symbols/basket-roses",
+   "x": 0.16607689975428747,
+   "depth": 0.10325428311429025,
+   "z": 6
+  },
+  {
+   "id": "small1",
+   "prop": "saint-symbols/basket-roses",
+   "x": 0.07703604938504655,
+   "depth": 0.06187513257789663,
+   "z": 6
+  },
+  {
+   "id": "small2",
+   "prop": "saint-symbols/reliquary",
+   "x": 0.9371308989393949,
+   "depth": 0.050949698883078404,
+   "z": 6
+  },
+  {
+   "id": "fig0",
+   "figure": {
+    "head": "m-mix-32",
+    "body": "s5-00",
+    "seed": 434053,
+    "hold": {
+     "F": "saint-symbols/banner-red-cross",
+     "B": "liturgy-passion/crucifix"
+    },
+    "halo": true,
+    "arms": {
+     "F": {
+      "id": "arm2-long-fist-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": -0.839,
+      "y": 0.115,
+      "s": 1.145,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-long-open-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.2,
+   "depth": 0.058658015313811054,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "holy"
+  },
+  {
+   "id": "fig1",
+   "figure": {
+    "head": "m-mix-33",
+    "body": "s3-02",
+    "seed": 665865,
+    "hold": {
+     "F": "saint-symbols/anchor",
+     "B": "saint-symbols/brigid-cross"
+    },
+    "halo": true,
+    "arms": {
+     "F": {
+      "id": "arm2-wide-low-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": -0.839,
+      "y": 0.056,
+      "s": 1.08,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-downfist-b",
+      "flip": false,
+      "rot": 0,
+      "raised": false,
+      "x": 0.928,
+      "y": -0.003,
+      "s": 1.0,
+      "front": true
+     }
+    }
+   },
+   "x": 0.5,
+   "depth": 0.099755414479237,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "holy"
+  },
+  {
+   "id": "seat2",
+   "prop": "architecture-furniture/throne",
+   "x": 0.812,
+   "depth": 0.1317894073290361,
+   "z": 9,
+   "scale": 1.05
+  },
+  {
+   "id": "fig2",
+   "figure": {
+    "head": "m-old-12",
+    "body": "s5-08",
+    "seed": 731163,
+    "hold": {},
+    "halo": true,
+    "arms": {
+     "F": {
+      "id": "arm2-long-down-b",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-long-down-a",
+      "flip": true,
+      "rot": -14,
+      "raised": false,
+      "x": 0.8,
+      "y": 0.07,
+      "s": 1.0,
+      "front": true
+     }
+    }
+   },
+   "x": 0.8,
+   "depth": 0.11678940732903609,
+   "z": 10,
+   "flip": true,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "holy"
+  }
+ ]
+}

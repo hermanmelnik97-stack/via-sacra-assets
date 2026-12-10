@@ -246,12 +246,49 @@ class Kit:
         T = np.array([[S, 0, ox * S], [0, S, oy * S], [0, 0, 1]], dtype=np.float64)
         return T @ m
 
-    def render(self, head, body, fit=None, arms=None, seed=None, scale=3, tint=None, allow_invalid=False):
+    # ------------------------------------------------------------------ props carried by the figure
+    def _props(self):
+        if not hasattr(self, '_pm'):
+            self._pm = json.load(open(os.path.join(self.root, 'data', 'props_meta.json')))
+        return self._pm
+
+    def prop_image(self, key):
+        return self._open(f'kit/props/{key}.png')
+
+    def is_seated(self, body):
+        b = self.bodies[body]
+        return b['h'] / b['H'] < 6.5
+
+    def _grip(self, im, meta):
+        """Grip point in prop-image px. u=None: centre of the shaft at that height."""
+        u, v = meta.get('grip', [.5, .5])
+        y = min(im.height - 1, max(0, int(v * im.height)))
+        if u is None:
+            a = np.array(im)[..., 3]
+            for dy in range(0, im.height // 4):
+                for yy in (y - dy, y + dy):
+                    if 0 <= yy < im.height:
+                        xs = np.where(a[yy] > 128)[0]
+                        if len(xs):
+                            # the narrowest run near the image centre is the shaft
+                            runs = np.split(xs, np.where(np.diff(xs) > 1)[0] + 1)
+                            r = min(runs, key=lambda r: abs(r.mean() - im.width / 2) + 0.3 * len(r))
+                            return float(r.mean()), float(yy)
+            return im.width / 2, float(y)
+        return u * im.width, float(y)
+
+    def render(self, head, body, fit=None, arms=None, seed=None, scale=3, tint=None, allow_invalid=False,
+               hold=None, wings=None, halo=None, info=False):
         """Return an RGBA PIL image of the assembled figure.
 
         fit   {dx,dy,scale,rot,over}  default: learned auto_fit
         arms  {'F': arm dict or None, 'B': arm dict or None}  default: random_arms(seed)
               an arm dict is {id,x,y,s,rot,flip,front}; build with make_arm()
+        hold  {'F': prop key, 'B': prop key}: object in the right (F) / left (B) hand, e.g. 'liturgy-passion/crozier'.
+              Size, grip point and layer come from data/props_meta.json (fh in figure heights = 6.8 H).
+        wings prop key of a wing ('wings/wing-spread-a-gold'): drawn as a pair behind the figure.
+        halo  prop key ('liturgy-passion/halo') or True: drawn behind the head.
+        info  True: return (image, info) with feet, hands and H in output pixels, for scene assembly.
         """
         reason = self.why(head, body)
         if reason and not allow_invalid:
@@ -273,6 +310,45 @@ class Kit:
             m = self.arms[A['id']]; k = ARM_K * H / m['ref'] * A.get('s', 1)
             parts.append((slot, self.tinted_arm(A['id'], col), dict(tx=nx + A['x'] * H, ty=ny + A['y'] * H, rot=A.get('rot', 0), flip=A.get('flip', False),
                                                                      x0=-m['w'] * k * ARM_ANCHOR, y0=0, w=m['w'] * k, h=m['h'] * k), 0.8 if slot == 'B' else 1.0))
+        PM = self._props(); FIG = 6.8 * H
+        hand_pts = {}
+        for slot in ('F', 'B'):
+            A = arms.get(slot)
+            if not A:
+                continue
+            g = [p for p in parts if p[0] == slot][0][2]
+            hx_, hy_ = self.arms[A['id']].get('hand', [self.arms[A['id']]['w'] * .8, self.arms[A['id']]['h'] * .9])
+            m = self.arms[A['id']]; k = ARM_K * H / m['ref'] * A.get('s', 1)
+            u, v = g['x0'] + hx_ * k, g['y0'] + hy_ * k
+            th = math.radians(g['rot']); c, s_ = math.cos(th), math.sin(th); fx = -1 if g['flip'] else 1
+            hand_pts[slot] = (c * fx * u - s_ * v + g['tx'], s_ * fx * u + c * v + g['ty'])
+        for slot, key in (hold or {}).items():
+            if not key or slot not in hand_pts:
+                continue
+            mt = PM[key]; im = self.prop_image(key)
+            ph = mt['fh'] * FIG; ky = ph / im.height
+            kx = ky * mt.get('wscale', .6 if mt['role'] == 'pole' else 1.0)   # icon poles are drawn chunky: slim them
+            gx, gy = self._grip(im, mt)
+            if mt['role'] == 'pole' and mt['fh'] >= .8:          # long pole stands on the ground at the feet
+                gy = im.height - (b['h'] - hand_pts[slot][1]) / ky
+                gx = self._grip(im, dict(grip=[None, gy / im.height]))[0]
+            parts.append(('P' + slot, im, dict(tx=hand_pts[slot][0], ty=hand_pts[slot][1], rot=0, flip=False,
+                                               x0=-gx * kx, y0=-gy * ky, w=im.width * kx, h=ph), 0.8 if slot == 'B' else 1.0))
+        if halo:
+            key = halo if isinstance(halo, str) else 'liturgy-passion/halo'
+            im = self.prop_image(key); d = hw * 1.25
+            cy = hy - hh * .62
+            parts.append(('halo', im, dict(tx=hx, ty=cy, rot=fit['rot'], flip=False, x0=-d / 2, y0=-d * im.height / im.width / 2, w=d,
+                                           h=d * im.height / im.width), 1.0))
+        if wings:
+            im = self.prop_image(wings); folded = 'folded' in wings
+            wh = (.6 if folded else .62) * FIG; ww = im.width * wh / im.height
+            # spread: base of the wing (lower left of the image) at the shoulder; folded: top of the wing rises above the shoulder
+            ax, ay = (.25, .16) if folded else (.1, .86)
+            dx, dy = (.62, -.7) if folded else (.28, .35)
+            for side, flip in (('W1', False), ('W2', True)):
+                sx = nx + (dx if not flip else -dx) * H
+                parts.append((side, im, dict(tx=sx, ty=ny + dy * H, rot=0, flip=flip, x0=-ax * ww, y0=-ay * wh, w=ww, h=wh), .92 if flip else 1.0))
         # canvas bounds (body px), including rotated part corners
         pts = [(0, 0), (b['w'], b['h'])]
         for _, im, g, _ in parts:
@@ -294,22 +370,33 @@ class Kit:
             canvas.alpha_composite(layer)
 
         P = {n: (im, g, br) for n, im, g, br in parts}
-        order = []
-        if 'B' in P and not arms['B']['front']: order.append('B')
-        if 'F' in P and not arms['F']['front']: order.append('F')
+        order = [w for w in ('W2', 'W1') if w in P]
+        def arm_with_prop(slot):
+            mt = PM.get((hold or {}).get(slot) or '', {})
+            pre = ['P' + slot] if 'P' + slot in P and not mt.get('front') else []
+            post = ['P' + slot] if 'P' + slot in P and mt.get('front') else []
+            return pre + [slot] + post
+        if 'B' in P and not arms['B']['front']: order += arm_with_prop('B')
+        if 'F' in P and not arms['F']['front']: order += arm_with_prop('F')
+        if 'halo' in P: order.append('halo')
         if not fit['over']: order.append('head')
         order.append('body')
         if fit['over']: order.append('head')
-        if 'F' in P and arms['F']['front']: order.append('F')
-        if 'B' in P and arms['B']['front']: order.append('B')
+        if 'F' in P and arms['F']['front']: order += arm_with_prop('F')
+        if 'B' in P and arms['B']['front']: order += arm_with_prop('B')
         for n in order:
             if n == 'body':
                 g = dict(tx=0, ty=0, rot=0, flip=False, x0=0, y0=0, w=b['w'], h=b['h'])
                 put(bim, g, 1.0)
             else:
                 put(*P[n])
-        bbox = canvas.getbbox()
-        return canvas.crop(bbox) if bbox else canvas
+        bbox = canvas.getbbox() or (0, 0, W, Hh)
+        out = canvas.crop(bbox)
+        if not info:
+            return out
+        to = lambda x, y: ((x + ox) * S - bbox[0], (y + oy) * S - bbox[1])
+        return out, dict(feet=to(b['w'] / 2, b['h']), hands={k: to(*v) for k, v in hand_pts.items()},
+                         H=H * S, seated=self.is_seated(body), head_top=to(hx, hy - hh))
 
 
 # ---------------------------------------------------------------------- CLI

@@ -1,0 +1,349 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "kind": "outdoor",
+ "bg": "lapis",
+ "seed": 5,
+ "palette": {
+  "ground": [
+   150,
+   140,
+   96
+  ]
+ },
+ "items": [
+  {
+   "id": "far0",
+   "prop": "mountains-rocks/mountain-snow-blue",
+   "x": -0.014576772132116403,
+   "depth": 0.994245028377705,
+   "scale": 1.071969572421979,
+   "flip": false
+  },
+  {
+   "id": "far1",
+   "prop": "mountains-rocks/mountain-blue-banded",
+   "x": 0.35750844112938684,
+   "depth": 0.9775958567435716,
+   "scale": 0.9247157968185273,
+   "flip": true
+  },
+  {
+   "id": "far2",
+   "prop": "mountains-rocks/mountain-green-snow",
+   "x": 0.6369180490917107,
+   "depth": 0.9469069047782164,
+   "scale": 0.923971849785949,
+   "flip": false
+  },
+  {
+   "id": "far3",
+   "prop": "mountains-rocks/peaks-stone",
+   "x": 1.0199196857331225,
+   "depth": 0.9731183716779425,
+   "scale": 0.9724453164923541,
+   "flip": true
+  },
+  {
+   "id": "hill0",
+   "prop": "mountains-rocks/desert-rocky",
+   "x": 0.761925427594386,
+   "depth": 0.7593511256429535,
+   "scale": 0.9853778554889244
+  },
+  {
+   "id": "hill1",
+   "prop": "mountains-rocks/plateau-2",
+   "x": 0.1266992325502697,
+   "depth": 0.7502307320863295,
+   "scale": 1.0614214234172847
+  },
+  {
+   "id": "sea0",
+   "prop": "water/water-calm",
+   "x": -0.3,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea1",
+   "prop": "water/water-calm",
+   "x": -0.14859740735294116,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea2",
+   "prop": "water/water-calm",
+   "x": 0.0028051852941176625,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea3",
+   "prop": "water/water-calm",
+   "x": 0.15420777794117652,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea4",
+   "prop": "water/water-calm",
+   "x": 0.3056103705882353,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea5",
+   "prop": "water/water-calm",
+   "x": 0.4570129632352941,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea6",
+   "prop": "water/water-calm",
+   "x": 0.608415555882353,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea7",
+   "prop": "water/water-calm",
+   "x": 0.7598181485294118,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea8",
+   "prop": "water/water-calm",
+   "x": 0.9112207411764706,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea9",
+   "prop": "water/water-calm",
+   "x": 1.0626233338235294,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea10",
+   "prop": "water/water-calm",
+   "x": 1.2140259264705882,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "sea11",
+   "prop": "water/water-calm",
+   "x": 1.365428519117647,
+   "depth": 0.72,
+   "scale": 1.0,
+   "z": -2
+  },
+  {
+   "id": "ship",
+   "prop": "saint-symbols/ship",
+   "x": 0.7933984257569185,
+   "depth": 0.68,
+   "scale": 1.3,
+   "anim": {
+    "bob": 0.006,
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "build0",
+   "prop": "castles-churches/tower-round",
+   "x": 0.22065378605046443,
+   "depth": 0.5927461653137409,
+   "flip": false
+  },
+  {
+   "id": "tree0",
+   "prop": "trees-plants/tree-leaf",
+   "x": 0.19687904392603262,
+   "depth": 0.6860385563783099,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree1",
+   "prop": "trees-plants/palm-red",
+   "x": 0.29878889785386775,
+   "depth": 0.44447597388895366,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "plant0",
+   "prop": "trees-plants/flower-red",
+   "x": 0.05276238778999405,
+   "depth": 0.08939684258170527,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "plant1",
+   "prop": "trees-plants/iris",
+   "x": 0.8710702714599938,
+   "depth": 0.07211177799450584,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "plant2",
+   "prop": "trees-plants/iris",
+   "x": 0.03695464801969883,
+   "depth": 0.00855013943036849,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "fig0",
+   "figure": {
+    "head": "m-old-13",
+    "body": "s17-00",
+    "seed": 394647,
+    "hold": {
+     "F": "household/basket"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-tight-down-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-tight-open-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.23246549539905165,
+   "depth": 0.062371303107723514,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "poor"
+  },
+  {
+   "id": "fig1",
+   "figure": {
+    "head": "m-young-07",
+    "body": "s5-00",
+    "seed": 991743,
+    "hold": {
+     "B": "saint-symbols/illuminated-book"
+    },
+    "halo": true,
+    "arms": {
+     "F": {
+      "id": "arm2-tight-down-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-tight-open-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.5066496522855575,
+   "depth": 0.09180871855333123,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "holy"
+  },
+  {
+   "id": "fig2",
+   "figure": {
+    "head": "m-mix-06",
+    "body": "s1-08",
+    "seed": 84890,
+    "hold": {},
+    "halo": true,
+    "arms": {
+     "F": {
+      "id": "arm2-wide-downfist-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -1.241,
+      "y": -0.36,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-down-b",
+      "flip": false,
+      "rot": 0,
+      "raised": false,
+      "x": 0.8,
+      "y": 0.07,
+      "s": 1.0,
+      "front": true
+     }
+    }
+   },
+   "x": 0.7743532812737643,
+   "depth": 0.023733660385428734,
+   "z": 10,
+   "flip": true,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "holy"
+  }
+ ]
+}

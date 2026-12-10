@@ -1,9 +1,9 @@
 ---
 name: via-sacra-figures
-description: Build medieval-manuscript style figures (heads, armless bodies, arms) from the Via Sacra kit, with Herman's learned composition rules, for films, book pages and the Via Sacra site.
+description: Build medieval-manuscript style figures and whole scenes (figures holding props, angels with wings, saints with halos, landscapes, towns, church and hall interiors) from the Via Sacra kit, frame by frame for films, book pages and the Via Sacra site.
 ---
 
-# Via Sacra figures
+# Via Sacra figures and scenes
 
 Builds flat, manuscript-style characters by stacking a head, an armless body and two arms from the kit in
 github.com/hermanmelnik97-stack/via-sacra-assets (public, branch `kit-assets`). The rules were learned from 166 figures Herman placed by hand,
@@ -19,6 +19,28 @@ so follow them exactly. Do not improvise placements by eye.
 - Many: `python3 tools/assemble.py random 12 outdir/ --sex f`, then `sheet outdir/` for a contact sheet.
 - From Python: `from assemble import Kit; Kit().render(head, body, seed=1).save('x.png')`.
 
+## Props: three groups (`data/props_meta.json`, 643 cut-outs in `kit/props/`)
+- **env** (371): mountains (`far`), hills, buildings, trees, plants, water, animals, birds, fabulous beasts.
+- **hand** (156): `pole` (crozier, staff, spear, processional cross, banner), `blade` (sword, axe, hammer), `small` (book, chalice, rosary, lantern, basket),
+  plus `wings` (36, worn on the back) and `halo`.
+- **interior** (116): `wall` (arches, columns, doors, windows, niches), `feature` (altar, fireplace, pulpit), `seat` (throne, chair, bench), `furniture`, `floor` (small things).
+- `fh` = height in standing-figure heights; `tags` = who it suits (holy, clergy, monk, soldier, royal, common, poor, ancient, angel, saint, passion).
+  Regroup or resize in `rig/props/classify.py` and rerun it.
+
+## A figure holding things
+`Kit().render(head, body, hold={'F': 'liturgy-passion/crozier', 'B': 'liturgy-passion/gospel-book'}, wings='wings/wing-spread-a-gold', halo=True)`.
+F = right hand (viewer-left), B = left hand. The grip lands on the hand point found on each arm (`arms.json` `hand`); long poles stand on the ground,
+small things are drawn over the fingers, shafts under them.
+
+## Scenes for films (`tools/scene.py`)
+- Auto: `python3 tools/scene.py auto outdoor out.png --seed 3 --theme medieval|ancient|desert|sea|holy --roles angel,saint,clergy`
+  and `auto interior out.png --theme church|hall|study|home` (seated figures get a throne, chair or bench behind them). A `.json` beside the PNG is the editable spec.
+- Film code: `sc = Scene(spec); rgb = sc.frame(t, {'x': pan, 'y': 0, 'zoom': z})` returns a numpy frame. Layers have depth (0 front, 1 far),
+  parallax 1 - 0.8 depth, and `anim` (`bob`, `sway`, `walk`, `drift`). Move or hide any layer between frames: `sc.el('fig0')['x'] += .01`, `['hidden']`, `['fade']`.
+- Quick check: `python3 tools/scene.py film spec.json out.mp4 --seconds 6 --pan .12 --zoom 1 1.12` (about 2.3 s of rendering per second of 1080p).
+- Hand-off to another renderer: `python3 tools/scene.py layers spec.json dir/` = background + one PNG per layer + `layers.json` placements.
+- Backgrounds are painted in code (gold leaf, lapis with stars, sky, parchment; ashlar wall and tiled floor); replace `sc.bg` with your own if the film has one.
+
 ## Rules in one screen (details in the docs)
 - Head goes UNDER the body (collar hides the neck cut) unless the learned fit says `over`. Head height 1.45 H x scale (about 1.38), anchored 0.30 H below the collar notch. All offsets are in H units from `workshop/bodies.json`.
 - Pairing: head sex must match body sex (`u` bodies accept any); no grotesque head on robe/vestment bodies; no child heads on adult bodies. Nothing else is enforced.
@@ -32,4 +54,4 @@ He writes Russian/Ukrainian, wants results and decisions, not option lists, and 
 (https://claude.ai/artifact/14gCeQddaqkgz3uox1hxN5); those corrections live in its database. Re-export them into `data/` (see DATA_FORMATS.md) so placements keep improving.
 
 ## Limits
-No walking or kneeling bodies (slide with a small bob), few arm poses, source art is about 250 px wide (upscale 2 to 3x), objects in hands are placed by hand.
+No walking or kneeling bodies (slide with a small bob), few arm poses, source art is about 250 px wide (upscale 2 to 3x), objects in hands follow the hand point but do not rotate with the arm; props are icons about 150 to 300 px tall, fine up to about half the frame height.
