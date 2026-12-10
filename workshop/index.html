@@ -34,6 +34,11 @@ button,select,input{font:inherit;color:inherit}
 .swatches{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}.swatches button{width:40px;height:40px;border-radius:6px;border:2px solid var(--line);cursor:pointer}.swatches button[aria-pressed=true]{border-color:var(--gold);outline:2px solid var(--gold)}
 .tags{display:grid;gap:6px;margin:6px 2px 0;font-size:14px}.tags .line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tags b{font-weight:500;min-width:4.5em}
 .tags select{min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:0 6px;font-size:14px;width:auto}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.filters select{width:auto;min-height:40px;font-size:15px}
+.grid button i{position:absolute;left:3px;bottom:3px;font:600 11px/1 Alegreya,serif;font-style:normal;color:#fff;background:rgba(0,0,0,.55);border-radius:4px;padding:2px 4px;pointer-events:none}
+.menu{position:fixed;z-index:9;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:grid;gap:6px;min-width:200px}
+.menu b{font-size:14px}.menu .r{display:flex;gap:4px;flex-wrap:wrap}.menu button{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:14px}
+.menu button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .warn{color:#b3261e}.grid button.off{opacity:.25}
 .status{font-size:14px;color:var(--mute);min-height:1.5em;margin:8px 2px 0}
 .side{padding:6px 14px 40px}
@@ -84,9 +89,16 @@ h2{font-size:20px;margin:18px 0 8px}
       <div class="swatches" id="sw"></div>
     </div>
     <h2>Тела</h2>
+    <div class="filters"><select id="f-bs"><option value="">любой пол</option><option value="m">мужские</option><option value="f">женские</option><option value="u">для всех</option></select>
+      <select id="f-bsa"><option value="">сакральные и нет</option><option value="1">сакральные</option><option value="0">не сакральные</option></select>
+      <select id="f-br"><option value="">любой сан</option></select></div>
+    <p class="hint">Правой кнопкой мыши или касанием двумя пальцами по картинке — быстро поменять метки.</p>
     <div class="grid tall" id="bodies"></div>
     <h2>Головы</h2>
-    <div class="btns"><button class="btn" id="allh" aria-pressed="false">Показать все головы</button></div>
+    <div class="filters"><select id="f-hs"><option value="">любой пол</option><option value="m">мужские</option><option value="f">женские</option><option value="child">детские</option></select>
+      <select id="f-hg"><option value="">обычные и гротеск</option><option value="0">обычные</option><option value="1">гротеск</option></select>
+      <select id="f-hh"><option value="">любой убор</option></select>
+      <button class="btn" id="allh" aria-pressed="false">Не только подходящие</button></div>
     <div class="grid" id="heads"></div>
   </div>
 </div>
@@ -99,7 +111,7 @@ const idx = await (await fetch('index.json')).json();
 const BODY = await (await fetch('bodies.json')).json();
 const TAGS = await (await fetch('tags.json')).json().catch(() => ({ bodies: {}, heads: {}, rules: { sacred: [], hats: {} } }));
 let tagFix = {};   // правки меток из базы: 'b:имя' / 'h:имя'
-const bt = n => ({ sex: 'u', role: 'common', ...(TAGS.bodies[n] || {}), ...(tagFix['b:' + n] || {}) });
+const bt = n => { const t = { sex: 'u', role: 'common', ...(TAGS.bodies[n] || {}), ...(tagFix['b:' + n] || {}) }; if (t.sacred === undefined) t.sacred = (TAGS.rules?.sacred || []).includes(t.role); return t; };
 const ht = n => ({ sex: 'm', grot: false, hat: 'none', ...(TAGS.heads[n] || {}), ...(tagFix['h:' + n] || {}) });
 const R = TAGS.rules;
 function why(h, b) {   // пустая строка — пара допустима, иначе причина
@@ -107,7 +119,7 @@ function why(h, b) {   // пустая строка — пара допусти�
   if (H.sex === 'child') return 'детская голова на взрослом теле';
   if (H.hat === 'demon') return 'голова демона';
   if (B.sex !== 'u' && H.sex !== B.sex) return B.sex === 'f' ? 'мужская голова на женском теле' : 'женская голова на мужском теле';
-  if (H.grot && R.sacred.includes(B.role)) return 'гротескная голова на ' + ROLE[B.role].toLowerCase();
+  if (H.grot && B.sacred) return 'гротескная голова на сакральном теле';
   if (!(R.hats[B.role] || []).includes(H.hat)) return 'головной убор «' + HAT[H.hat] + '» не подходит: ' + ROLE[B.role].toLowerCase();
   return '';
 }
@@ -185,16 +197,25 @@ function sync() {
   $('hr').value = fit.rot; $('hr-o').textContent = fit.rot;
   $('over').setAttribute('aria-pressed', !!fit.over);
   document.querySelectorAll('#bodies button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === bodyName));
-  document.querySelectorAll('#heads button').forEach(x => { x.setAttribute('aria-pressed', x.dataset.n === headName); const bad = why(x.dataset.n, bodyName); x.hidden = !!bad && !showAll; x.classList.toggle('off', !!bad); });
+  const fv = id => $(id).value;
+  document.querySelectorAll('#heads button').forEach(x => { const n = x.dataset.n, H = ht(n); x.setAttribute('aria-pressed', n === headName); const bad = why(n, bodyName);
+    const pass = (!fv('f-hs') || H.sex === fv('f-hs')) && (!fv('f-hg') || +H.grot === +fv('f-hg')) && (!fv('f-hh') || H.hat === fv('f-hh'));
+    x.hidden = !pass || (!!bad && !showAll); x.classList.toggle('off', !!bad); badge(x, (H.sex === 'f' ? '♀' : H.sex === 'child' ? 'реб' : '♂') + (H.grot ? ' гр' : '')); });
+  document.querySelectorAll('#bodies button').forEach(x => { const B = bt(x.dataset.n);
+    x.hidden = !((!fv('f-bs') || B.sex === fv('f-bs')) && (!fv('f-bsa') || +B.sacred === +fv('f-bsa')) && (!fv('f-br') || B.role === fv('f-br')));
+    badge(x, (B.sex === 'f' ? '♀' : B.sex === 'm' ? '♂' : '⚥') + (B.sacred ? ' ✝' : '')); });
   tagLine();
 }
+function badge(x, t) { let i = x.querySelector('i'); if (!i) { i = document.createElement('i'); x.append(i); } i.textContent = t; }
 const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('');
+async function fix(k, patch) { tagFix[k] = { ...(tagFix[k] || {}), ...patch }; sync(); if (!db) { say('Метка поменялась только здесь: сохранение недоступно в этом окне.'); return; }
+  try { await db.doc('tags/' + k.replace(':', '_')).set({ key: k, ...tagFix[k], at: Date.now() }); } catch (e) { say('Метка не сохранилась: ' + (e.message || e)); } }
 function tagLine() {
   const B = bt(bodyName), H = ht(headName), w = why(headName, bodyName);
-  $('tags').innerHTML = `<div class="line"><b>Тело</b><select id="t-bs">${opt({ m: 'мужское', f: 'женское', u: 'любое' }, B.sex)}</select><select id="t-br">${opt(ROLE, B.role)}</select></div>
+  $('tags').innerHTML = `<div class="line"><b>Тело</b><select id="t-bs">${opt({ m: 'мужское', f: 'женское', u: 'любое' }, B.sex)}</select><select id="t-br">${opt(ROLE, B.role)}</select><select id="t-bsa">${opt({ 1: 'сакральное', 0: 'не сакральное' }, B.sacred ? '1' : '0')}</select></div>
   <div class="line"><b>Голова</b><select id="t-hs">${opt({ m: 'мужская', f: 'женская', child: 'детская' }, H.sex)}</select><select id="t-hh">${opt(HAT, H.hat)}</select><select id="t-hg">${opt({ 0: 'обычная', 1: 'гротеск' }, H.grot ? '1' : '0')}</select></div>
   <div class="line ${w ? 'warn' : ''}">${w ? 'Не подходит: ' + w : 'Пара подходит по правилам.'}</div>`;
-  const fix = async (k, patch) => { tagFix[k] = { ...(tagFix[k] || {}), ...patch }; sync(); if (db) try { await db.doc('tags/' + k.replace(':', '_')).set({ key: k, ...tagFix[k], at: Date.now() }); } catch (e) { say('Метка не сохранилась: ' + (e.message || e)); } };
+  $('t-bsa').onchange = e => fix('b:' + bodyName, { sacred: e.target.value === '1' });
   $('t-bs').onchange = e => fix('b:' + bodyName, { sex: e.target.value });
   $('t-br').onchange = e => fix('b:' + bodyName, { role: e.target.value });
   $('t-hs').onchange = e => fix('h:' + headName, { sex: e.target.value });
@@ -273,6 +294,29 @@ $('rand').onclick = () => {
   for (let t = 0; t < 50; t++) { const b = idx.bodies[Math.random() * idx.bodies.length | 0], ok = idx.heads.filter(h => !why(h, b));
     if (ok.length) { bodyName = b; headName = ok[Math.random() * ok.length | 0]; break; } }
   load(); };
+Object.entries(ROLE).forEach(([k, t]) => $('f-br').add(new Option(t, k)));
+Object.entries(HAT).forEach(([k, t]) => $('f-hh').add(new Option(t, k)));
+['f-bs', 'f-bsa', 'f-br', 'f-hs', 'f-hg', 'f-hh'].forEach(id => $(id).onchange = sync);
+let menu = null;
+const closeMenu = () => { menu?.remove(); menu = null; };
+document.addEventListener('pointerdown', e => { if (menu && !menu.contains(e.target)) closeMenu(); });
+function openMenu(btn, x, y) {
+  closeMenu(); const n = btn.dataset.n, isHead = btn.closest('#heads'), k = (isHead ? 'h:' : 'b:') + n;
+  menu = document.createElement('div'); menu.className = 'menu';
+  const row = (title, opts, cur, key) => { const r = document.createElement('div'); const b = document.createElement('b'); b.textContent = title; const w = document.createElement('div'); w.className = 'r';
+    for (const [v, t] of opts) { const bt2 = document.createElement('button'); bt2.textContent = t; bt2.setAttribute('aria-pressed', String(cur) === String(v));
+      bt2.onclick = async () => { await fix(k, { [key]: v }); openMenu(btn, x, y); }; w.append(bt2); }
+    r.append(b, w); menu.append(r); };
+  const hdr = document.createElement('b'); hdr.textContent = n; menu.append(hdr);
+  if (isHead) { const H = ht(n); row('Пол', [['m', 'мужская'], ['f', 'женская'], ['child', 'детская']], H.sex, 'sex'); row('Вид', [[false, 'обычная'], [true, 'гротеск']], H.grot, 'grot'); }
+  else { const B = bt(n); row('Пол', [['m', 'мужское'], ['f', 'женское'], ['u', 'любое']], B.sex, 'sex'); row('Сакральное', [[true, 'да'], [false, 'нет']], B.sacred, 'sacred'); }
+  document.body.append(menu);
+  const r = menu.getBoundingClientRect(); menu.style.left = Math.min(x, innerWidth - r.width - 8) + 'px'; menu.style.top = Math.min(y, innerHeight - r.height - 8) + 'px';
+}
+['heads', 'bodies'].forEach(id => $(id).addEventListener('contextmenu', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); openMenu(b, e.clientX, e.clientY); }));
+// касание двумя пальцами по картинке
+['heads', 'bodies'].forEach(id => $(id).addEventListener('touchstart', e => { if (e.touches.length !== 2) return; const b = e.target.closest('button'); if (!b) return; e.preventDefault();
+  const t = e.touches[0]; openMenu(b, t.clientX, t.clientY); }, { passive: false }));
 $('allh').onclick = () => { showAll = !showAll; $('allh').setAttribute('aria-pressed', showAll); sync(); };
 
 $('save').onclick = async () => {
