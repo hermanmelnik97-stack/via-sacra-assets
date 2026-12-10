@@ -33,6 +33,10 @@ F = right hand (viewer-left), B = left hand. The grip lands on the hand point fo
 small things are drawn over the fingers, shafts under them.
 
 ## Scenes for films (`tools/scene.py`)
+- **Herman's rule: characters are bigger than the scenery and stand in front of it, so they never melt into it.** Built into the renderer:
+  figures 0.62 of frame height at the smallest depth; every prop scaled by `decor` .72; no building, tree, beast or furniture taller on screen
+  than `decor_cap` .85 of a front figure (mountains, hills, water and the room wall are backdrop); far layers fade toward the background colour;
+  figures cast a soft ground shadow. Keep these defaults when hand-writing a spec.
 - Auto: `python3 tools/scene.py auto outdoor out.png --seed 3 --theme medieval|ancient|desert|sea|holy --roles angel,saint,clergy`
   and `auto interior out.png --theme church|hall|study|home` (seated figures get a throne, chair or bench behind them). A `.json` beside the PNG is the editable spec.
 - Film code: `sc = Scene(spec); rgb = sc.frame(t, {'x': pan, 'y': 0, 'zoom': z})` returns a numpy frame. Layers have depth (0 front, 1 far),

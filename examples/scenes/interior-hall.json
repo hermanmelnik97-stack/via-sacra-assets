@@ -1,0 +1,273 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "kind": "interior",
+ "seed": 7,
+ "wall_depth": 0.62,
+ "palette": {
+  "wall": [
+   210,
+   190,
+   150
+  ],
+  "floor": [
+   [
+    60,
+    88,
+    140
+   ],
+   [
+    222,
+    200,
+    156
+   ]
+  ]
+ },
+ "items": [
+  {
+   "id": "arch0",
+   "prop": "architecture-furniture/arch-round-cream",
+   "x": -0.1403451524745763,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch1",
+   "prop": "architecture-furniture/arch-round-cream",
+   "x": 0.1403451524745763,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch2",
+   "prop": "architecture-furniture/arch-round-cream",
+   "x": 0.4210354574237289,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch3",
+   "prop": "architecture-furniture/arch-round-cream",
+   "x": 0.7017257623728814,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch4",
+   "prop": "architecture-furniture/arch-round-cream",
+   "x": 0.982416067322034,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch5",
+   "prop": "architecture-furniture/arch-round-cream",
+   "x": 1.2631063722711866,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "win1",
+   "prop": "architecture-furniture/window-double",
+   "x": 0.1403451524745763,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "win3",
+   "prop": "architecture-furniture/window-double",
+   "x": 0.7017257623728814,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "win5",
+   "prop": "architecture-furniture/window-double",
+   "x": 1.2631063722711866,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "feature",
+   "prop": "architecture-furniture/fireplace",
+   "x": 0.7,
+   "depth": 0.5,
+   "z": 1
+  },
+  {
+   "id": "furn0",
+   "prop": "architecture-furniture/chest-fleur-de-lis",
+   "x": 0.1441495156863766,
+   "depth": 0.38741820088550327,
+   "flip": false,
+   "z": 2
+  },
+  {
+   "id": "small0",
+   "prop": "weapons-tools/amphora",
+   "x": 0.03637426193513743,
+   "depth": 0.05850608002032401,
+   "z": 6
+  },
+  {
+   "id": "small1",
+   "prop": "household/jug",
+   "x": 0.04004878603342815,
+   "depth": 0.12090014651707794,
+   "z": 6
+  },
+  {
+   "id": "small2",
+   "prop": "household/barrel",
+   "x": 0.12810750126497478,
+   "depth": 0.027453228898841005,
+   "z": 6
+  },
+  {
+   "id": "seat0",
+   "prop": "architecture-furniture/bench",
+   "x": 0.21200000000000002,
+   "depth": 0.053861438749040355,
+   "z": 9,
+   "scale": 1.05
+  },
+  {
+   "id": "fig0",
+   "figure": {
+    "head": "m-mix-08",
+    "body": "s14-05",
+    "seed": 591783,
+    "hold": {
+     "F": "saint-symbols/shield-red-cross"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-wide-down-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.263,
+      "y": 0.196,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-down-b",
+      "flip": false,
+      "rot": 0,
+      "raised": false,
+      "x": 1.197,
+      "y": 0.356,
+      "s": 1.0,
+      "front": true
+     }
+    }
+   },
+   "x": 0.2,
+   "depth": 0.038861438749040356,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "soldier"
+  },
+  {
+   "id": "fig1",
+   "figure": {
+    "head": "w-03",
+    "body": "s16-03",
+    "seed": 536800,
+    "hold": {
+     "F": "saint-symbols/hammer",
+     "B": "saint-symbols/basket-bread"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-wide-downfist-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-downopen-a",
+      "flip": false,
+      "rot": 0,
+      "raised": false,
+      "x": 0.8,
+      "y": 0.07,
+      "s": 1.0,
+      "front": true
+     }
+    }
+   },
+   "x": 0.5,
+   "depth": 0.021084917723837217,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "common"
+  },
+  {
+   "id": "fig2",
+   "figure": {
+    "head": "m-old-10",
+    "body": "s11-00",
+    "seed": 729070,
+    "hold": {
+     "F": "saint-symbols/crozier"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-wide-fist-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": -0.839,
+      "y": 0.115,
+      "s": 1.145,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-low-b",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.8,
+   "depth": 0.041998389025627074,
+   "z": 10,
+   "flip": true,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "clergy"
+  }
+ ]
+}

@@ -24,7 +24,12 @@ Spec (all sizes relative, so one spec renders at any resolution):
   bg        gold | lapis | parchment | sky    (outdoor sky; interior uses the wall)
   ground    y of feet at depth 0, fraction of H          default .93
   horizon   y of feet at depth 1, fraction of H          default .58 outdoor, .70 interior
-  fig       height of a standing figure (with head) at depth 0, fraction of H   default .5
+  fig       height of a standing figure (with head) at depth 0, fraction of H   default .62
+  decor     size multiplier for every prop that is not held                     default .72
+            RULE: figures are bigger than the decor and stand in front of it. Props are scaled by `decor`, nothing in front of
+            depth .35 may be taller than .9 figure, no building / tree / beast / furniture appears on screen taller than
+            `decor_cap` (.85) of a front figure (mountains, hills, water and the room wall are backdrop and exempt), figures sit at the smallest depth, far props fade toward the background
+            colour (haze) and figures cast a soft ground shadow, so they never melt into the scenery.
   far_scale size multiplier at depth 1                   default .45
   zoom_max  sprites are prepared for this camera zoom    default 1.3
   palette   {ground: [r,g,b], wall: [...], floor: [[...],[...]]}  optional
@@ -170,7 +175,8 @@ class Scene:
         self.kind = spec.get('kind', 'outdoor')
         self.ground = spec.get('ground', .93) * self.H
         self.horizon = spec.get('horizon', .58 if self.kind == 'outdoor' else .70) * self.H
-        self.fig = spec.get('fig', .5) * self.H
+        self.fig = spec.get('fig', .62) * self.H
+        self.decor = spec.get('decor', .72)
         self.far_scale = spec.get('far_scale', .45)
         self.zmax = spec.get('zoom_max', 1.3)
         self.items = spec['items']
@@ -211,9 +217,19 @@ class Scene:
         else:
             m = self.props.meta[it['prop']]
             src = self.props.image(it['prop'])
-            h = max(4, int(round(m['fh'] * self.fig * s)))
+            fh = m['fh'] * self.decor
+            if d < .35 and m['role'] not in ('wall', 'water'):
+                fh = min(fh, .9)                              # nothing in the foreground outgrows a figure
+            if m['role'] not in ('far', 'hill', 'wall', 'water', 'sea'):
+                fh = min(fh, self.spec.get('decor_cap', .85) / max(self.sc(d), 1e-3))   # on screen never taller than .85 of a front figure
+            h = max(4, int(round(fh * self.fig * s)))
             im = src.resize((max(2, int(round(src.width * h / src.height))), h), Image.LANCZOS)
             ax, ay = im.width / 2, im.height
+            hz = self.spec.get('haze', .35) * max(0.0, d - .25) / .75
+            if hz > 0:                                         # far scenery melts a little into the background colour
+                a = np.array(im).astype(np.float32); tone = self.bg.reshape(-1, 3).mean(0)
+                a[..., :3] = a[..., :3] * (1 - hz) + tone * hz
+                im = Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
         if it.get('flip'):
             im = im.transpose(Image.FLIP_LEFT_RIGHT); ax = im.width - ax
         a = np.array(im)
@@ -270,6 +286,19 @@ class Scene:
                 continue
             a, M = self.placement(it, t, cam)
             h, w = a.shape[:2]
+            if 'figure' in it or self.props.meta.get(it.get('prop'), {}).get('role') in ('animal', 'seat', 'furniture', 'feature'):
+                d = it.get('depth', 0); z = cam.get('zoom', 1)
+                fx = M[0, 0] * self.sprite(it)[1] + M[0, 1] * self.sprite(it)[2] + M[0, 2]
+                fy = M[1, 0] * self.sprite(it)[1] + M[1, 1] * self.sprite(it)[2] + M[1, 2]
+                if it.get('alt', 0) == 0:
+                    rw = int(w * M[0, 0] * .42); rh = max(2, int(self.fig * self.sc(d) * z * .025))
+                    x0s, y0s = max(0, int(fx - rw * 1.6)), max(0, int(fy - rh * 3))
+                    x1s, y1s = min(self.W, int(fx + rw * 1.6)), min(self.H, int(fy + rh * 3))
+                    if x1s > x0s and y1s > y0s:
+                        sh = np.zeros((y1s - y0s, x1s - x0s), np.float32)
+                        cv2.ellipse(sh, (int(fx - x0s), int(fy - y0s)), (max(1, rw), rh), 0, 0, 360, .32, -1, cv2.LINE_AA)
+                        sh = cv2.GaussianBlur(sh, (0, 0), max(1, rh * .6))[..., None] * (it.get('fade') if it.get('fade') is not None else 1)
+                        out[y0s:y1s, x0s:x1s] = (out[y0s:y1s, x0s:x1s].astype(np.float32) * (1 - sh) + np.array(INK, np.float32) * sh).astype(np.uint8)
             pts = M @ np.array([[0, 0, 1], [w, 0, 1], [0, h, 1], [w, h, 1]], np.float32).T
             x0, y0 = max(0, int(pts[0].min()) - 1), max(0, int(pts[1].min()) - 1)
             x1, y1 = min(self.W, int(pts[0].max()) + 2), min(self.H, int(pts[1].max()) + 2)
@@ -363,7 +392,7 @@ def auto_outdoor(seed=0, theme='medieval', figures=3, size=(1920, 1080), roles=N
     if theme == 'sea':
         wk = rng.choice(['water/water-calm', 'water/water-calm-2', 'water/waves-medium'])
         im = props.image(wk); sc_ = 1.0
-        pw = im.width / im.height * props.meta[wk]['fh'] * .5 * (1 - .55 * .72) * sc_ * 9 / 16   # piece width in frame widths
+        pw = im.width / im.height * props.meta[wk]['fh'] * .62 * .72 * (1 - .55 * .72) * sc_ * 9 / 16   # piece width in frame widths
         for i, x in enumerate(np.arange(-.3, 1.4, pw * .97)):
             add(id=f'sea{i}', prop=wk, x=float(x), depth=.72, scale=sc_, z=-2)
         add(id='ship', prop='saint-symbols/ship', x=rng.uniform(.6, .85), depth=.68, scale=1.3, anim=dict(bob=.006, sway=1.5))
@@ -372,20 +401,20 @@ def auto_outdoor(seed=0, theme='medieval', figures=3, size=(1920, 1080), roles=N
     builds = [b for b in builds if 'modern' not in props.meta[b]['tags']]
     for i in range(rng.randint(1, 3)):
         side = [rng.uniform(.02, .25), rng.uniform(.72, .98), rng.uniform(.3, .7)][i]
-        add(id=f'build{i}', prop=rng.choice(builds), x=side, depth=rng.uniform(.4, .62), flip=rng.random() < .3)
+        add(id=f'build{i}', prop=rng.choice(builds), x=side, depth=rng.uniform(.45, .65), flip=rng.random() < .3)
     # trees and plants
     trees = [t for t in props.find('env', 'tree') if any(w in t for w in T['trees'])]
     for i in range(rng.randint(2, 4)):
-        add(id=f'tree{i}', prop=rng.choice(trees), x=rng.uniform(0, 1), depth=rng.uniform(.3, .7), anim=dict(sway=.8))
+        add(id=f'tree{i}', prop=rng.choice(trees), x=rng.uniform(0, 1), depth=rng.uniform(.4, .75), anim=dict(sway=.8))
     plants = props.find('env', 'plant', cats=['trees-plants'])
     for i in range(rng.randint(2, 5)):
-        add(id=f'plant{i}', prop=rng.choice(plants), x=rng.choice([rng.uniform(.0, .2), rng.uniform(.8, 1.0)]), depth=rng.uniform(0, .15), z=5, anim=dict(sway=1.5))
+        add(id=f'plant{i}', prop=rng.choice(plants), x=rng.choice([rng.uniform(.0, .15), rng.uniform(.85, 1.0)]), depth=rng.uniform(.06, .2), z=5, anim=dict(sway=1.5))
     # animals and birds
     if rng.random() < .7:
         an = props.find('env', 'animal', cats=['animals'])
         if theme in ('ancient', 'desert'): an = [a for a in an if any(w in a for w in ('sheep', 'lamb', 'goat', 'donkey', 'camel', 'ox', 'ram'))]
         for i in range(rng.randint(1, 3)):
-            add(id=f'animal{i}', prop=rng.choice(an), x=rng.uniform(.05, .95), depth=rng.uniform(.12, .38), flip=rng.random() < .5, anim=dict(bob=.003))
+            add(id=f'animal{i}', prop=rng.choice(an), x=rng.uniform(.05, .95), depth=rng.uniform(.18, .4), flip=rng.random() < .5, anim=dict(bob=.003))
     for i in range(rng.randint(0, 2)):
         add(id=f'flyer{i}', prop=rng.choice(props.find('env', ['flyer'])), x=rng.uniform(.1, .9), depth=rng.uniform(.3, .6), alt=rng.uniform(1.0, 1.6),
             anim=dict(drift=[rng.choice([-1, 1]) * .03, .03]))
@@ -394,7 +423,7 @@ def auto_outdoor(seed=0, theme='medieval', figures=3, size=(1920, 1080), roles=N
     xs = np.linspace(.5 - .14 * (len(roles) - 1), .5 + .14 * (len(roles) - 1), len(roles)) if len(roles) > 1 else [.5]
     for i, (role, x) in enumerate(zip(roles, xs)):
         f = pick_figure(kit, props, rng, role)
-        add(id=f'fig{i}', figure=f, x=float(x + rng.uniform(-.03, .03)), depth=rng.uniform(.0, .1), z=10, flip=x > .55, anim=dict(bob=.004), role=role)
+        add(id=f'fig{i}', figure=f, x=float(x + rng.uniform(-.03, .03)), depth=rng.uniform(.0, .05), z=10, flip=x > .55, anim=dict(bob=.004), role=role)
     return dict(size=list(size), kind='outdoor', bg=T['bg'], seed=seed, palette=dict(ground=T['ground']), items=items)
 
 
@@ -420,8 +449,8 @@ def auto_interior(seed=0, theme='church', figures=3, size=(1920, 1080), roles=No
     WD = .62
     key = lambda n: next(k for k in props.meta if k.endswith('/' + n) and props.meta[k]['group'] in ('interior', 'hand', 'env'))
     # back wall: an arcade of one arch type, windows between
-    arch = key(rng.choice(T['arch'])); AS = 1.75
-    aw = props.image(arch).width / props.image(arch).height * props.meta[arch]['fh'] * .5 * (1 - .55 * WD) * AS   # width in frame heights
+    arch = key(rng.choice(T['arch'])); AS = 1.6
+    aw = props.image(arch).width / props.image(arch).height * props.meta[arch]['fh'] * .62 * .72 * (1 - .55 * WD) * AS   # width in frame heights (fig .62, decor .72)
     n = int(math.ceil((16 / 9) / aw)) + 2
     for i in range(n):
         add(id=f'arch{i}', prop=arch, x=(i - .5) * aw * 9 / 16, depth=WD, scale=AS, z=0)
@@ -432,7 +461,7 @@ def auto_interior(seed=0, theme='church', figures=3, size=(1920, 1080), roles=No
     add(id='feature', prop=key(rng.choice(T['feature'])), x=rng.choice([.5, .5, .3, .7]), depth=.5, z=1)
     # furniture at the sides
     for i, side in enumerate([rng.uniform(.04, .2), rng.uniform(.8, .96)][:rng.randint(1, 2)]):
-        add(id=f'furn{i}', prop=key(rng.choice(T['furn'])), x=side, depth=rng.uniform(.28, .42), flip=side > .5, z=2)
+        add(id=f'furn{i}', prop=key(rng.choice(T['furn'])), x=side, depth=rng.uniform(.3, .45), flip=side > .5, z=2)
     for i in range(rng.randint(1, 3)):
         add(id=f'small{i}', prop=key(rng.choice(T['small'])), x=rng.choice([rng.uniform(.03, .2), rng.uniform(.8, .97)]), depth=rng.uniform(.02, .18), z=6)
     # figures, some seated on a throne / bench behind them
@@ -442,7 +471,7 @@ def auto_interior(seed=0, theme='church', figures=3, size=(1920, 1080), roles=No
     for i, (role, x) in enumerate(zip(roles, xs)):
         sit = i in seat_i
         f = pick_figure(kit, props, rng, role, seated=sit)
-        d = rng.uniform(.04, .12)
+        d = rng.uniform(.0, .05)
         if sit:
             seat = 'throne' if role in ('royal', 'holy', 'saint') else ('bishops-throne' if role == 'clergy' else rng.choice(['chair-carved', 'bench', 'chair']))
             add(id=f'seat{i}', prop=key(seat), x=float(x) + .012, depth=d + .015, z=9, scale=1.05)

@@ -29,47 +29,55 @@
   {
    "id": "arch0",
    "prop": "architecture-furniture/arch-gothic-vault",
-   "x": -0.18554008871822034,
+   "x": -0.15145160338983055,
    "depth": 0.62,
-   "scale": 1.75,
+   "scale": 1.6,
    "z": 0
   },
   {
    "id": "arch1",
    "prop": "architecture-furniture/arch-gothic-vault",
-   "x": 0.18554008871822034,
+   "x": 0.15145160338983055,
    "depth": 0.62,
-   "scale": 1.75,
+   "scale": 1.6,
    "z": 0
   },
   {
    "id": "arch2",
    "prop": "architecture-furniture/arch-gothic-vault",
-   "x": 0.556620266154661,
+   "x": 0.45435481016949164,
    "depth": 0.62,
-   "scale": 1.75,
+   "scale": 1.6,
    "z": 0
   },
   {
    "id": "arch3",
    "prop": "architecture-furniture/arch-gothic-vault",
-   "x": 0.9277004435911018,
+   "x": 0.7572580169491526,
    "depth": 0.62,
-   "scale": 1.75,
+   "scale": 1.6,
    "z": 0
   },
   {
    "id": "arch4",
    "prop": "architecture-furniture/arch-gothic-vault",
-   "x": 1.2987806210275425,
+   "x": 1.0601612237288138,
    "depth": 0.62,
-   "scale": 1.75,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch5",
+   "prop": "architecture-furniture/arch-gothic-vault",
+   "x": 1.363064430508475,
+   "depth": 0.62,
+   "scale": 1.6,
    "z": 0
   },
   {
    "id": "win1",
    "prop": "architecture-furniture/window-lancet",
-   "x": 0.18554008871822034,
+   "x": 0.15145160338983055,
    "depth": 0.63,
    "alt": 0.8,
    "scale": 1.5,
@@ -78,7 +86,16 @@
   {
    "id": "win3",
    "prop": "architecture-furniture/window-lancet",
-   "x": 0.9277004435911018,
+   "x": 0.7572580169491526,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "win5",
+   "prop": "architecture-furniture/window-lancet",
+   "x": 1.363064430508475,
    "depth": 0.63,
    "alt": 0.8,
    "scale": 1.5,
@@ -95,7 +112,7 @@
    "id": "furn0",
    "prop": "architecture-furniture/lectern",
    "x": 0.15539470481402665,
-   "depth": 0.28277440470623033,
+   "depth": 0.30297257647096104,
    "flip": false,
    "z": 2
   },
@@ -155,7 +172,7 @@
     }
    },
    "x": 0.2,
-   "depth": 0.058658015313811054,
+   "depth": 0.011661259571131911,
    "z": 10,
    "flip": false,
    "anim": {
@@ -198,7 +215,7 @@
     }
    },
    "x": 0.5,
-   "depth": 0.099755414479237,
+   "depth": 0.03734713404952313,
    "z": 10,
    "flip": false,
    "anim": {
@@ -210,7 +227,7 @@
    "id": "seat2",
    "prop": "architecture-furniture/throne",
    "x": 0.812,
-   "depth": 0.1317894073290361,
+   "depth": 0.06299337958064756,
    "z": 9,
    "scale": 1.05
   },
@@ -246,7 +263,7 @@
     }
    },
    "x": 0.8,
-   "depth": 0.11678940732903609,
+   "depth": 0.04799337958064756,
    "z": 10,
    "flip": true,
    "anim": {

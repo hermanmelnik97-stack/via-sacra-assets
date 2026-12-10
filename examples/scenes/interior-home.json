@@ -1,0 +1,280 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "kind": "interior",
+ "seed": 2,
+ "wall_depth": 0.62,
+ "palette": {
+  "wall": [
+   204,
+   180,
+   140
+  ],
+  "floor": [
+   [
+    140,
+    100,
+    64
+   ],
+   [
+    196,
+    164,
+    116
+   ]
+  ]
+ },
+ "items": [
+  {
+   "id": "arch0",
+   "prop": "architecture-furniture/arch-round",
+   "x": -0.14892741000000004,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch1",
+   "prop": "architecture-furniture/arch-round",
+   "x": 0.14892741000000004,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch2",
+   "prop": "architecture-furniture/arch-round",
+   "x": 0.4467822300000001,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch3",
+   "prop": "architecture-furniture/arch-round",
+   "x": 0.7446370500000001,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch4",
+   "prop": "architecture-furniture/arch-round",
+   "x": 1.0424918700000003,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "arch5",
+   "prop": "architecture-furniture/arch-round",
+   "x": 1.3403466900000003,
+   "depth": 0.62,
+   "scale": 1.6,
+   "z": 0
+  },
+  {
+   "id": "win1",
+   "prop": "architecture-furniture/window-shutters",
+   "x": 0.14892741000000004,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "win3",
+   "prop": "architecture-furniture/window-shutters",
+   "x": 0.7446370500000001,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "win5",
+   "prop": "architecture-furniture/window-shutters",
+   "x": 1.3403466900000003,
+   "depth": 0.63,
+   "alt": 0.8,
+   "scale": 1.5,
+   "z": -1
+  },
+  {
+   "id": "feature",
+   "prop": "architecture-furniture/oven",
+   "x": 0.5,
+   "depth": 0.5,
+   "z": 1
+  },
+  {
+   "id": "furn0",
+   "prop": "architecture-furniture/cradle",
+   "x": 0.09776919583737716,
+   "depth": 0.39089162485176937,
+   "flip": false,
+   "z": 2
+  },
+  {
+   "id": "furn1",
+   "prop": "architecture-furniture/chest",
+   "x": 0.8270533785056711,
+   "depth": 0.30536016626045553,
+   "flip": true,
+   "z": 2
+  },
+  {
+   "id": "small0",
+   "prop": "household/jug",
+   "x": 0.9085401274777979,
+   "depth": 0.10706832758869134,
+   "z": 6
+  },
+  {
+   "id": "small1",
+   "prop": "household/bucket",
+   "x": 0.1153514396816561,
+   "depth": 0.0782423084555791,
+   "z": 6
+  },
+  {
+   "id": "small2",
+   "prop": "household/basket-food",
+   "x": 0.1843175187304805,
+   "depth": 0.10968165776423983,
+   "z": 6
+  },
+  {
+   "id": "seat0",
+   "prop": "architecture-furniture/bench",
+   "x": 0.21200000000000002,
+   "depth": 0.05657622448959061,
+   "z": 9,
+   "scale": 1.05
+  },
+  {
+   "id": "fig0",
+   "figure": {
+    "head": "m-mix-42",
+    "body": "s1-10",
+    "seed": 513816,
+    "hold": {
+     "F": "weapons-tools/pickaxe"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-short-down-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-short-open-b",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.2,
+   "depth": 0.04157622448959061,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "common"
+  },
+  {
+   "id": "fig1",
+   "figure": {
+    "head": "m-young-14",
+    "body": "s15-00",
+    "seed": 536757,
+    "hold": {
+     "F": "weapons-tools/staff"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-tight-low-b",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": -0.839,
+      "y": 0.115,
+      "s": 1.145,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-tight-open-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.5,
+   "depth": 0.0037687684537022707,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "common"
+  },
+  {
+   "id": "fig2",
+   "figure": {
+    "head": "w-01",
+    "body": "s4-04",
+    "seed": 379958,
+    "hold": {
+     "F": "liturgy-passion/hammer"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-long-down-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-long-down-a",
+      "flip": true,
+      "rot": -14,
+      "raised": false,
+      "x": 0.8,
+      "y": 0.07,
+      "s": 1.0,
+      "front": true
+     }
+    }
+   },
+   "x": 0.8,
+   "depth": 0.0041451588702287765,
+   "z": 10,
+   "flip": true,
+   "anim": {
+    "bob": 0.003
+   },
+   "role": "common"
+  }
+ ]
+}

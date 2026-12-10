@@ -1,0 +1,303 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "kind": "outdoor",
+ "bg": "gold",
+ "seed": 2,
+ "palette": {
+  "ground": [
+   170,
+   140,
+   82
+  ]
+ },
+ "items": [
+  {
+   "id": "far0",
+   "prop": "mountains-rocks/mountain-green-path",
+   "x": -0.09981536058092941,
+   "depth": 0.983549887812945,
+   "scale": 1.0707909967205569,
+   "flip": false
+  },
+  {
+   "id": "far1",
+   "prop": "mountains-rocks/mountain-red-double",
+   "x": 0.47018999571139586,
+   "depth": 0.9212218810668601,
+   "scale": 0.8607203325209111,
+   "flip": false
+  },
+  {
+   "id": "far2",
+   "prop": "mountains-rocks/mountain-snow-blue-2",
+   "x": 1.0666165605725633,
+   "depth": 0.9803669443152935,
+   "scale": 1.108073230821236,
+   "flip": false
+  },
+  {
+   "id": "hill0",
+   "prop": "mountains-rocks/rock-pinnacles",
+   "x": 0.9357116851572259,
+   "depth": 0.8152687479918547,
+   "scale": 1.0703623392490842
+  },
+  {
+   "id": "hill1",
+   "prop": "mountains-rocks/cliff-3",
+   "x": 0.36401442784736937,
+   "depth": 0.8711400520160829,
+   "scale": 1.0723250330537892
+  },
+  {
+   "id": "build0",
+   "prop": "buildings-eras/church-dome",
+   "x": 0.2251115753005061,
+   "depth": 0.4961205348727973,
+   "flip": true
+  },
+  {
+   "id": "build1",
+   "prop": "buildings-eras/villa-cypresses",
+   "x": 0.852643340324299,
+   "depth": 0.5848959394691741,
+   "flip": true
+  },
+  {
+   "id": "tree0",
+   "prop": "trees-plants/palm-2",
+   "x": 0.7344016918939777,
+   "depth": 0.7173077774641463,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree1",
+   "prop": "trees-plants/palm",
+   "x": 0.7897476374617632,
+   "depth": 0.5238254422445613,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "tree2",
+   "prop": "trees-plants/palm-red",
+   "x": 0.16118465330401888,
+   "depth": 0.6639014250781552,
+   "anim": {
+    "sway": 0.8
+   }
+  },
+  {
+   "id": "plant0",
+   "prop": "trees-plants/tulips",
+   "x": 0.8918653364384532,
+   "depth": 0.13011774876829169,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "plant1",
+   "prop": "trees-plants/iris-2",
+   "x": 0.9182033180069558,
+   "depth": 0.10910847290961972,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "plant2",
+   "prop": "trees-plants/vine-grapes",
+   "x": 0.10856594308080275,
+   "depth": 0.19168351222167473,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "plant3",
+   "prop": "trees-plants/flower-red-2",
+   "x": 0.9424519117192971,
+   "depth": 0.1033388374929245,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "plant4",
+   "prop": "trees-plants/tulips",
+   "x": 0.9261035039850485,
+   "depth": 0.10365820543714002,
+   "z": 5,
+   "anim": {
+    "sway": 1.5
+   }
+  },
+  {
+   "id": "animal0",
+   "prop": "animals/ram",
+   "x": 0.8907389232204007,
+   "depth": 0.3171183190796919,
+   "flip": true,
+   "anim": {
+    "bob": 0.003
+   }
+  },
+  {
+   "id": "animal1",
+   "prop": "animals/ox-red",
+   "x": 0.7033543587295683,
+   "depth": 0.37968379660929064,
+   "flip": true,
+   "anim": {
+    "bob": 0.003
+   }
+  },
+  {
+   "id": "animal2",
+   "prop": "animals/fox",
+   "x": 0.10288300675879014,
+   "depth": 0.3236401840356009,
+   "flip": true,
+   "anim": {
+    "bob": 0.003
+   }
+  },
+  {
+   "id": "fig0",
+   "figure": {
+    "head": "m-mix-28",
+    "body": "s7-02",
+    "seed": 261621,
+    "hold": {
+     "F": "liturgy-passion/palm",
+     "B": "household/scroll"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-wide-downfist-a",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -1.149,
+      "y": -0.146,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-fist-b",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.19152068288961405,
+   "depth": 0.03647117537209021,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "ancient"
+  },
+  {
+   "id": "fig1",
+   "figure": {
+    "head": "m-old-11",
+    "body": "s1-08",
+    "seed": 984050,
+    "hold": {
+     "F": "liturgy-passion/hammer",
+     "B": "saint-symbols/flaming-heart-arrow"
+    },
+    "halo": true,
+    "arms": {
+     "F": {
+      "id": "arm2-wide-low-a",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": -0.839,
+      "y": 0.115,
+      "s": 1.145,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-wide-open-b",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 0.756,
+      "y": 0.099,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.4718486514576013,
+   "depth": 0.0224326631246147,
+   "z": 10,
+   "flip": false,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "holy"
+  },
+  {
+   "id": "fig2",
+   "figure": {
+    "head": "m-mix-23",
+    "body": "s17-00",
+    "seed": 495745,
+    "hold": {
+     "B": "household/sack"
+    },
+    "arms": {
+     "F": {
+      "id": "arm2-tight-down-b",
+      "flip": false,
+      "rot": 14,
+      "raised": false,
+      "x": -0.88,
+      "y": 0.06,
+      "s": 1.12,
+      "front": true
+     },
+     "B": {
+      "id": "arm2-tight-open-b",
+      "flip": false,
+      "rot": 0,
+      "raised": true,
+      "x": 1.071,
+      "y": 0.173,
+      "s": 1.0,
+      "front": false
+     }
+    }
+   },
+   "x": 0.8003040858069282,
+   "depth": 0.0012101912676624417,
+   "z": 10,
+   "flip": true,
+   "anim": {
+    "bob": 0.004
+   },
+   "role": "poor"
+  }
+ ]
+}
