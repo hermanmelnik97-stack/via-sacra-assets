@@ -55,6 +55,7 @@ h2{font-size:20px;margin:18px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;max-height:270px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .grid.tall{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
 .grid.props{grid-template-columns:repeat(auto-fill,72px);max-height:340px}.grid.props button{width:72px;height:72px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center}.grid.props button span{display:block;background-repeat:no-repeat}.grid.props button[hidden]{display:none}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}summary{font:400 20px Marcellus,Georgia,serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips .btn{min-height:36px;padding:0 10px;font-size:14px}
 .grid button{position:relative;aspect-ratio:1;border:2px solid transparent;border-radius:6px;background:var(--ultra);padding:2px;cursor:pointer}
 .grid.tall button{aspect-ratio:1/2}
@@ -67,45 +68,41 @@ h2{font-size:20px;margin:18px 0 8px}
     <div class="top"><h1>Мастерская фигур</h1><span id="count">Загрузка…</span></div>
     <div class="fig"><canvas id="cv" width="800" height="1000"></canvas></div>
     <p class="status" id="status" role="status"></p>
-    <div class="tags" id="tags"></div>
   </div>
   <div class="side">
-    <p class="hint">Голова уже стоит там, куда её ставит автомат. Перетащи её пальцем на правильное место, поправь размер и наклон и нажми «Сохранить». Если посадка автомата и так верная, просто сохрани.</p>
-    <div class="row"><label for="hs">Размер</label><input type="range" id="hs" min="0.8" max="2.4" step="0.01" value="1.36"><output id="hs-o">1.00</output></div>
-    <div class="row"><label for="hr">Наклон</label><input type="range" id="hr" min="-30" max="30" step="0.5" value="0"><output id="hr-o">0</output></div>
-    <div class="btns">
-      <button class="btn main" id="save">Сохранить</button>
-      <button class="btn" id="reset">Как у автомата</button>
-      <button class="btn" id="rand">Случайная пара</button>
-      <button class="btn" id="zoom" aria-pressed="true">Крупно</button>
-      <button class="btn" id="over" aria-pressed="false">Голова поверх тела</button>
-    </div>
-    <h2>Руки</h2>
-    <p class="hint">Руки есть всегда, цвет рукава берётся с одежды. Правая рука стоит слева на картинке, левая справа, у каждой своя поза. Нажми на руку в сетке — она встанет на свою сторону. Зеркалятся только руки с отметкой «↔»: отметь их кнопкой «Годится на обе стороны» или правым кликом по руке. Тяни за голову или за руку прямо на картинке.</p>
-    <div class="grid" id="arms"></div>
-    <div class="btns"><button class="btn" id="reroll">Другие руки</button><button class="btn" id="tgt">Правлю: ближнюю руку</button><button class="btn" id="pside">Годится на обе стороны</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
-    <div class="row"><label for="pr">Поворот</label><input type="range" id="pr" min="-90" max="90" step="1" value="0"><output id="pr-o">0</output></div>
-    <div class="row"><label for="ps">Размер</label><input type="range" id="ps" min="0.6" max="1.5" step="0.01" value="1"><output id="ps-o">1.00</output></div>
+    <div class="btns top"><button class="btn main" id="save">Сохранить</button><button class="btn" id="rand">Случайная пара</button><button class="btn" id="zoom" aria-pressed="false">Крупно</button></div>
     <h2>Предметы</h2>
-    <p class="hint">Выбери предмет — он встанет на фигуру. Те, что держат в руке, сами ложатся в кисть и едут вместе с рукой. Остальные (животные, деревья, постройки, мебель) ставятся на землю рядом. Тащи за сам предмет, размер и поворот — ползунками. Когда поставишь как надо, жми «Сохранить» наверху: положение запоминается вместе с парой.</p>
+    <p class="hint">Нажми предмет — он встанет на фигуру. Тащи его пальцем. Двумя пальцами: щипок меняет размер, поворот пальцев крутит. Мышью: кружок над предметом крутит, уголок снизу меняет размер, колесо тоже меняет размер.</p>
     <div class="filters"><select id="f-pg"><option value="">все группы</option><option value="hand">в руку</option><option value="env">окружение</option><option value="interior">интерьер</option></select>
       <select id="f-pc"></select></div>
     <div class="grid props" id="props"></div>
     <div class="chips" id="pchips"></div>
     <div class="btns"><button class="btn" id="pat">Крепится</button><button class="btn" id="pflip">Зеркально</button><button class="btn" id="pfr">За фигурой</button><button class="btn" id="pdel">Убрать предмет</button><button class="btn" id="pclear">Убрать все</button><button class="btn" id="keep" aria-pressed="false">Оставлять при смене пары</button></div>
-    <div class="row"><label for="qr">Поворот</label><input type="range" id="qr" min="-180" max="180" step="1" value="0"><output id="qr-o">0</output></div>
-    <div class="row"><label for="qs">Размер</label><input type="range" id="qs" min="0.2" max="3" step="0.01" value="1"><output id="qs-o">1.00</output></div>
-    <h2>Тела</h2>
-    <div class="filters"><select id="f-bs"><option value="">любой пол</option><option value="m">мужские</option><option value="f">женские</option><option value="u">для всех</option></select>
-      <select id="f-br"><option value="">любая одежда</option><option value="1">рясы и облачения</option><option value="0">обычная одежда</option></select></div>
-    <p class="hint">Правой кнопкой мыши или касанием двумя пальцами по картинке — быстро поменять метки.</p>
-    <div class="grid tall" id="bodies"></div>
-    <h2>Головы</h2>
+    <details><summary>Голова</summary>
+    <p class="hint">Голова уже стоит там, куда её ставит автомат. Перетащи её пальцем на правильное место, поправь размер и наклон и нажми «Сохранить». Если посадка автомата и так верная, просто сохрани.</p>
+    <div class="row"><label for="hs">Размер</label><input type="range" id="hs" min="0.8" max="2.4" step="0.01" value="1.36"><output id="hs-o">1.00</output></div>
+    <div class="row"><label for="hr">Наклон</label><input type="range" id="hr" min="-30" max="30" step="0.5" value="0"><output id="hr-o">0</output></div>
+      <div class="btns"><button class="btn" id="reset">Как у автомата</button><button class="btn" id="over" aria-pressed="false">Голова поверх тела</button></div>
     <div class="filters"><select id="f-hs"><option value="">любой пол</option><option value="m">мужские</option><option value="f">женские</option><option value="child">детские</option></select>
       <select id="f-hg"><option value="">обычные и гротеск</option><option value="0">обычные</option><option value="1">гротеск</option></select>
       <button class="btn" id="allh" aria-pressed="false">Не только подходящие</button></div>
     <p class="hint" id="h-empty" hidden>Под эти условия голов нет. Сбрось фильтры или нажми «Не только подходящие».</p>
     <div class="grid" id="heads"></div>
+    </details>
+    <details><summary>Руки</summary>
+    <p class="hint">Руки есть всегда, цвет рукава берётся с одежды. Правая рука стоит слева на картинке, левая справа, у каждой своя поза. Нажми на руку в сетке — она встанет на свою сторону. Зеркалятся только руки с отметкой «↔»: отметь их кнопкой «Годится на обе стороны» или правым кликом по руке. Тяни за голову или за руку прямо на картинке.</p>
+    <div class="grid" id="arms"></div>
+    <div class="btns"><button class="btn" id="reroll">Другие руки</button><button class="btn" id="tgt">Правлю: ближнюю руку</button><button class="btn" id="pside">Годится на обе стороны</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
+    <div class="row"><label for="pr">Поворот</label><input type="range" id="pr" min="-90" max="90" step="1" value="0"><output id="pr-o">0</output></div>
+    <div class="row"><label for="ps">Размер</label><input type="range" id="ps" min="0.6" max="1.5" step="0.01" value="1"><output id="ps-o">1.00</output></div>
+    </details>
+    <details><summary>Тело и метки</summary>
+    <div class="filters"><select id="f-bs"><option value="">любой пол</option><option value="m">мужские</option><option value="f">женские</option><option value="u">для всех</option></select>
+      <select id="f-br"><option value="">любая одежда</option><option value="1">рясы и облачения</option><option value="0">обычная одежда</option></select></div>
+    <p class="hint">Правой кнопкой мыши или касанием двумя пальцами по картинке — быстро поменять метки.</p>
+    <div class="grid tall" id="bodies"></div>
+      <div class="tags" id="tags"></div>
+    </details>
   </div>
 </div>
 <script type="module">
@@ -183,7 +180,7 @@ const img = src => imgs[src] ||= new Promise(r => { const i = new Image(); i.onl
 let bodyName = idx.bodies[0], headName = 'm-young-01';
 let fit = { dx: 0.06, dy: -0.09, scale: 1.36, rot: 0, over: false };
 let fits = {}; let lastBody = null;
-let zoom = true, db = null;
+let zoom = false, db = null;
 const key = () => headName + '__' + bodyName;
 
 // Автомат: голова с шеей высотой 1.45 H, низ шеи на 0.30 H ниже точки ворота.
@@ -249,8 +246,7 @@ function syncProp() {
   $('pat').textContent = q ? (q.at === 'F' ? 'Держит: правая рука (слева)' : q.at === 'B' ? 'Держит: левая рука (справа)' : 'Стоит сам по себе') : 'Крепится';
   $('pfr').textContent = !q ? 'За фигурой' : q.at !== 'free' ? (q.front ? 'Над кистью' : 'Под кистью') : q.front ? 'Перед фигурой' : 'За фигурой';
   $('pflip').setAttribute('aria-pressed', !!(q && q.flip));
-  $('qr').value = q ? q.rot : 0; $('qr-o').textContent = q ? Math.round(q.rot) : 0; $('qs').value = q ? q.s : 1; $('qs-o').textContent = (q ? +q.s : 1).toFixed(2);
-  ['pat', 'pflip', 'pfr', 'pdel', 'qr', 'qs'].forEach(id => { $(id).disabled = !q; });
+  ['pat', 'pflip', 'pfr', 'pdel'].forEach(id => { $(id).disabled = !q; });
   $('pclear').disabled = !props.length;
 }
 let cur = null;
@@ -295,6 +291,19 @@ async function draw() {
   if (arm && arm.front) drawArm();
   if (back && back.front) drawBack();
   dp(2);
+  cur.hd = null;
+  const sq = props[selP];
+  if (sel === 'P' + selP && sq && pim[selP]) {   // ручки: кружок сверху крутит, уголок снизу-справа меняет размер
+    const hH = ((PM[sq.id] || {}).fh || .3) * 6.8 * b.H * sq.s, ww = pim[selP].width / pim[selP].height * hH, g = gripOf(sq.id), a = anchorOf(sq, b, hands),
+      r = sq.rot * Math.PI / 180, wp = (lx, ly) => { const X = sq.flip ? -lx : lx; return { x: a.x + X * Math.cos(r) - ly * Math.sin(r), y: a.y + X * Math.sin(r) + ly * Math.cos(r) }; },
+      gap = 26 / v.s, rot = wp((.5 - g[0]) * ww, -g[1] * hH - gap), scl = wp((1 - g[0]) * ww, (1 - g[1]) * hH), top = wp((.5 - g[0]) * ww, -g[1] * hH);
+    cur.hd = { a, rot, scl };
+    ctx.save(); ctx.strokeStyle = '#f3d27a'; ctx.fillStyle = '#34508f'; ctx.lineWidth = 2.5 / v.s; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(top.x, top.y); ctx.lineTo(rot.x, rot.y); ctx.stroke();
+    ctx.beginPath(); ctx.arc(rot.x, rot.y, 13 / v.s, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(rot.x, rot.y, 5 / v.s, 0, 7); ctx.fillStyle = '#f3d27a'; ctx.fill();
+    ctx.fillStyle = '#f3d27a'; ctx.fillRect(scl.x - 10 / v.s, scl.y - 10 / v.s, 20 / v.s, 20 / v.s); ctx.strokeStyle = '#34508f'; ctx.strokeRect(scl.x - 10 / v.s, scl.y - 10 / v.s, 20 / v.s, 20 / v.s);
+    ctx.restore(); }
   ctx.restore();
 }
 function sync() {
@@ -421,25 +430,58 @@ function pick(x, y) {
   return null;
 }
 const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+// жесты: один палец тащит, два пальца (щипок и поворот) меняют размер и наклон выбранного; мышью — ручки и колесо
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v)), wrap = a => ((a + 540) % 360) - 180;
+function SO() {   // что сейчас выбрано: размер и наклон
+  const q = String(sel)[0] === 'P' ? props[selP] : null;
+  if (q) return { s: () => q.s, ss: v => { q.s = +clamp(v, .1, 8).toFixed(3); }, r: () => q.rot, sr: v => { q.rot = +wrap(v).toFixed(1); } };
+  if (sel === 'H') return { s: () => fit.scale, ss: v => { fit.scale = +clamp(v, .8, 2.4).toFixed(3); }, r: () => fit.rot, sr: v => { fit.rot = +clamp(v, -30, 30).toFixed(1); } };
+  const A = sel === 'F' ? arm : sel === 'B' ? back : null;
+  if (A) return { s: () => A.s || 1, ss: v => { A.s = +clamp(v, .6, 1.5).toFixed(3); }, r: () => A.rot || 0, sr: v => { A.rot = +clamp(v, -90, 90).toFixed(1); } };
+  return null;
+}
+const ptrs = new Map(); let gest = null, prev = null;
+const ang = (x, y) => Math.atan2(y, x) * 180 / Math.PI;
+const toScr = p => [cur.v.ox + p.x * cur.v.s, cur.v.oy + p.y * cur.v.s];
 cv.addEventListener('pointerdown', e => {
-  const [x, y] = pt(e);
+  const [x, y] = pt(e); ptrs.set(e.pointerId, [x, y]);
   if (picking) { const d = ctx.getImageData(x | 0, y | 0, 1, 1).data; const hex = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
     if (T()) { T().tint = hex; syncPart(); draw(); } picking = false; $('pick').setAttribute('aria-pressed', false); say('Цвет взят: ' + hex); return; }
   cv.setPointerCapture(e.pointerId);
-  const hit = pick(x, y);
+  if (ptrs.size === 2 && prev && prev.empty && prev.selP >= 0) { sel = prev.sel; selP = prev.selP; syncProp(); }   // первый палец попал мимо — щипок относится к выбранному предмету
+  const o = SO();
+  if (ptrs.size === 2 && o) { const [p1, p2] = [...ptrs.values()]; drag = null; gest = { d0: Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) || 1, a0: ang(p2[0] - p1[0], p2[1] - p1[1]), s0: o.s(), r0: o.r() }; return; }
+  if (ptrs.size > 1) return;
+  if (cur && cur.hd && sel === 'P' + selP) {   // ручки выбранного предмета
+    const [ax, ay] = toScr(cur.hd.a), [rx, ry] = toScr(cur.hd.rot), [sx, sy] = toScr(cur.hd.scl), q = props[selP];
+    if (Math.hypot(x - rx, y - ry) < 30) { drag = { handle: 'rot', off: q.rot - ang(x - ax, y - ay) }; return; }
+    if (Math.hypot(x - sx, y - sy) < 30) { drag = { handle: 'scl', d0: Math.hypot(x - ax, y - ay) || 1, s0: q.s }; return; }
+  }
+  const hit = pick(x, y); prev = { sel, selP, empty: !hit || hit === 'H' };
   if (hit && hit[0] === 'P') { selP = +hit.slice(1); sel = hit; syncProp(); drag = { x, y, px: props[selP].x, py: props[selP].y, prop: true }; }
   else if (hit && hit !== 'H') { sel = target = hit; syncPart(); drag = { x, y, px: T().x, py: T().y, part: true }; }
   else { sel = 'H'; if (selP >= 0) { selP = -1; syncProp(); } drag = { x, y, dx: fit.dx, dy: fit.dy }; }
   draw();
 });
 cv.addEventListener('pointermove', e => {
-  if (!drag || !cur) return; const [x, y] = pt(e), k = cur.v.s * cur.b.H;
-  if (drag.prop) { const q = props[selP]; if (q) { q.x = +(drag.px + (x - drag.x) / k).toFixed(3); q.y = +(drag.py + (y - drag.y) / k).toFixed(3); } }
+  if (!ptrs.has(e.pointerId)) return; const [x, y] = pt(e); ptrs.set(e.pointerId, [x, y]);
+  if (!cur) return;
+  if (gest && ptrs.size >= 2) { const o = SO(); if (!o) return; const [p1, p2] = [...ptrs.values()];
+    o.ss(gest.s0 * Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / gest.d0); o.sr(gest.r0 + ang(p2[0] - p1[0], p2[1] - p1[1]) - gest.a0); draw(); return; }
+  if (!drag) return; const k = cur.v.s * cur.b.H;
+  if (drag.handle) { const q = props[selP]; if (!q || !cur.hd) return; const [ax, ay] = toScr(cur.hd.a);
+    if (drag.handle === 'rot') q.rot = +wrap(ang(x - ax, y - ay) + drag.off).toFixed(1);
+    else q.s = +clamp(drag.s0 * Math.hypot(x - ax, y - ay) / drag.d0, .1, 8).toFixed(3); }
+  else if (drag.prop) { const q = props[selP]; if (q) { q.x = +(drag.px + (x - drag.x) / k).toFixed(3); q.y = +(drag.py + (y - drag.y) / k).toFixed(3); } }
   else if (drag.part) { T().x = +(drag.px + (x - drag.x) / k).toFixed(3); T().y = +(drag.py + (y - drag.y) / k).toFixed(3); }
   else { fit.dx = +(drag.dx + (x - drag.x) / k).toFixed(3); fit.dy = +(drag.dy + (y - drag.y) / k).toFixed(3); }
   draw();
 });
-['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
+['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, e => {
+  ptrs.delete(e.pointerId); if (ptrs.size < 2) gest = null; if (!ptrs.size) drag = null; else if (ptrs.size === 1 && !gest) drag = null;
+  sync(); syncPart(); }));
+cv.addEventListener('wheel', e => { const o = SO(); if (!o) return; e.preventDefault();
+  if (e.shiftKey) o.sr(o.r() + e.deltaY * .1); else o.ss(o.s() * Math.exp(-e.deltaY * .0015)); draw(); }, { passive: false });
 $('hs').oninput = e => { fit.scale = +e.target.value; sync(); draw(); };
 $('hr').oninput = e => { fit.rot = +e.target.value; sync(); draw(); };
 $('reset').onclick = () => { fit = auto(); sync(); draw(); };
@@ -529,8 +571,6 @@ $('pfr').onclick = () => { const q = props[selP]; if (!q) return; q.front = !q.f
 $('pdel').onclick = () => { if (selP < 0) return; props.splice(selP, 1); selP = -1; sel = 'H'; syncProp(); draw(); };
 $('pclear').onclick = () => { props = []; selP = -1; sel = 'H'; syncProp(); draw(); };
 $('keep').onclick = () => { keepProps = !keepProps; $('keep').setAttribute('aria-pressed', keepProps); };
-$('qr').oninput = e => { const q = props[selP]; if (!q) return; q.rot = +e.target.value; $('qr-o').textContent = e.target.value; draw(); };
-$('qs').oninput = e => { const q = props[selP]; if (!q) return; q.s = +e.target.value; $('qs-o').textContent = (+e.target.value).toFixed(2); draw(); };
 
 load();
 (async () => {
