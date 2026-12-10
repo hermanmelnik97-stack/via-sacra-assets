@@ -78,10 +78,10 @@ h2{font-size:20px;margin:18px 0 8px}
       <button class="btn" id="zoom" aria-pressed="true">Крупно</button>
       <button class="btn" id="over" aria-pressed="false">Голова поверх тела</button>
     </div>
-    <h2>Рука</h2>
-    <p class="hint">Рука есть всегда и сама берёт цвет одежды у плеча. Выбери позу, при необходимости переключи «Двигаю: руку» и поправь положение, поворот и размер.</p>
+    <h2>Руки</h2>
+    <p class="hint">Руки есть всегда: ближняя перед телом, дальняя за ним, цвет рукава берётся с одежды. Дальняя повторяет позу ближней, пока не переключишь «Правлю: дальнюю руку». Выбери позу, при необходимости переключи «Двигаю: руку» и поправь положение, поворот и размер.</p>
     <div class="grid" id="arms"></div>
-    <div class="btns"><button class="btn" id="mode" aria-pressed="false">Двигаю: голову</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
+    <div class="btns"><button class="btn" id="tgt">Правлю: ближнюю руку</button><button class="btn" id="mode" aria-pressed="false">Двигаю: голову</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
     <div class="row"><label for="pr">Поворот</label><input type="range" id="pr" min="-90" max="90" step="1" value="0"><output id="pr-o">0</output></div>
     <div class="row"><label for="ps">Размер</label><input type="range" id="ps" min="0.6" max="1.5" step="0.01" value="1"><output id="ps-o">1.00</output></div>
     <h2>Тела</h2>
@@ -141,6 +141,9 @@ function tinted(name, im, col) {
   x.putImageData(d, 0, 0); return tintCache[k] = c;
 }
 const ARM0 = { id: 'arm2-long-down-a', x: 0.05, y: 0.10, rot: 0, s: 1, front: true, tint: 'auto' };
+const BACK0 = { id: 'arm2-long-down-b', x: -0.42, y: 0.12, rot: 0, s: 1, front: false, tint: 'auto' };
+const twin = id => id.replace(/-a$/, '-b');
+let back = { ...BACK0 }, target = 'F';
 let arm = { ...ARM0 }, moveParts = false, picking = false; const autoCol = {};
 async function shoulderColor(b, bi) {   // медиана цвета одежды под ближним плечом
   if (autoCol[bodyName]) return autoCol[bodyName];
@@ -178,19 +181,25 @@ async function draw() {
   ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.save(); ctx.translate(v.ox, v.oy); ctx.scale(v.s, v.s);
   const head = () => { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(fit.rot * Math.PI / 180); ctx.drawImage(hi, -p.hw / 2, -p.hh, p.hw, p.hh); ctx.restore(); };
-  const ai = arm ? await img('arms/' + arm.id + '.webp') : null, am = arm && ARMS[arm.id];
-  const col = arm && (arm.tint === 'auto' ? await shoulderColor(b, bi) : arm.tint);
-  const drawArm = () => { if (!ai || !am) return;
-    const t = tinted(arm.id, ai, col), k = 2.9 * b.H / am.ref * (arm.s || 1);
-    ctx.save(); ctx.translate(b.neck[0] + arm.x * b.H, b.neck[1] + arm.y * b.H); ctx.rotate((arm.rot || 0) * Math.PI / 180);
-    ctx.drawImage(t, -am.w * k * .28, 0, am.w * k, am.h * k);
-    if (moveParts) { ctx.strokeStyle = '#f3d27a'; ctx.lineWidth = 3 / v.s; ctx.setLineDash([8 / v.s, 6 / v.s]); ctx.strokeRect(-am.w * k * .28, 0, am.w * k, am.h * k); }
-    ctx.restore(); };
+  const mk = async (A, dark) => {
+    if (!A) return () => {};
+    const im = await img('arms/' + A.id + '.webp'), m = ARMS[A.id]; if (!im || !m) return () => {};
+    const col = !m.notint ? (A.tint === 'auto' ? await shoulderColor(b, bi) : A.tint) : null;
+    return () => { const t = tinted(A.id, im, col), k = 2.9 * b.H / m.ref * (A.s || 1);
+      ctx.save(); ctx.translate(b.neck[0] + A.x * b.H, b.neck[1] + A.y * b.H); ctx.rotate((A.rot || 0) * Math.PI / 180);
+      if (dark) ctx.filter = 'brightness(0.8)';
+      ctx.drawImage(t, -m.w * k * .28, 0, m.w * k, m.h * k); ctx.filter = 'none';
+      if (moveParts && ((A === arm) === (target === 'F'))) { ctx.strokeStyle = '#f3d27a'; ctx.lineWidth = 3 / v.s; ctx.setLineDash([8 / v.s, 6 / v.s]); ctx.strokeRect(-m.w * k * .28, 0, m.w * k, m.h * k); }
+      ctx.restore(); };
+  };
+  const drawArm = await mk(arm, false), drawBack = await mk(back, true);
+  if (back && !back.front) drawBack();
   if (arm && !arm.front) drawArm();
   if (!fit.over) head();
   ctx.drawImage(bi, 0, 0, b.w, b.h);
   if (fit.over) head();
   if (arm && arm.front) drawArm();
+  if (back && back.front) drawBack();
   ctx.restore();
 }
 function sync() {
@@ -253,7 +262,8 @@ function auto() {
 function load() {
   const f = fits[key()];
   fit = f ? { dx: 0, dy: 0, scale: 1, rot: 0, over: false, ...f } : auto();
-  if (f && 'arm' in f) arm = f.arm ? { ...ARM0, ...f.arm } : null; else if (lastBody !== bodyName) arm = { ...ARM0 };
+  if (f && 'arm' in f) { arm = f.arm ? { ...ARM0, ...f.arm } : null; back = f.back === undefined ? { ...BACK0 } : f.back ? { ...BACK0, ...f.back } : null; }
+  else if (lastBody !== bodyName) { arm = { ...ARM0 }; back = { ...BACK0 }; }
   lastBody = bodyName; syncPart();
   say(f ? 'Эта пара уже сохранена — можно поправить.' : ''); sync(); draw();
 }
@@ -275,13 +285,13 @@ const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.l
 cv.addEventListener('pointerdown', e => {
   const [x, y] = pt(e);
   if (picking) { const d = ctx.getImageData(x | 0, y | 0, 1, 1).data; const hex = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
-    if (arm) { arm.tint = hex; syncPart(); draw(); } picking = false; $('pick').setAttribute('aria-pressed', false); say('Цвет взят: ' + hex); return; }
+    if (T()) { T().tint = hex; syncPart(); draw(); } picking = false; $('pick').setAttribute('aria-pressed', false); say('Цвет взят: ' + hex); return; }
   cv.setPointerCapture(e.pointerId);
-  drag = moveParts && arm ? { x, y, px: arm.x, py: arm.y, part: true } : { x, y, dx: fit.dx, dy: fit.dy };
+  drag = moveParts && T() ? { x, y, px: T().x, py: T().y, part: true } : { x, y, dx: fit.dx, dy: fit.dy };
 });
 cv.addEventListener('pointermove', e => {
   if (!drag || !cur) return; const [x, y] = pt(e), k = cur.v.s * cur.b.H;
-  if (drag.part) { arm.x = +(drag.px + (x - drag.x) / k).toFixed(3); arm.y = +(drag.py + (y - drag.y) / k).toFixed(3); }
+  if (drag.part) { T().x = +(drag.px + (x - drag.x) / k).toFixed(3); T().y = +(drag.py + (y - drag.y) / k).toFixed(3); }
   else { fit.dx = +(drag.dx + (x - drag.x) / k).toFixed(3); fit.dy = +(drag.dy + (y - drag.y) / k).toFixed(3); }
   draw();
 });
@@ -320,25 +330,32 @@ $('allh').onclick = () => { showAll = !showAll; $('allh').setAttribute('aria-pre
 
 $('save').onclick = async () => {
   if (!db) { say('Сохранение недоступно: открой страницу в Claude, войдя в аккаунт.'); return; }
-  const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, at: Date.now() };
+  const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, back: back ? { ...back } : null, at: Date.now() };
   try { await db.doc('fits/' + key()).set(rec); fits[key()] = rec; marks(); say('Сохранено: ' + headName + ' на ' + bodyName); }
   catch (e) { say('Не сохранилось: ' + (e.message || e)); }
 };
 
-$('arms').innerHTML = Object.keys(ARMS).map(n => `<button data-n="${n}" title="${n}"><img loading="lazy" alt="${n}" src="arms/${n}.webp"></button>`).join('');
+$('arms').innerHTML = Object.keys(ARMS).sort().map(n => `<button data-n="${n}" title="${n}"><img loading="lazy" alt="${n}" src="arms/${n}.webp"></button>`).join('');
+const T = () => target === 'F' ? arm : back;
+function setT(v) { if (target === 'F') arm = v; else back = v; }
 function syncPart() {
-  document.querySelectorAll('#arms button').forEach(b => b.setAttribute('aria-pressed', !!arm && b.dataset.n === arm.id));
-  $('pr').value = arm?.rot || 0; $('pr-o').textContent = arm?.rot || 0; $('ps').value = arm?.s || 1; $('ps-o').textContent = (+(arm?.s || 1)).toFixed(2);
-  $('pfront').textContent = arm && !arm.front ? 'Перед телом' : 'За телом'; $('pnone').textContent = arm ? 'Без руки' : 'Вернуть руку';
+  $('tgt').textContent = target === 'F' ? 'Правлю: ближнюю руку' : 'Правлю: дальнюю руку';
+  document.querySelectorAll('#arms button').forEach(b => b.setAttribute('aria-pressed', !!T() && b.dataset.n === T().id));
+  const A = T(); $('pr').value = A?.rot || 0; $('pr-o').textContent = A?.rot || 0; $('ps').value = A?.s || 1; $('ps-o').textContent = (+(A?.s || 1)).toFixed(2);
+  $('pfront').textContent = A && !A.front ? 'Перед телом' : 'За телом'; $('pnone').textContent = A ? 'Убрать эту руку' : 'Вернуть руку';
 }
-$('arms').onclick = e => { const b = e.target.closest('button'); if (!b) return; arm = { ...(arm || ARM0), id: b.dataset.n }; syncPart(); draw(); };
+$('arms').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = b.dataset.n;
+  if (target === 'F') { arm = { ...(arm || ARM0), id: n }; if (back && ARMS[twin(n)]) back = { ...back, id: twin(n) }; }   // дальняя рука следует за позой
+  else back = { ...(back || BACK0), id: n };
+  syncPart(); draw(); };
+$('tgt').onclick = () => { target = target === 'F' ? 'B' : 'F'; syncPart(); draw(); };
 $('mode').onclick = () => { moveParts = !moveParts; $('mode').textContent = moveParts ? 'Двигаю: руку' : 'Двигаю: голову'; $('mode').setAttribute('aria-pressed', moveParts); draw(); };
 $('pick').onclick = () => { picking = !picking; $('pick').setAttribute('aria-pressed', picking); if (picking) say('Нажми на одежду, чтобы взять её цвет для рукава.'); };
-$('pauto').onclick = () => { if (arm) { arm.tint = 'auto'; draw(); } };
-$('pnone').onclick = () => { arm = arm ? null : { ...ARM0 }; syncPart(); draw(); };
-$('pr').oninput = e => { if (!arm) return; arm.rot = +e.target.value; $('pr-o').textContent = e.target.value; draw(); };
-$('ps').oninput = e => { if (!arm) return; arm.s = +e.target.value; $('ps-o').textContent = (+e.target.value).toFixed(2); draw(); };
-$('pfront').onclick = () => { if (!arm) return; arm.front = !arm.front; syncPart(); draw(); };
+$('pauto').onclick = () => { if (T()) { T().tint = 'auto'; draw(); } };
+$('pnone').onclick = () => { setT(T() ? null : target === 'F' ? { ...ARM0 } : { ...BACK0 }); syncPart(); draw(); };
+$('pr').oninput = e => { const A = T(); if (!A) return; A.rot = +e.target.value; $('pr-o').textContent = e.target.value; draw(); };
+$('ps').oninput = e => { const A = T(); if (!A) return; A.s = +e.target.value; $('ps-o').textContent = (+e.target.value).toFixed(2); draw(); };
+$('pfront').onclick = () => { const A = T(); if (!A) return; A.front = !A.front; syncPart(); draw(); };
 
 load();
 (async () => {

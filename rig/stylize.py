@@ -14,11 +14,11 @@ def noise(h, w, seed, scales=((2, .55), (6, .3), (18, .15))):
         n += wgt * np.array(Image.fromarray(g.astype(np.float32)).resize((w, h), Image.BICUBIC))
     return (n - n.mean()) / (n.std() + 1e-6)
 
-def stylize(im, seed=0):
+def stylize(im, seed=0, ink_lum=95):
     a = np.array(im.convert('RGBA')).astype(float); rgb, al = a[..., :3], a[..., 3]
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     lum = rgb.mean(2); mx, mn = rgb.max(2), rgb.min(2); sat = (mx - mn) / (mx + 1e-6)
-    ink = (lum < 95) & (al > 0)
+    ink = (lum < ink_lum) & (al > 0)
     skin = (r > g) & (g > b) & (r - b > 30) & ~ink
     cloth = ~ink & ~skin & (al > 0)
     out = rgb.copy()
