@@ -497,7 +497,8 @@ cv.addEventListener('pointerdown', e => {
   const hit = pick(x, y); prev = { sel, selP, empty: !hit || hit === 'H' };
   if (hit && hit[0] === 'P') { selP = +hit.slice(1); sel = hit; syncProp(); drag = { x, y, px: props[selP].x, py: props[selP].y, prop: true }; }
   else if (hit && hit !== 'H') { sel = target = hit; syncPart(); drag = { x, y, px: T().x, py: T().y, part: true }; }
-  else { sel = 'H'; if (selP >= 0) { selP = -1; syncProp(); } drag = { x, y, dx: fit.dx, dy: fit.dy }; }
+  else if (hit === 'H') { sel = 'H'; if (selP >= 0) { selP = -1; syncProp(); } drag = { x, y, dx: fit.dx, dy: fit.dy }; }   // голова двигается, только если нажали именно на неё
+  else { drag = null; }   // нажатие мимо всего ничего не двигает: выбранный предмет остаётся выбранным для щипка
   draw();
 });
 cv.addEventListener('pointermove', e => {
