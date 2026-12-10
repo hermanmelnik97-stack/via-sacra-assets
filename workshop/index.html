@@ -32,6 +32,9 @@ button,select,input{font:inherit;color:inherit}
 .fig{position:relative;aspect-ratio:4/5;background:var(--ultra);border:3px solid var(--gold);border-radius:6px;overflow:hidden;touch-action:none}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .swatches{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}.swatches button{width:40px;height:40px;border-radius:6px;border:2px solid var(--line);cursor:pointer}.swatches button[aria-pressed=true]{border-color:var(--gold);outline:2px solid var(--gold)}
+.tags{display:grid;gap:6px;margin:6px 2px 0;font-size:14px}.tags .line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tags b{font-weight:500;min-width:4.5em}
+.tags select{min-height:36px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:0 6px;font-size:14px;width:auto}
+.warn{color:#b3261e}.grid button.off{opacity:.25}
 .status{font-size:14px;color:var(--mute);min-height:1.5em;margin:8px 2px 0}
 .side{padding:6px 14px 40px}
 .row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.4em;align-items:center;gap:8px;min-height:44px}
@@ -57,6 +60,7 @@ h2{font-size:20px;margin:18px 0 8px}
     <div class="top"><h1>Мастерская фигур</h1><span id="count">Загрузка…</span></div>
     <div class="fig"><canvas id="cv" width="800" height="1000"></canvas></div>
     <p class="status" id="status" role="status"></p>
+    <div class="tags" id="tags"></div>
   </div>
   <div class="side">
     <p class="hint">Голова уже стоит там, куда её ставит автомат. Перетащи её пальцем на правильное место, поправь размер и наклон и нажми «Сохранить». Если посадка автомата и так верная, просто сохрани.</p>
@@ -82,6 +86,7 @@ h2{font-size:20px;margin:18px 0 8px}
     <h2>Тела</h2>
     <div class="grid tall" id="bodies"></div>
     <h2>Головы</h2>
+    <div class="btns"><button class="btn" id="allh" aria-pressed="false">Показать все головы</button></div>
     <div class="grid" id="heads"></div>
   </div>
 </div>
@@ -92,6 +97,24 @@ const cv = $('cv'), ctx = cv.getContext('2d');
 const say = t => { $('status').textContent = t; };
 const idx = await (await fetch('index.json')).json();
 const BODY = await (await fetch('bodies.json')).json();
+const TAGS = await (await fetch('tags.json')).json().catch(() => ({ bodies: {}, heads: {}, rules: { sacred: [], hats: {} } }));
+let tagFix = {};   // правки меток из базы: 'b:имя' / 'h:имя'
+const bt = n => ({ sex: 'u', role: 'common', ...(TAGS.bodies[n] || {}), ...(tagFix['b:' + n] || {}) });
+const ht = n => ({ sex: 'm', grot: false, hat: 'none', ...(TAGS.heads[n] || {}), ...(tagFix['h:' + n] || {}) });
+const R = TAGS.rules;
+function why(h, b) {   // пустая строка — пара допустима, иначе причина
+  const H = ht(h), B = bt(b);
+  if (H.sex === 'child') return 'детская голова на взрослом теле';
+  if (H.hat === 'demon') return 'голова демона';
+  if (B.sex !== 'u' && H.sex !== B.sex) return B.sex === 'f' ? 'мужская голова на женском теле' : 'женская голова на мужском теле';
+  if (H.grot && R.sacred.includes(B.role)) return 'гротескная голова на ' + ROLE[B.role].toLowerCase();
+  if (!(R.hats[B.role] || []).includes(H.hat)) return 'головной убор «' + HAT[H.hat] + '» не подходит: ' + ROLE[B.role].toLowerCase();
+  return '';
+}
+const ROLE = { holy: 'Библейский/святой', clergy: 'Духовенство', monk: 'Монах', nun: 'Монахиня', royal: 'Знать', ancient: 'Античность', soldier: 'Воин', common: 'Простой люд', poor: 'Бедняк' };
+const HAT = { none: 'без убора', veil: 'покрывало', nunveil: 'монашеский плат', tonsure: 'тонзура', eastern: 'восточный платок', hood: 'капюшон', cap: 'шапка', pilgrim: 'шляпа паломника', coif: 'шлем/кольчужный капюшон', jester: 'колпак шута', demon: 'демон' };
+const SEX = { m: 'мужское', f: 'женское', u: 'любое', child: 'детская' };
+let showAll = false;
 const PARTS = await (await fetch('parts.json')).json().catch(() => ({}));
 const SW = ['', '#3f5aa0', '#a8432c', '#c99a3a', '#5d6e3c', '#6b4a2e', '#e9dcc0', '#4a3a5c', '#2b2b2b'];
 const tintCache = {};
@@ -162,7 +185,21 @@ function sync() {
   $('hr').value = fit.rot; $('hr-o').textContent = fit.rot;
   $('over').setAttribute('aria-pressed', !!fit.over);
   document.querySelectorAll('#bodies button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === bodyName));
-  document.querySelectorAll('#heads button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === headName));
+  document.querySelectorAll('#heads button').forEach(x => { x.setAttribute('aria-pressed', x.dataset.n === headName); const bad = why(x.dataset.n, bodyName); x.hidden = !!bad && !showAll; x.classList.toggle('off', !!bad); });
+  tagLine();
+}
+const opt = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('');
+function tagLine() {
+  const B = bt(bodyName), H = ht(headName), w = why(headName, bodyName);
+  $('tags').innerHTML = `<div class="line"><b>Тело</b><select id="t-bs">${opt({ m: 'мужское', f: 'женское', u: 'любое' }, B.sex)}</select><select id="t-br">${opt(ROLE, B.role)}</select></div>
+  <div class="line"><b>Голова</b><select id="t-hs">${opt({ m: 'мужская', f: 'женская', child: 'детская' }, H.sex)}</select><select id="t-hh">${opt(HAT, H.hat)}</select><select id="t-hg">${opt({ 0: 'обычная', 1: 'гротеск' }, H.grot ? '1' : '0')}</select></div>
+  <div class="line ${w ? 'warn' : ''}">${w ? 'Не подходит: ' + w : 'Пара подходит по правилам.'}</div>`;
+  const fix = async (k, patch) => { tagFix[k] = { ...(tagFix[k] || {}), ...patch }; sync(); if (db) try { await db.doc('tags/' + k.replace(':', '_')).set({ key: k, ...tagFix[k], at: Date.now() }); } catch (e) { say('Метка не сохранилась: ' + (e.message || e)); } };
+  $('t-bs').onchange = e => fix('b:' + bodyName, { sex: e.target.value });
+  $('t-br').onchange = e => fix('b:' + bodyName, { role: e.target.value });
+  $('t-hs').onchange = e => fix('h:' + headName, { sex: e.target.value });
+  $('t-hh').onchange = e => fix('h:' + headName, { hat: e.target.value });
+  $('t-hg').onchange = e => fix('h:' + headName, { grot: e.target.value === '1' });
 }
 // Автомат учится на всех сохранённых посадках, пересчитывается после каждого сохранения.
 // 1) общая норма — медианы по всем посадкам; 2) своя норма головы — медианы её посадок;
@@ -232,7 +269,11 @@ $('hr').oninput = e => { fit.rot = +e.target.value; sync(); draw(); };
 $('reset').onclick = () => { fit = auto(); sync(); draw(); };
 $('zoom').onclick = () => { zoom = !zoom; $('zoom').setAttribute('aria-pressed', zoom); draw(); };
 $('over').onclick = () => { fit.over = !fit.over; sync(); draw(); };
-$('rand').onclick = () => { bodyName = idx.bodies[Math.random() * idx.bodies.length | 0]; headName = idx.heads[Math.random() * idx.heads.length | 0]; load(); };
+$('rand').onclick = () => {
+  for (let t = 0; t < 50; t++) { const b = idx.bodies[Math.random() * idx.bodies.length | 0], ok = idx.heads.filter(h => !why(h, b));
+    if (ok.length) { bodyName = b; headName = ok[Math.random() * ok.length | 0]; break; } }
+  load(); };
+$('allh').onclick = () => { showAll = !showAll; $('allh').setAttribute('aria-pressed', showAll); sync(); };
 
 $('save').onclick = async () => {
   if (!db) { say('Сохранение недоступно: открой страницу в Claude, войдя в аккаунт.'); return; }
@@ -268,7 +309,7 @@ load();
   if (!d) { say('Сохранение недоступно в этом окне — открой страницу в Claude, войдя в аккаунт.'); return; }
   db = d;
   const t = setTimeout(() => say('База отвечает медленно — сохранённое подгрузится позже.'), 10000);
-  try { const s = await db.collection('fits').get(); clearTimeout(t); s.docs.forEach(x => { fits[x.id] = x.data(); }); marks(); load(); }
+  try { const [s, tg] = await Promise.all([db.collection('fits').get(), db.collection('tags').get()]); clearTimeout(t); s.docs.forEach(x => { fits[x.id] = x.data(); }); tg.docs.forEach(x => { const d = x.data(); if (d.key) tagFix[d.key] = d; }); marks(); load(); }
   catch (e) { clearTimeout(t); say('Не удалось прочитать сохранённое: ' + (e.message || e)); }
 })();
 }
