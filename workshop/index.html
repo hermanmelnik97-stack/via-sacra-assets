@@ -99,6 +99,7 @@ h2{font-size:20px;margin:18px 0 8px}
       <select id="f-hg"><option value="">обычные и гротеск</option><option value="0">обычные</option><option value="1">гротеск</option></select>
       <select id="f-hh"><option value="">любой убор</option></select>
       <button class="btn" id="allh" aria-pressed="false">Не только подходящие</button></div>
+    <p class="hint" id="h-empty" hidden>Под эти условия голов нет. Сбрось фильтры или нажми «Не только подходящие».</p>
     <div class="grid" id="heads"></div>
   </div>
 </div>
@@ -197,13 +198,15 @@ function sync() {
   $('hr').value = fit.rot; $('hr-o').textContent = fit.rot;
   $('over').setAttribute('aria-pressed', !!fit.over);
   document.querySelectorAll('#bodies button').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === bodyName));
-  const fv = id => $(id).value;
+  const fv = id => $(id).value, headFilter = !!(fv('f-hs') || fv('f-hg') || fv('f-hh'));
   document.querySelectorAll('#heads button').forEach(x => { const n = x.dataset.n, H = ht(n); x.setAttribute('aria-pressed', n === headName); const bad = why(n, bodyName);
     const pass = (!fv('f-hs') || H.sex === fv('f-hs')) && (!fv('f-hg') || +H.grot === +fv('f-hg')) && (!fv('f-hh') || H.hat === fv('f-hh'));
-    x.hidden = !pass || (!!bad && !showAll); x.classList.toggle('off', !!bad); badge(x, (H.sex === 'f' ? '♀' : H.sex === 'child' ? 'реб' : '♂') + (H.grot ? ' гр' : '')); });
+    x.hidden = !pass || (!!bad && !showAll && !headFilter); x.classList.toggle('off', !!bad); badge(x, (H.sex === 'f' ? '♀' : H.sex === 'child' ? 'реб' : '♂') + (H.grot ? ' гр' : '')); });
   document.querySelectorAll('#bodies button').forEach(x => { const B = bt(x.dataset.n);
     x.hidden = !((!fv('f-bs') || B.sex === fv('f-bs')) && (!fv('f-bsa') || +B.sacred === +fv('f-bsa')) && (!fv('f-br') || B.role === fv('f-br')));
     badge(x, (B.sex === 'f' ? '♀' : B.sex === 'm' ? '♂' : '⚥') + (B.sacred ? ' ✝' : '')); });
+  const nh = [...document.querySelectorAll('#heads button')].filter(x => !x.hidden).length;
+  $('h-empty').hidden = nh > 0;
   tagLine();
 }
 function badge(x, t) { let i = x.querySelector('i'); if (!i) { i = document.createElement('i'); x.append(i); } i.textContent = t; }
