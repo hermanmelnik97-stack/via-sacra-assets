@@ -54,6 +54,8 @@ h2{font-size:20px;margin:18px 0 8px}
 .hint{color:var(--mute);font-size:15px;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;max-height:270px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .grid.tall{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+.grid.props{grid-template-columns:repeat(auto-fill,72px);max-height:340px}.grid.props button{width:72px;height:72px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center}.grid.props button span{display:block;background-repeat:no-repeat}.grid.props button[hidden]{display:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips .btn{min-height:36px;padding:0 10px;font-size:14px}
 .grid button{position:relative;aspect-ratio:1;border:2px solid transparent;border-radius:6px;background:var(--ultra);padding:2px;cursor:pointer}
 .grid.tall button{aspect-ratio:1/2}
 .grid button img{width:100%;height:100%;object-fit:contain}
@@ -84,6 +86,15 @@ h2{font-size:20px;margin:18px 0 8px}
     <div class="btns"><button class="btn" id="reroll">Другие руки</button><button class="btn" id="tgt">Правлю: ближнюю руку</button><button class="btn" id="pside">Годится на обе стороны</button><button class="btn" id="pfront">За телом</button><button class="btn" id="pick" aria-pressed="false">Пипетка</button><button class="btn" id="pauto">Цвет с одежды</button><button class="btn" id="pnone">Без руки</button></div>
     <div class="row"><label for="pr">Поворот</label><input type="range" id="pr" min="-90" max="90" step="1" value="0"><output id="pr-o">0</output></div>
     <div class="row"><label for="ps">Размер</label><input type="range" id="ps" min="0.6" max="1.5" step="0.01" value="1"><output id="ps-o">1.00</output></div>
+    <h2>Предметы</h2>
+    <p class="hint">Выбери предмет — он встанет на фигуру. Те, что держат в руке, сами ложатся в кисть и едут вместе с рукой. Остальные (животные, деревья, постройки, мебель) ставятся на землю рядом. Тащи за сам предмет, размер и поворот — ползунками. Когда поставишь как надо, жми «Сохранить» наверху: положение запоминается вместе с парой.</p>
+    <div class="filters"><select id="f-pg"><option value="">все группы</option><option value="hand">в руку</option><option value="env">окружение</option><option value="interior">интерьер</option></select>
+      <select id="f-pc"></select></div>
+    <div class="grid props" id="props"></div>
+    <div class="chips" id="pchips"></div>
+    <div class="btns"><button class="btn" id="pat">Крепится</button><button class="btn" id="pflip">Зеркально</button><button class="btn" id="pfr">За фигурой</button><button class="btn" id="pdel">Убрать предмет</button><button class="btn" id="pclear">Убрать все</button><button class="btn" id="keep" aria-pressed="false">Оставлять при смене пары</button></div>
+    <div class="row"><label for="qr">Поворот</label><input type="range" id="qr" min="-180" max="180" step="1" value="0"><output id="qr-o">0</output></div>
+    <div class="row"><label for="qs">Размер</label><input type="range" id="qs" min="0.2" max="3" step="0.01" value="1"><output id="qs-o">1.00</output></div>
     <h2>Тела</h2>
     <div class="filters"><select id="f-bs"><option value="">любой пол</option><option value="m">мужские</option><option value="f">женские</option><option value="u">для всех</option></select>
       <select id="f-br"><option value="">любая одежда</option><option value="1">рясы и облачения</option><option value="0">обычная одежда</option></select></div>
@@ -120,6 +131,12 @@ const ROLE = { holy: 'Библейский/святой', clergy: 'Духове�
 const HAT = { none: 'без убора', veil: 'покрывало', nunveil: 'монашеский плат', tonsure: 'тонзура', eastern: 'восточный платок', hood: 'капюшон', cap: 'шапка', pilgrim: 'шляпа паломника', coif: 'шлем/кольчужный капюшон', jester: 'колпак шута', demon: 'демон' };
 const SEX = { m: 'мужское', f: 'женское', u: 'любое', child: 'детская' };
 let showAll = false;
+const PI = await (await fetch('props.json')).json().catch(() => ({}));
+const PM = await (await fetch('props_meta.json')).json().catch(() => ({}));
+const PA = await (await fetch('props_atlas.json')).json().catch(() => ({ _size: {} }));   // предметы склеены в атласы по категориям
+const propImg = id => propImg.c[id] ||= (async () => { const a = PA[id]; if (!a) return img('props/' + id + '.webp');
+  const im = await img(a[0]); if (!im) return null; const c = document.createElement('canvas'); c.width = a[3]; c.height = a[4]; c.getContext('2d').drawImage(im, a[1], a[2], a[3], a[4], 0, 0, a[3], a[4]); return c; })();
+propImg.c = {};
 const ARMS = await (await fetch('arms.json')).json().catch(() => ({}));
 const SW = ['', '#3f5aa0', '#a8432c', '#c99a3a', '#5d6e3c', '#6b4a2e', '#e9dcc0', '#4a3a5c', '#2b2b2b'];
 const tintCache = {};
@@ -149,6 +166,7 @@ function armBadges() { document.querySelectorAll('#arms button').forEach(x => { 
 const sideOf = id => (tagFix['a:' + id] || {}).side || 'R';
 const bothOf = id => !!(tagFix['a:' + id] || {}).both;
 let back = { ...BACK0 }, target = 'F';
+let props = [], selP = -1, keepProps = false;   // предметы на фигуре
 let arm = { ...ARM0 }, moveParts = false, picking = false; const autoCol = {};
 async function shoulderColor(b, bi) {   // медиана цвета одежды под ближним плечом
   if (autoCol[bodyName]) return autoCol[bodyName];
@@ -174,9 +192,66 @@ function placement(b, h) {
   return { H, hh, hw, x: b.neck[0] + fit.dx * H, y: b.neck[1] + 0.30 * H + fit.dy * H };
 }
 function view(b) {
-  if (!zoom) { const s = Math.min(cv.width * .8 / b.w, cv.height * .92 / (b.h + 1.6 * b.H)); return { s, ox: cv.width / 2 - b.w * s / 2, oy: cv.height - 30 - b.h * s }; }
+  if (!zoom) { const s = Math.min(cv.width * .8 / (b.w + (props.length ? 5 * b.H : 0)), cv.height * .92 / (b.h + 1.6 * b.H)); return { s, ox: cv.width / 2 - b.w * s / 2, oy: cv.height - 30 - b.h * s }; }
   const s = cv.height * .55 / (2.6 * b.H);
   return { s, ox: cv.width / 2 - b.neck[0] * s, oy: cv.height * .5 - b.neck[1] * s };
+}
+
+// Предметы. Размер = fh × рост фигуры (6.8 H) × s. Точка хвата (grip) предмета лежит в кисти руки (F — правая, B — левая)
+// или, для стоящих предметов, на земле: x в H от ворота, y в H от низа тела. Смещения x, y всегда в единицах H.
+function handsOf(b) {
+  const H = b.H, out = {};
+  for (const [slot, A] of [['F', arm], ['B', back]]) {
+    const m = A && ARMS[A.id];
+    if (m && m.hand) { const k = 2.9 * H / m.ref * (A.s || 1); let lx = k * (m.hand[0] - .28 * m.w); const ly = k * m.hand[1]; if (A.flip) lx = -lx; const r = (A.rot || 0) * Math.PI / 180;
+      out[slot] = { x: b.neck[0] + A.x * H + lx * Math.cos(r) - ly * Math.sin(r), y: b.neck[1] + A.y * H + lx * Math.sin(r) + ly * Math.cos(r) }; }
+    else out[slot] = { x: b.neck[0] + (slot === 'F' ? -.9 : .9) * H, y: b.neck[1] + 3.4 * H };
+  }
+  return out;
+}
+const anchorOf = (q, b, hands) => q.at === 'free' ? { x: b.neck[0] + q.x * b.H, y: b.h + q.y * b.H } : { x: hands[q.at].x + q.x * b.H, y: hands[q.at].y + q.y * b.H };
+const gripOf = id => { const m = PM[id] || {}; if (m.role === 'wings') return [.5, .3]; if (m.role === 'halo') return [.5, .5]; if (m.grip) return [m.grip[0] ?? .5, m.grip[1]]; return [.5, 1]; };
+const holdable = id => { const m = PM[id] || {}; return m.group === 'hand' && m.role !== 'wings' && m.role !== 'halo'; };
+const PCAT = { 'saint-symbols': 'Символы святых', 'birds-beasts': 'Птицы и звери', 'liturgy-passion': 'Литургия и Страсти', 'weapons-tools': 'Оружие и орудия', household: 'Быт', water: 'Вода', 'trees-plants': 'Деревья и травы', 'mountains-rocks': 'Горы и скалы', 'castles-churches': 'Замки и храмы', 'buildings-eras': 'Постройки эпох', animals: 'Животные', wings: 'Крылья', 'houses-large': 'Большие дома', 'ancient-large': 'Античные большие', 'architecture-furniture': 'Архитектура и мебель' };
+const pname = id => id.split('/')[1].replace(/-/g, ' ');
+// как ставили этот предмет раньше: по нему самому, иначе размер по его категории
+function propDef(id) {
+  const rows = all().flatMap(f => (f.props || []).filter(q => q.id === id));
+  if (rows.length) {
+    const at = ['F', 'B', 'free'].map(a => [a, rows.filter(q => q.at === a).length]).sort((x, y) => y[1] - x[1])[0][0], R = rows.filter(q => q.at === at), m = k => +med(R.map(q => q[k] ?? 0)).toFixed(3);
+    return { at, x: m('x'), y: m('y'), s: m('s'), rot: m('rot'), front: R.filter(q => q.front).length * 2 >= R.length, flip: R.filter(q => q.flip).length * 2 > R.length };
+  }
+  const cat = (PI[id] || {}).cat, c = all().flatMap(f => (f.props || []).filter(q => (PI[q.id] || {}).cat === cat));
+  return c.length >= 3 ? { s: +med(c.map(q => q.s)).toFixed(3) } : null;
+}
+async function addProp(id) {
+  const m = PM[id] || {}, im = await propImg(id); if (!im) return;
+  const b = BODY[bodyName], H = b.H, hold = holdable(id), d = propDef(id);
+  let q;
+  if (hold) q = { at: arm ? 'F' : 'B', x: 0, y: 0, s: 1, rot: 0, front: m.front === 1, flip: false };
+  else if (m.role === 'wings') q = { at: 'free', x: 0, y: +((b.neck[1] + .9 * H - b.h) / H).toFixed(3), s: 1, rot: 0, front: false, flip: false };
+  else if (m.role === 'halo') q = { at: 'free', x: +fit.dx.toFixed(3), y: +((b.neck[1] + .3 * H + fit.dy * H - 1.45 * H * fit.scale * .95 - b.h) / H).toFixed(3), s: 1, rot: 0, front: false, flip: false };
+  else { const wH = ((m.fh || .3) * 6.8 * im.width / im.height) / 2; q = { at: 'free', x: +(1.2 + wH).toFixed(2), y: 0, s: 1, rot: 0, front: false, flip: false }; }
+  if (d && (d.at === 'free') === !hold) Object.assign(q, d); else if (d && d.s && !d.at) q.s = d.s;
+  if (q.at !== 'free' && !(q.at === 'F' ? arm : back) && hold) q.at = q.at === 'F' ? 'B' : 'F';
+  props.push({ id, ...q }); selP = props.length - 1; sel = 'P' + selP;
+  if (zoom) { zoom = false; $('zoom').setAttribute('aria-pressed', false); }
+  syncProp(); draw();
+}
+function reattach(q, to) {
+  if (!cur) return; const b = cur.b, a = anchorOf(q, b, cur.hands), base = to === 'free' ? { x: b.neck[0], y: b.h } : cur.hands[to];
+  q.at = to; q.x = +((a.x - base.x) / b.H).toFixed(3); q.y = +((a.y - base.y) / b.H).toFixed(3);
+}
+function syncProp() {
+  const q = props[selP], ch = $('pchips'); ch.replaceChildren();
+  props.forEach((p, i) => { const bt2 = document.createElement('button'); bt2.className = 'btn'; bt2.textContent = pname(p.id); bt2.setAttribute('aria-pressed', i === selP);
+    bt2.onclick = () => { selP = i; sel = 'P' + i; syncProp(); draw(); }; ch.append(bt2); });
+  $('pat').textContent = q ? (q.at === 'F' ? 'Держит: правая рука (слева)' : q.at === 'B' ? 'Держит: левая рука (справа)' : 'Стоит сам по себе') : 'Крепится';
+  $('pfr').textContent = !q ? 'За фигурой' : q.at !== 'free' ? (q.front ? 'Над кистью' : 'Под кистью') : q.front ? 'Перед фигурой' : 'За фигурой';
+  $('pflip').setAttribute('aria-pressed', !!(q && q.flip));
+  $('qr').value = q ? q.rot : 0; $('qr-o').textContent = q ? Math.round(q.rot) : 0; $('qs').value = q ? q.s : 1; $('qs-o').textContent = (q ? +q.s : 1).toFixed(2);
+  ['pat', 'pflip', 'pfr', 'pdel', 'qr', 'qs'].forEach(id => { $(id).disabled = !q; });
+  $('pclear').disabled = !props.length;
 }
 let cur = null;
 async function draw() {
@@ -200,13 +275,26 @@ async function draw() {
       ctx.restore(); };
   };
   const drawArm = await mk(arm, false), drawBack = await mk(back, true);
+  const hands = handsOf(b); cur.hands = hands;
+  const pim = await Promise.all(props.map(q => propImg(q.id)));
+  const layer = q => q.front ? 2 : q.at !== 'free' ? 1 : 0;   // 0 за фигурой, 1 поверх тела под кистью, 2 поверх всего
+  const dp = L => props.forEach((q, i) => { const im = pim[i]; if (!im || layer(q) !== L) return;
+    const hH = ((PM[q.id] || {}).fh || .3) * 6.8 * b.H * q.s, ww = im.width / im.height * hH, g = gripOf(q.id), a = anchorOf(q, b, hands);
+    ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(q.rot * Math.PI / 180); if (q.flip) ctx.scale(-1, 1);
+    parts.push({ k: 'P' + i, m: ctx.getTransform(), x: -g[0] * ww, y: -g[1] * hH, w: ww, h: hH, src: im });
+    ctx.drawImage(im, -g[0] * ww, -g[1] * hH, ww, hH);
+    if (sel === 'P' + i) { ctx.strokeStyle = '#f3d27a'; ctx.lineWidth = 3 / v.s; ctx.setLineDash([8 / v.s, 6 / v.s]); ctx.strokeRect(-g[0] * ww, -g[1] * hH, ww, hH); }
+    ctx.restore(); });
+  dp(0);
   if (back && !back.front) drawBack();
   if (arm && !arm.front) drawArm();
   if (!fit.over) head();
   ctx.drawImage(bi, 0, 0, b.w, b.h);
   if (fit.over) head();
+  dp(1);
   if (arm && arm.front) drawArm();
   if (back && back.front) drawBack();
+  dp(2);
   ctx.restore();
 }
 function sync() {
@@ -301,6 +389,8 @@ function load() {
   fit = f ? { dx: 0, dy: 0, scale: 1, rot: 0, over: false, ...f } : auto();
   if (f && 'arm' in f) { arm = f.arm ? { ...ARM0, ...f.arm } : null; back = f.back === undefined ? { ...BACK0 } : f.back ? { ...BACK0, ...f.back } : null; }
   else { const r = randArms(bodyName); arm = r.arm; back = r.back; }
+  if (f && Array.isArray(f.props)) props = f.props.map(p => ({ ...p })); else if (!keepProps) props = [];
+  selP = -1; if (String(sel)[0] === 'P') sel = 'H'; syncProp();
   lastBody = bodyName; syncPart();
   say(f ? 'Эта пара уже сохранена — можно поправить.' : ''); sync(); draw();
 }
@@ -337,13 +427,15 @@ cv.addEventListener('pointerdown', e => {
     if (T()) { T().tint = hex; syncPart(); draw(); } picking = false; $('pick').setAttribute('aria-pressed', false); say('Цвет взят: ' + hex); return; }
   cv.setPointerCapture(e.pointerId);
   const hit = pick(x, y);
-  if (hit && hit !== 'H') { sel = target = hit; syncPart(); drag = { x, y, px: T().x, py: T().y, part: true }; }
-  else { sel = 'H'; drag = { x, y, dx: fit.dx, dy: fit.dy }; }
+  if (hit && hit[0] === 'P') { selP = +hit.slice(1); sel = hit; syncProp(); drag = { x, y, px: props[selP].x, py: props[selP].y, prop: true }; }
+  else if (hit && hit !== 'H') { sel = target = hit; syncPart(); drag = { x, y, px: T().x, py: T().y, part: true }; }
+  else { sel = 'H'; if (selP >= 0) { selP = -1; syncProp(); } drag = { x, y, dx: fit.dx, dy: fit.dy }; }
   draw();
 });
 cv.addEventListener('pointermove', e => {
   if (!drag || !cur) return; const [x, y] = pt(e), k = cur.v.s * cur.b.H;
-  if (drag.part) { T().x = +(drag.px + (x - drag.x) / k).toFixed(3); T().y = +(drag.py + (y - drag.y) / k).toFixed(3); }
+  if (drag.prop) { const q = props[selP]; if (q) { q.x = +(drag.px + (x - drag.x) / k).toFixed(3); q.y = +(drag.py + (y - drag.y) / k).toFixed(3); } }
+  else if (drag.part) { T().x = +(drag.px + (x - drag.x) / k).toFixed(3); T().y = +(drag.py + (y - drag.y) / k).toFixed(3); }
   else { fit.dx = +(drag.dx + (x - drag.x) / k).toFixed(3); fit.dy = +(drag.dy + (y - drag.y) / k).toFixed(3); }
   draw();
 });
@@ -383,7 +475,7 @@ $('allh').onclick = () => { showAll = !showAll; $('allh').setAttribute('aria-pre
 
 $('save').onclick = async () => {
   if (!db) { say('Сохранение недоступно: открой страницу в Claude, войдя в аккаунт.'); return; }
-  const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, back: back ? { ...back } : null, at: Date.now() };
+  const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, back: back ? { ...back } : null, props: props.map(q => ({ ...q })), at: Date.now() };
   try { await db.doc('fits/' + key()).set(rec); fits[key()] = rec; marks(); say('Сохранено: ' + headName + ' на ' + bodyName); }
   catch (e) { say('Не сохранилось: ' + (e.message || e)); }
 };
@@ -419,6 +511,26 @@ $('pnone').onclick = () => { setT(T() ? null : target === 'F' ? { ...ARM0 } : { 
 $('pr').oninput = e => { const A = T(); if (!A) return; A.rot = +e.target.value; $('pr-o').textContent = e.target.value; draw(); };
 $('ps').oninput = e => { const A = T(); if (!A) return; A.s = +e.target.value; $('ps-o').textContent = (+e.target.value).toFixed(2); draw(); };
 $('pfront').onclick = () => { const A = T(); if (!A) return; A.front = !A.front; syncPart(); draw(); };
+
+// список предметов: группа и категория
+{ const cats = {}; Object.entries(PI).forEach(([id, v]) => { cats[v.cat] = 1; });
+  $('f-pc').innerHTML = '<option value="">все категории</option>' + Object.keys(cats).sort((a, b) => (PCAT[a] || a).localeCompare(PCAT[b] || b, 'ru')).map(c => `<option value="${c}">${PCAT[c] || c}</option>`).join('');
+  const tile = id => { const a = PA[id]; if (!a) return `<button data-n="${id}" title="${pname(id)}"><img loading="lazy" alt="${pname(id)}" src="props/${id}.webp"></button>`;
+    const [f, x, y, w, h] = a, [AW, AH] = PA._size[f], k = Math.min(64 / w, 64 / h);
+    return `<button data-n="${id}" title="${pname(id)}"><span role="img" aria-label="${pname(id)}" style="width:${w * k}px;height:${h * k}px;background-image:url(${f});background-size:${AW * k}px ${AH * k}px;background-position:${-x * k}px ${-y * k}px"></span></button>`; };
+  $('props').innerHTML = Object.keys(PI).map(tile).join('');
+  const f = () => { const g = $('f-pg').value, c = $('f-pc').value; document.querySelectorAll('#props button').forEach(x => { const m = PM[x.dataset.n] || {}; x.hidden = !((!g || m.group === g) && (!c || x.dataset.n.startsWith(c + '/'))); }); };
+  $('f-pg').onchange = f; $('f-pc').onchange = f; $('f-pg').value = 'hand'; f();
+  $('props').onclick = e => { const b = e.target.closest('button'); if (b) addProp(b.dataset.n); };
+  if (!Object.keys(PI).length) { $('props').parentElement.querySelectorAll('.filters').forEach(x => x.hidden = true); $('props').textContent = 'Список предметов не загрузился.'; } }
+$('pat').onclick = () => { const q = props[selP]; if (!q) return; const order = holdable(q.id) ? ['F', 'B', 'free'] : ['free']; reattach(q, order[(order.indexOf(q.at) + 1) % order.length]); syncProp(); draw(); };
+$('pflip').onclick = () => { const q = props[selP]; if (!q) return; q.flip = !q.flip; syncProp(); draw(); };
+$('pfr').onclick = () => { const q = props[selP]; if (!q) return; q.front = !q.front; syncProp(); draw(); };
+$('pdel').onclick = () => { if (selP < 0) return; props.splice(selP, 1); selP = -1; sel = 'H'; syncProp(); draw(); };
+$('pclear').onclick = () => { props = []; selP = -1; sel = 'H'; syncProp(); draw(); };
+$('keep').onclick = () => { keepProps = !keepProps; $('keep').setAttribute('aria-pressed', keepProps); };
+$('qr').oninput = e => { const q = props[selP]; if (!q) return; q.rot = +e.target.value; $('qr-o').textContent = e.target.value; draw(); };
+$('qs').oninput = e => { const q = props[selP]; if (!q) return; q.s = +e.target.value; $('qs-o').textContent = (+e.target.value).toFixed(2); draw(); };
 
 load();
 (async () => {

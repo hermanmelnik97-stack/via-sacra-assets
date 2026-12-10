@@ -43,3 +43,10 @@ which generates the file: edit the rules there and rerun. `grip` [u, v] in fract
 
 ## `workshop/arms.json` `hand`
 Hand point [x, y] in arm-image pixels, found by `rig/props/hands.py` (skin farthest from the shoulder). Held props are anchored there.
+
+## Workshop: предметы в `fits/<head>__<body>` (поле `props`)
+Список предметов, стоящих на фигуре: `{id, at, x, y, s, rot, front, flip}`.
+- `id` ключ из `workshop/props.json` (`категория/имя`); размер предмета = `fh` из `data/props_meta.json` × 6.8 H × `s`.
+- `at`: `F` правая рука (слева на картинке), `B` левая (справа), `free` стоит сам. Для `F`/`B` точка хвата (`grip`) лежит в кисти (`arms.json` `hand`), `x`, `y` смещение от кисти в H; для `free` `x` в H от ворота, `y` в H от низа тела (вниз положительно), якорь внизу по центру (крылья и нимб якорятся по спине и голове).
+- `front`: для руки — поверх кисти или под ней (под телом не уходит); для `free` — перед фигурой или за ней. `flip` зеркало, `rot` градусы вокруг точки хвата.
+- Публикация: `python3 tools/pack_props.py <папка>` склеивает предметы в атласы `atlas/<категория>.webp` и `props_atlas.json`; в публикацию идут они и `data/props_meta.json` как `props_meta.json`.
