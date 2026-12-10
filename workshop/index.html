@@ -243,12 +243,7 @@ const pick1 = a => a[Math.random() * a.length | 0];
 async function dropProps() {
   const role = bt(bodyName).role, want = new Set([role, role === 'holy' ? 'saint' : role === 'clergy' || role === 'monk' ? 'holy' : role]);
   const ids = Object.keys(PM), hand = ids.filter(holdable), match = hand.filter(i => (PM[i].tags || []).some(t => want.has(t)));
-  const bgRole = new Set(['tree', 'building', 'animal', 'plant', 'furniture', 'seat', 'feature', 'bird', 'hill']), bg = ids.filter(i => PM[i].group !== 'hand' && bgRole.has(PM[i].role));
-  const pickList = [], side = Math.random() < .7 ? 'F' : 'B';
-  pickList.push([pick1(match.length ? match : hand), side]);
-  if (Math.random() < .45) { const sm = hand.filter(i => PM[i].role === 'small' && i !== pickList[0][0]); if (sm.length) pickList.push([pick1(sm), side === 'F' ? 'B' : 'F']); }
-  if (Math.random() < .6 && bg.length) pickList.push([pick1(bg), 'free']);
-  if ((role === 'holy' || role === 'clergy') && Math.random() < .25) pickList.push(['liturgy-passion/halo', 'free']);
+  const pickList = [[pick1(match.length ? match : hand), Math.random() < .7 ? 'F' : 'B']];
   const out = [];
   for (const [id, at] of pickList) { const im = await propImg(id); if (!im) continue; const q = mkProp(id, im, at === 'free' ? undefined : at); if (q.at === 'free' && !holdable(id) && Math.random() < .5 && (PM[id] || {}).role !== 'halo') q.x = -q.x; out.push(q); }
   props = out; selP = -1; if (String(sel)[0] === 'P') sel = 'H';
