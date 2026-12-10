@@ -173,12 +173,14 @@ class Kit:
         plain = [s for s in allsl if ok(s) and s not in ('bare', 'mail')]
         sv = rng.choice(used) if used else rng.choice(plain or [s for s in allsl if ok(s)])
 
-        def choose(side, p_raised):
-            P = pool(sv, side)
-            up = [i for i in P if is_raised(i)]; dn = [i for i in P if not is_raised(i)]
-            want = up if rng.random() < p_raised else dn
-            return rng.choice(want or P or ids)
-        return dict(F=self.make_arm('F', choose('R', 0.35), body), B=self.make_arm('B', choose('L', 0.40), body))
+        def choose(side, p_raised, not_id=None):
+            P = [i for i in pool(sv, side) if i != not_id]
+            nat = [i for i in P if self.side(i) == side and not self.both(i)]   # своя сторона важнее зеркальных
+            L = nat or P
+            w = [i for i in L if is_raised(i) == (rng.random() < p_raised)]
+            return rng.choice(w or L or [i for i in ids if i != not_id])
+        a = choose('R', 0.35)
+        return dict(F=self.make_arm('F', a, body), B=self.make_arm('B', choose('L', 0.40, a), body))
 
     # ------------------------------------------------------------------ valid pairs
     def pairs(self, sex=None, robe=None, role=None):
