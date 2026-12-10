@@ -266,11 +266,23 @@ function auto() {
   }
   return { dx: +(h.dx + ddx).toFixed(3), dy: +(h.dy + ddy).toFixed(3), scale: +(h.scale * ks).toFixed(2), rot: +h.rot.toFixed(1), over };
 }
+// Положение рук тоже учится на сохранённых посадках: сначала по этому телу, иначе по всем, иначе привычные числа.
+const ARM_FALLBACK = { F: { h: { x: -0.88, y: 0.06, s: 1.12, front: true }, r: { x: -0.80, y: 0.15, s: 1.12, front: true } },
+                       B: { h: { x: 0.80, y: 0.07, s: 1, front: true }, r: { x: 1.06, y: 0.15, s: 1, front: false } } };
+const isRaised = id => /-(open|fist|low)-/.test(id || '');
+function armDef(slot, raised, body) {
+  const key = slot === 'F' ? 'arm' : 'back', fb = ARM_FALLBACK[slot][raised ? 'r' : 'h'];
+  const rows = all().filter(f => f[key] && /^arm2-/.test(f[key].id || '') && 'flip' in f[key] && isRaised(f[key].id) === raised);
+  const mine = rows.filter(f => f.body === body), use = mine.length ? mine : rows.length >= 3 ? rows : null;
+  if (!use) return { ...fb };
+  const m = k => +med(use.map(f => f[key][k])).toFixed(3);
+  return { x: m('x'), y: m('y'), s: m('s'), front: use.filter(f => f[key].front).length * 2 >= use.length };
+}
 function load() {
   const f = fits[key()];
   fit = f ? { dx: 0, dy: 0, scale: 1, rot: 0, over: false, ...f } : auto();
   if (f && 'arm' in f) { arm = f.arm ? { ...ARM0, ...f.arm } : null; back = f.back === undefined ? { ...BACK0 } : f.back ? { ...BACK0, ...f.back } : null; }
-  else if (lastBody !== bodyName) { arm = { ...ARM0 }; back = { ...BACK0 }; }
+  else if (lastBody !== bodyName) { arm = { ...ARM0, ...armDef('F', false, bodyName), raised: false }; back = { ...BACK0, ...armDef('B', false, bodyName), raised: false }; }
   lastBody = bodyName; syncPart();
   say(f ? 'Эта пара уже сохранена — можно поправить.' : ''); sync(); draw();
 }
@@ -375,8 +387,7 @@ $('arms').onclick = e => { const b = e.target.closest('button'); if (!b) return;
   const base = slot === 'F' ? ARM0 : BACK0, cur = slot === 'F' ? arm : back;
   // привычные положения из сохранённых посадок: правую крупнее, поднятую левую назад и дальше от тела
   const raised = /-(open|fist|low)-/.test(n);
-  const dflt = slot === 'F' ? (raised ? { x: -0.80, y: 0.15, s: 1.12, front: true } : { x: -0.88, y: 0.06, s: 1.12, front: true })
-                            : (raised ? { x: 1.06, y: 0.15, s: 1, front: false } : { x: 0.80, y: 0.07, s: 1, front: true });
+  const dflt = armDef(slot, raised, bodyName);
   const v = { ...(cur || base), id: n, flip, rot, ...((!cur || cur.raised !== raised) ? dflt : {}), raised };
   if (slot === 'F') arm = v; else back = v;
   target = sel = slot;
