@@ -16,7 +16,7 @@ As a library:  from assemble import Kit;  k = Kit();  k.render(head, body, seed=
 Read docs/COMPOSITION_RULES.md first: every number below is explained there.
 All coordinates are in units of H, the body's own height unit (bodies.json -> H, about body height / 6.8).
 """
-import argparse, json, math, os, random, sys
+import argparse, json, math, os, random, re, sys
 from statistics import median
 import numpy as np
 from PIL import Image
@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WS = os.path.join(ROOT, 'workshop')
 DATA = os.path.join(ROOT, 'data')
 
-LEFT_ARM = False     # True = random_arms also fills the left slot (B). Off until proper left arms exist.
+LEFT_ARM = True      # True = random_arms also fills the left slot (B). Off until proper left arms exist.
 DEF = dict(dx=0.06, dy=-0.09, scale=1.36, rot=0.0)          # global fallback head fit
 HEAD_H = 1.45        # head (with neck) height in H at scale 1.0
 NECK_DROP = 0.30     # bottom of the neck sits 0.30 H below the collar notch
@@ -235,6 +235,67 @@ class Kit:
         self._tint[key] = out
         return out
 
+
+    # ------------------------------------------------------------------ props learned from Herman's saves (data/prop_fits.json)
+    def hand_points(self, body, arms):
+        b = self.bodies[body]; H = b['H']; nx, ny = b['neck']; out = {}
+        for slot in ('F', 'B'):
+            A = (arms or {}).get(slot)
+            if not A: continue
+            m = self.arms[A['id']]; k = ARM_K * H / m['ref'] * A.get('s', 1)
+            hx_, hy_ = m.get('hand', [m['w'] * .8, m['h'] * .9])
+            u, v = -m['w'] * k * ARM_ANCHOR + hx_ * k, hy_ * k
+            th = math.radians(A.get('rot', 0)); c, s_ = math.cos(th), math.sin(th); fx = -1 if A.get('flip') else 1
+            out[slot] = (c * fx * u - s_ * v + nx + A['x'] * H, s_ * fx * u + c * v + ny + A['y'] * H)
+        return out
+
+    def _prop_stats(self):
+        if hasattr(self, '_pst'): return self._pst
+        path = os.path.join(self.root, 'data', 'prop_fits.json')
+        recs = json.load(open(path)) if os.path.exists(path) else []
+        self._pfits = {(r['head'], r['body']): r for r in recs}
+        st = {}
+        for r in recs:
+            if r['body'] not in self.bodies: continue
+            hp = self.hand_points(r['body'], r['arms']); H = self.bodies[r['body']]['H']
+            for q in r['props']:
+                if q['at'] == 'free' or q['at'] not in hp: continue
+                ax, ay = hp[q['at']][0] + q['x'] * H, hp[q['at']][1] + q['y'] * H
+                eff = min(hp, key=lambda k: math.hypot(hp[k][0] - ax, hp[k][1] - ay))      # the hand it really sits in
+                st.setdefault(q['id'], []).append(dict(at=eff, x=(ax - hp[eff][0]) / H, y=(ay - hp[eff][1]) / H, s=q['s'], rot=q['rot'], front=q['front']))
+        self._pst = st; return st
+
+    def _cls(self, key):
+        m = self._props().get(key, {})
+        if re.search(r'book', key) and 'bookshelf' not in key: return 'book'
+        return m.get('role') or 'small'
+
+    def auto_props(self, head, body, hold):
+        """hold {'F'|'B': prop key} -> Workshop-style props placed as Herman places them.
+        Exact save for this head+body > saves of the same prop (hand, size, tilt, offset) > saves of props of the same kind (size, tilt)."""
+        st = self._prop_stats(); med = lambda v: sorted(v)[len(v) // 2]
+        r = self._pfits.get((head, body))
+        want = sorted(k for k in (hold or {}).values() if k)
+        if r and sorted(q['id'] for q in r['props'] if q['at'] != 'free') == want:
+            return [dict(q) for q in r['props']]
+        out = []
+        for slot, key in (hold or {}).items():
+            if not key: continue
+            S = st.get(key)
+            if S:
+                at = max(('F', 'B'), key=lambda k: sum(x['at'] == k for x in S))
+                T = [x for x in S if x['at'] == at]
+                out.append(dict(at=at, id=key, x=med([x['x'] for x in T]), y=med([x['y'] for x in T]), s=med([x['s'] for x in T]),
+                                rot=med([x['rot'] for x in T]), front=sum(x['front'] for x in T) * 2 >= len(T), flip=False))
+                if self._props().get(key, {}).get('fh', 0) >= .8: out[-1]['s'] = min(out[-1]['s'], .72)   # Herman: long poles come out too big
+                continue
+            c = self._cls(key); T = [x for k, v in st.items() if self._cls(k) == c for x in v]
+            at = 'B' if c == 'book' else slot
+            s = med([x['s'] for x in T]) if T else 1.0; rot = med([x['rot'] for x in T]) if T else 0
+            if c == 'book': s = max(s, 1.3)
+            out.append(dict(at=at, id=key, x=0, y=0, s=s, rot=rot if c in ('pole', 'blade') else 0, front=c not in ('pole', 'blade'), flip=False))
+        return out
+
     # ------------------------------------------------------------------ render
     @staticmethod
     def _matrix(tx, ty, rot_deg, flip, x0, y0, w, h, iw, ih, S, ox, oy):
@@ -283,7 +344,7 @@ class Kit:
         return u * im.width, float(y)
 
     def render(self, head, body, fit=None, arms=None, seed=None, scale=3, tint=None, allow_invalid=False,
-               hold=None, wings=None, halo=None, info=False):
+               hold=None, wings=None, halo=None, info=False, props=None, legacy_hold=False):
         """Return an RGBA PIL image of the assembled figure.
 
         fit   {dx,dy,scale,rot,over}  default: learned auto_fit
@@ -302,6 +363,13 @@ class Kit:
         b = self.bodies[body]; H = b['H']; nx, ny = b['neck']
         fit = fit or self.auto_fit(head, body)
         arms = arms if arms is not None else self.random_arms(body, rng)
+        if hold and props is None and not legacy_hold:
+            props, hold = self.auto_props(head, body, hold), None
+            if any(q['at'] == 'B' for q in props) and arms.get('F'):     # the holding left hand is raised, as in Herman's saves
+                B = arms.get('B'); sv = arms['F']['id'].split('-')[1]
+                if not B or not B.get('raised'):
+                    raised = [i for i in self.arms if i.split('-')[1] == sv and self.side(i) == 'L' and not self.both(i) and is_raised(i)]
+                    if raised: arms = dict(arms, B=self.make_arm('B', rng.choice(raised), body))
         bim = self._open(f'workshop/bodies/{body}.webp'); him = self._open(f'workshop/heads/{head}.webp')
         hh = HEAD_H * H * fit['scale']; hw = him.width * hh / him.height
         hx, hy = nx + fit['dx'] * H, ny + NECK_DROP * H + fit['dy'] * H
@@ -339,6 +407,16 @@ class Kit:
                 gx = self._grip(im, dict(grip=[None, gy / im.height]))[0]
             parts.append(('P' + slot, im, dict(tx=hand_pts[slot][0], ty=hand_pts[slot][1], rot=0, flip=False,
                                                x0=-gx * kx, y0=-gy * ky, w=im.width * kx, h=ph), 0.8 if slot == 'B' else 1.0))
+        Q = []   # Workshop-style props: {at F|B|free, id, x, y (H from hand / from feet), s, rot, flip, front}
+        for q in (props or []):
+            if q['at'] != 'free' and q['at'] not in hand_pts: continue
+            mt = PM.get(q['id'], {}); im = self.prop_image(q['id'])
+            g0, g1 = (.5, .3) if mt.get('role') == 'wings' else (.5, .5) if mt.get('role') == 'halo' else \
+                     ((mt['grip'][0] if mt['grip'][0] is not None else .5), mt['grip'][1]) if mt.get('grip') else (.5, 1)
+            hH = (mt.get('fh') or .3) * FIG * q.get('s', 1); ww = im.width / im.height * hH
+            ax, ay = (nx + q['x'] * H, b['h'] + q['y'] * H) if q['at'] == 'free' else (hand_pts[q['at']][0] + q['x'] * H, hand_pts[q['at']][1] + q['y'] * H)
+            n = f'Q{len(Q)}'; Q.append((n, 2 if q.get('front') else 1 if q['at'] != 'free' else 0))
+            parts.append((n, im, dict(tx=ax, ty=ay, rot=q.get('rot', 0), flip=q.get('flip', False), x0=-g0 * ww, y0=-g1 * hH, w=ww, h=hH), 1.0))
         if halo:
             im = self.prop_image(halo) if isinstance(halo, str) else drawn_halo(); d = hw * 1.25
             cy = hy - hh * .62
@@ -374,7 +452,7 @@ class Kit:
             canvas.alpha_composite(layer)
 
         P = {n: (im, g, br) for n, im, g, br in parts}
-        order = [w for w in ('W2', 'W1') if w in P]
+        order = [w for w in ('W2', 'W1') if w in P] + [n for n, L in Q if L == 0]
         def arm_with_prop(slot):
             mt = PM.get((hold or {}).get(slot) or '', {})
             pre = ['P' + slot] if 'P' + slot in P and not mt.get('front') else []
@@ -386,8 +464,10 @@ class Kit:
         if not fit['over']: order.append('head')
         order.append('body')
         if fit['over']: order.append('head')
+        order += [n for n, L in Q if L == 1]
         if 'F' in P and arms['F']['front']: order += arm_with_prop('F')
         if 'B' in P and arms['B']['front']: order += arm_with_prop('B')
+        order += [n for n, L in Q if L == 2]
         for n in order:
             if n == 'body':
                 g = dict(tx=0, ty=0, rot=0, flip=False, x0=0, y0=0, w=b['w'], h=b['h'])
