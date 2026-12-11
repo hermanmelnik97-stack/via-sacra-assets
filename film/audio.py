@@ -24,16 +24,9 @@ for k in range(int(tot / seg) + 2):
         for h, g in ((1, 1), (2, .4), (3, .18), (4, .08)): s += g * np.sin(2 * np.pi * f * h * tt + h) / (1 + 0 * h)
     pad[a:b] += (s * env * (1 + .08 * np.sin(2 * np.pi * 5.2 * tt))).astype(np.float32)
 pad /= np.abs(pad).max(); pad *= .16
-# bells when each shot begins (gold lights)
-bells = np.zeros(n, np.float32)
-for st in starts:
-    for j, f in enumerate((880, 1318.5)):
-        a = int((st + .55 + j * .12) * SR); L = int(3.0 * SR); tt = np.arange(L) / SR
-        b = (np.sin(2 * np.pi * f * tt) + .4 * np.sin(2 * np.pi * f * 2.76 * tt) + .2 * np.sin(2 * np.pi * f * 5.4 * tt)) * np.exp(-tt * 2.2)
-        e = min(n, a + L); bells[a:e] += (b[:e - a] * .07).astype(np.float32)
 # duck pad under the voice
 env = np.convolve(np.abs(voice), np.ones(int(SR * .3)) / (SR * .3), 'same'); duck = 1 - .5 * np.clip(env * 6, 0, 1)
-mix = voice + pad * duck + bells
+mix = voice + pad * duck
 # fade out the very end
 fo = int(2.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
 mix = np.clip(mix / max(1, np.abs(mix).max()) * .95, -1, 1)
