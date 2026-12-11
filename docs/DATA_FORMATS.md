@@ -1,17 +1,10 @@
 # Data formats and how to refresh them
 
-## `data/fits.tsv`: head placement, one row per saved head+body pair
-Tab separated, `#` lines are comments.
-`head  body  dx  dy  scale  rot  over`
-- `dx, dy` in body units H, relative to the collar notch; `dy` is added to the 0.30 H neck baseline (see COMPOSITION_RULES section 3).
-- `scale` multiplies the 1.45 H head height. `rot` degrees about the bottom centre of the head image. `over` 1 = head drawn over the body.
-- 166 rows, 79 distinct heads, 99 distinct bodies (export of 2026-12-10).
-
-## `data/arm_fits.tsv`: arm placement, two rows (F and B) per saved pair with arms
-`head  body  slot  arm_id  x  y  s  front  flip  rot`
-- `slot` F = right arm (viewer-left), B = left arm (viewer-right). `x, y` in H from the collar notch, `s` size multiplier,
-  `front` 1 = in front of body, `flip` 1 = mirrored (only legal for `both` arms), `rot` degrees.
-- 73 pairs. Older saves from before the right/left logic existed are not included (their arm semantics differ).
+## `data/workshop_fits.json`: every save from the Workshop
+One object per saved head+body pair, the same shape as the Workshop's `fits` collection:
+`{head, body, dx, dy, scale, rot, over, arm: {id,x,y,s,rot,flip,front}, back: {...} | null, props: [{at F|B|free, id, x, y, s, rot, flip, front}]}`.
+Head offsets in body-H from the collar notch; arm x,y in body-H from the neck anchor; prop x,y in body-H from the hand (or from the feet when `at` is free).
+`tools/assemble.py` learns everything from this file, the way the Workshop does: head fit (`auto_fit`), arm placement (`arm_default`), arm choice (`random_arms`), props (`auto_props`).
 
 ## `data/arm_tags.json`
 `{ "arm2-long-down-a": {"side": "R", "both": true}, ... }`. `side` is `R` or `L` (a missing tag means `R`), `both` allows mirroring.
@@ -29,7 +22,7 @@ Fields: bodies `sex` `role` `robe`; heads `sex` `grot` `hat`.
 ## Refreshing the data after Herman works in the Workshop
 The Workshop artifact (https://claude.ai/artifact/14gCeQddaqkgz3uox1hxN5, owner Herman) stores everything in its database:
 collection `fits` (document id `head__body`) and collection `tags` (ids `a_<arm>`, `b_<body>`, `h_<head>`).
-Claude with the artifact tools can read them (`db_list`) and rewrite `data/fits.tsv`, `data/arm_fits.tsv`, `data/arm_tags.json`
+Claude with the artifact tools can read them (`db_list`) and rewrite `data/workshop_fits.json` (`data/arm_fits.tsv`, `data/arm_tags.json`
 and `data/tag_overrides.json`, then commit. A fit document that has an `arm`/`back` object with a `flip` field is the new format; documents
 with `parts` or without `flip` are old formats and only their head part is used.
 

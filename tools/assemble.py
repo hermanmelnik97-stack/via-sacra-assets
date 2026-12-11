@@ -68,21 +68,17 @@ class Kit:
 
     # ------------------------------------------------------------------ data
     def _load_fits(self):
-        out = []
-        for line in open(os.path.join(self.root, 'data', 'fits.tsv'), encoding='utf-8'):
-            if line.startswith('#') or not line.strip():
-                continue
-            h, b, dx, dy, sc, rot, over = line.rstrip('\n').split('\t')
-            out.append(dict(head=h, body=b, dx=float(dx), dy=float(dy), scale=float(sc), rot=float(rot), over=over == '1'))
-        return out
+        """every save from the Workshop (data/workshop_fits.json): head fit, arms, props"""
+        self.wfits = json.load(open(os.path.join(self.root, 'data', 'workshop_fits.json'), encoding='utf-8'))
+        return [dict(head=f['head'], body=f['body'], dx=f['dx'], dy=f['dy'], scale=f['scale'], rot=f['rot'], over=f['over']) for f in self.wfits]
 
     def _load_arm_fits(self):
         out = []
-        for line in open(os.path.join(self.root, 'data', 'arm_fits.tsv'), encoding='utf-8'):
-            if line.startswith('#') or not line.strip():
-                continue
-            h, b, slot, aid, x, y, s, front, flip, rot = line.rstrip('\n').split('\t')
-            out.append(dict(head=h, body=b, slot=slot, id=aid, x=float(x), y=float(y), s=float(s), front=front == '1', flip=flip == '1', rot=float(rot)))
+        for f in self.wfits:
+            for slot, k in (('F', 'arm'), ('B', 'back')):
+                A = f.get(k)
+                if A and A.get('id', '').startswith('arm2-'):
+                    out.append(dict(head=f['head'], body=f['body'], slot=slot, **A))
         return out
 
     # ------------------------------------------------------------------ tags and rules
@@ -183,7 +179,9 @@ class Kit:
         a = choose('R', 0.35)
         if not LEFT_ARM:     # Herman 2026-12-10: the kit has no usable left arm (L-tagged arms are right arms; mirrored ones look wrong)
             return dict(F=self.make_arm('F', a, body), B=None)
-        return dict(F=self.make_arm('F', a, body), B=self.make_arm('B', choose('L', 0.40, a), body))
+        c_low = [i for i in ids if i.endswith('-low-c') and sleeve(i) == sv and i != a]
+        bb = rng.choice(c_low) if c_low and rng.random() < .8 else choose('L', 0.9, a)
+        return dict(F=self.make_arm('F', a, body), B=self.make_arm('B', bb, body))
 
     # ------------------------------------------------------------------ valid pairs
     def pairs(self, sex=None, robe=None, role=None):
@@ -251,13 +249,11 @@ class Kit:
 
     def _prop_stats(self):
         if hasattr(self, '_pst'): return self._pst
-        path = os.path.join(self.root, 'data', 'prop_fits.json')
-        recs = json.load(open(path)) if os.path.exists(path) else []
-        self._pfits = {(r['head'], r['body']): r for r in recs}
+        recs = [f for f in self.wfits if f.get('props')]
         st = {}
         for r in recs:
             if r['body'] not in self.bodies: continue
-            hp = self.hand_points(r['body'], r['arms']); H = self.bodies[r['body']]['H']
+            hp = self.hand_points(r['body'], {'F': r.get('arm'), 'B': r.get('back')}); H = self.bodies[r['body']]['H']
             for q in r['props']:
                 if q['at'] == 'free' or q['at'] not in hp: continue
                 ax, ay = hp[q['at']][0] + q['x'] * H, hp[q['at']][1] + q['y'] * H
@@ -270,30 +266,41 @@ class Kit:
         if re.search(r'book', key) and 'bookshelf' not in key: return 'book'
         return m.get('role') or 'small'
 
-    def auto_props(self, head, body, hold):
-        """hold {'F'|'B': prop key} -> Workshop-style props placed as Herman places them.
-        Exact save for this head+body > saves of the same prop (hand, size, tilt, offset) > saves of props of the same kind (size, tilt)."""
-        st = self._prop_stats(); med = lambda v: sorted(v)[len(v) // 2]
-        r = self._pfits.get((head, body))
+    def prop_def(self, key):
+        """Workshop propDef: medians of every save of this prop in its usual place; else the usual size of its category"""
+        rows = [q for f in self.wfits for q in (f.get('props') or []) if q['id'] == key]
+        if rows:
+            at = max(('F', 'B', 'free'), key=lambda a: sum(q['at'] == a for q in rows)); R = [q for q in rows if q['at'] == at]
+            m = lambda k: round(med([q.get(k) or 0 for q in R]), 3)
+            return dict(at=at, x=m('x'), y=m('y'), s=m('s'), rot=m('rot'), front=sum(q['front'] for q in R) * 2 >= len(R), flip=sum(q['flip'] for q in R) * 2 > len(R))
+        cat = key.split('/')[0]; c = [q for f in self.wfits for q in (f.get('props') or []) if q['id'].split('/')[0] == cat]
+        return dict(s=round(med([q['s'] for q in c]), 3)) if len(c) >= 3 else None
+
+    def auto_props(self, head, body, hold, arms=None):
+        """hold {'F'|'B': prop key} -> props placed by the Workshop's own rules (mkProp):
+        exact save of this pair > usual place of this prop > category size; books to the left hand and >= 1.4; long thin things <= 0.62."""
+        r = next((f for f in self.wfits if f['head'] == head and f['body'] == body and f.get('props')), None)
         want = sorted(k for k in (hold or {}).values() if k)
         if r and sorted(q['id'] for q in r['props'] if q['at'] != 'free') == want:
             return [dict(q) for q in r['props']]
-        out = []
+        PM = self._props(); out = []
+        has = {'F': bool((arms or {}).get('F')), 'B': bool((arms or {}).get('B'))} if arms else {'F': True, 'B': True}
         for slot, key in (hold or {}).items():
             if not key: continue
-            S = st.get(key)
+            m = PM.get(key, {}); im = self.prop_image(key); d = self.prop_def(key)
+            q = dict(at=slot, x=0, y=0, s=1, rot=0, front=m.get('front') == 1, flip=False)
+            S = self._prop_stats().get(key)       # saves of this prop, measured from the hand it really sits in
             if S:
-                at = max(('F', 'B'), key=lambda k: sum(x['at'] == k for x in S))
-                T = [x for x in S if x['at'] == at]
-                out.append(dict(at=at, id=key, x=med([x['x'] for x in T]), y=med([x['y'] for x in T]), s=med([x['s'] for x in T]),
-                                rot=med([x['rot'] for x in T]), front=sum(x['front'] for x in T) * 2 >= len(T), flip=False))
-                if self._props().get(key, {}).get('fh', 0) >= .8: out[-1]['s'] = min(out[-1]['s'], .72)   # Herman: long poles come out too big
-                continue
-            c = self._cls(key); T = [x for k, v in st.items() if self._cls(k) == c for x in v]
-            at = 'B' if c == 'book' else slot
-            s = med([x['s'] for x in T]) if T else 1.0; rot = med([x['rot'] for x in T]) if T else 0
-            if c == 'book': s = max(s, 1.3)
-            out.append(dict(at=at, id=key, x=0, y=0, s=s, rot=rot if c in ('pole', 'blade') else 0, front=c not in ('pole', 'blade'), flip=False))
+                at = max(('F', 'B'), key=lambda a: sum(x['at'] == a for x in S)); T = [x for x in S if x['at'] == at]
+                q.update(at=at, x=round(med([x['x'] for x in T]), 3), y=round(med([x['y'] for x in T]), 3), s=round(med([x['s'] for x in T]), 3),
+                         rot=round(med([x['rot'] for x in T]), 1), front=sum(x['front'] for x in T) * 2 >= len(T))
+            elif d and d.get('s') and not d.get('at'): q['s'] = d['s']
+            book = bool(re.search(r'(^|/)(book|gospel-book|illuminated-book|[a-z-]*-book)(-|$)', key)) and 'bookshelf' not in key
+            elong = max(im.size) / max(1, min(im.size)) >= 2.6 or (m.get('role') == 'pole' and (m.get('fh') or 0) >= .8)
+            if book: q['at'] = 'B'; q['s'] = max(q['s'], 1.4)
+            elif elong: q['s'] = min(q['s'], .62)
+            if not has.get(q['at']): q['at'] = 'B' if q['at'] == 'F' else 'F'
+            out.append(dict(id=key, **q))
         return out
 
     # ------------------------------------------------------------------ render
@@ -364,7 +371,7 @@ class Kit:
         fit = fit or self.auto_fit(head, body)
         arms = arms if arms is not None else self.random_arms(body, rng)
         if hold and props is None and not legacy_hold:
-            props, hold = self.auto_props(head, body, hold), None
+            props, hold = self.auto_props(head, body, hold, arms), None
             if any(q['at'] == 'B' for q in props) and arms.get('F'):     # the holding left hand is raised, as in Herman's saves
                 B = arms.get('B'); sv = arms['F']['id'].split('-')[1]
                 if not B or not B.get('raised'):

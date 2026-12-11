@@ -19,7 +19,7 @@ so a figure is a stack of flat pieces, not a 3D rig.
 | Bodies | 172 | `kit/bodies/sN-MM.png` | **Armless**, neckless, standing and seated. Sheets s1 to s17. In every sheet except s1 (12 figures) figures 00-04 are standing, 05-09 seated. |
 | Arms | 52 | `workshop/arms/arm2-<sleeve>-<pose>-<a|b>.webp` | 6 sleeve types, 12 poses. Restyled from Nano Banana sheets with `rig/stylize.py`. |
 | Tags | | `workshop/tags.json` + `data/tag_overrides.json` + `data/arm_tags.json` | Sex, role, robe flag, hat, grotesque flag, arm side. |
-| Learned fits | | `data/fits.tsv`, `data/arm_fits.tsv` | What a human decided. The automaton is just statistics over these files. |
+| Learned fits | | `data/workshop_fits.json` | What a human decided. The automaton is just statistics over these files. |
 
 Why armless and neckless bodies: arms and heads are the parts that vary most between shots, and a
 body that already has them forces the same pose in every film. The body keeps its own collar;
