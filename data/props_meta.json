@@ -1,5323 +1,6153 @@
 {
-"saint-symbols/shamrock": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/brigid-cross": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"saint"
-]
-},
-"saint-symbols/basket-roses": {
-"group": "interior",
-"role": "floor",
-"fh": 0.16,
-"tags": [
-"common",
-"poor",
-"saint"
-]
-},
-"saint-symbols/rose": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/crown-of-thorns": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"passion",
-"royal",
-"saint"
-]
-},
-"saint-symbols/crucifix-roses": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"monk",
-"saint"
-]
-},
-"saint-symbols/rose-wreath": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/flaming-heart-arrow": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/ring-jewel": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/basket-fruit-flowers": {
-"group": "interior",
-"role": "floor",
-"fh": 0.16,
-"tags": [
-"common",
-"poor",
-"saint"
-]
-},
-"saint-symbols/stag-cross": {
-"group": "env",
-"role": "animal",
-"fh": 0.55,
-"tags": [
-"clergy",
-"holy",
-"saint"
-]
-},
-"saint-symbols/bucket-pouring": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"common",
-"saint"
-]
-},
-"saint-symbols/crossed-candles": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"monk",
-"nun",
-"saint"
-]
-},
-"saint-symbols/windlass": {
-"group": "interior",
-"role": "floor",
-"fh": 0.3,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/broken-chains": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/deer": {
-"group": "env",
-"role": "animal",
-"fh": 0.5,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/millstone": {
-"group": "interior",
-"role": "floor",
-"fh": 0.16,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/comb": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/anchor": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/plough": {
-"group": "env",
-"role": "animal",
-"fh": 0.3,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/flag-fleur-de-lis": {
-"group": "hand",
-"role": "pole",
-"fh": 1.05,
-"grip": [
-null,
-0.62
-],
-"front": 0,
-"tags": [
-"royal",
-"saint",
-"soldier"
-]
-},
-"saint-symbols/banner-red-cross": {
-"group": "hand",
-"role": "pole",
-"fh": 1.05,
-"grip": [
-null,
-0.62
-],
-"front": 0,
-"tags": [
-"clergy",
-"holy",
-"saint",
-"soldier"
-]
-},
-"saint-symbols/shield-red-cross": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.5
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"saint",
-"soldier"
-]
-},
-"saint-symbols/fleur-de-lis-sceptre": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"royal",
-"saint"
-]
-},
-"saint-symbols/crown-of-thorns-2": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"passion",
-"royal",
-"saint"
-]
-},
-"saint-symbols/axe-in-stump": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": [
-"common",
-"saint",
-"soldier"
-]
-},
-"saint-symbols/shield-eagle": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.5
-],
-"front": 1,
-"tags": [
-"saint",
-"soldier"
-]
-},
-"saint-symbols/church": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": [
-"holy",
-"medieval",
-"saint"
-]
-},
-"saint-symbols/anvil": {
-"group": "interior",
-"role": "floor",
-"fh": 0.18,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/vase": {
-"group": "interior",
-"role": "floor",
-"fh": 0.2,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/crozier": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"clergy",
-"saint"
-]
-},
-"saint-symbols/patriarchal-cross": {
-"group": "hand",
-"role": "pole",
-"fh": 0.36,
-"grip": [
-null,
-0.8
-],
-"front": 0,
-"tags": [
-"clergy",
-"holy",
-"saint"
-]
-},
-"saint-symbols/medal-saint": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/cord-knot": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/scapular": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/rosary": {
-"group": "hand",
-"role": "small",
-"fh": 0.2,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"holy",
-"monk",
-"nun",
-"saint"
-]
-},
-"saint-symbols/ihs-sunburst": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/crucifix-dark": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"monk",
-"saint"
-]
-},
-"saint-symbols/illuminated-book": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"holy",
-"monk",
-"royal",
-"saint"
-]
-},
-"saint-symbols/skull": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"monk",
-"saint"
-]
-},
-"saint-symbols/veronica-veil": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"passion",
-"saint"
-]
-},
-"saint-symbols/cross-botonnee": {
-"group": "hand",
-"role": "pole",
-"fh": 0.36,
-"grip": [
-null,
-0.8
-],
-"front": 0,
-"tags": [
-"clergy",
-"holy",
-"saint"
-]
-},
-"saint-symbols/hammer": {
-"group": "hand",
-"role": "blade",
-"fh": 0.4,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common",
-"passion",
-"saint"
-]
-},
-"saint-symbols/basket-bread": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"common",
-"poor",
-"saint"
-]
-},
-"saint-symbols/greyhound": {
-"group": "env",
-"role": "animal",
-"fh": 0.38,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/crab-cross": {
-"group": "env",
-"role": "animal",
-"fh": 0.14,
-"tags": [
-"clergy",
-"holy",
-"saint"
-]
-},
-"saint-symbols/ship": {
-"group": "env",
-"role": "sea",
-"fh": 0.9,
-"tags": [
-"saint",
-"sea"
-]
-},
-"saint-symbols/money-bag": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"common",
-"royal",
-"saint"
-]
-},
-"saint-symbols/reliquary": {
-"group": "interior",
-"role": "floor",
-"fh": 0.28,
-"tags": [
-"saint"
-]
-},
-"saint-symbols/crucifix-tall": {
-"group": "hand",
-"role": "pole",
-"fh": 0.36,
-"grip": [
-null,
-0.8
-],
-"front": 0,
-"tags": [
-"clergy",
-"holy",
-"monk",
-"saint"
-]
-},
-"birds-beasts/dove": {
-"group": "env",
-"role": "bird",
-"fh": 0.16,
-"tags": [
-"holy"
-]
-},
-"birds-beasts/crow": {
-"group": "env",
-"role": "bird",
-"fh": 0.16,
-"tags": []
-},
-"birds-beasts/raven": {
-"group": "env",
-"role": "bird",
-"fh": 0.16,
-"tags": []
-},
-"birds-beasts/sparrow": {
-"group": "env",
-"role": "bird",
-"fh": 0.16,
-"tags": []
-},
-"birds-beasts/swallow": {
-"group": "env",
-"role": "flyer",
-"fh": 0.12,
-"tags": [
-"medieval"
-]
-},
-"birds-beasts/owl": {
-"group": "env",
-"role": "bird",
-"fh": 0.16,
-"tags": []
-},
-"birds-beasts/eagle": {
-"group": "env",
-"role": "bird",
-"fh": 0.26,
-"tags": []
-},
-"birds-beasts/bird-flying-blue": {
-"group": "env",
-"role": "flyer",
-"fh": 0.12,
-"tags": []
-},
-"birds-beasts/bird-flying-red": {
-"group": "env",
-"role": "flyer",
-"fh": 0.12,
-"tags": []
-},
-"birds-beasts/bird-flying-dark": {
-"group": "env",
-"role": "flyer",
-"fh": 0.12,
-"tags": []
-},
-"birds-beasts/rooster": {
-"group": "env",
-"role": "bird",
-"fh": 0.2,
-"tags": []
-},
-"birds-beasts/hen": {
-"group": "env",
-"role": "bird",
-"fh": 0.17,
-"tags": []
-},
-"birds-beasts/chick": {
-"group": "env",
-"role": "bird",
-"fh": 0.07,
-"tags": []
-},
-"birds-beasts/duck": {
-"group": "env",
-"role": "bird",
-"fh": 0.14,
-"tags": []
-},
-"birds-beasts/goose": {
-"group": "env",
-"role": "bird",
-"fh": 0.2,
-"tags": []
-},
-"birds-beasts/swan": {
-"group": "env",
-"role": "bird",
-"fh": 0.24,
-"tags": []
-},
-"birds-beasts/peacock": {
-"group": "env",
-"role": "bird",
-"fh": 0.32,
-"tags": []
-},
-"birds-beasts/pelican": {
-"group": "env",
-"role": "bird",
-"fh": 0.3,
-"tags": [
-"holy"
-]
-},
-"birds-beasts/heron": {
-"group": "env",
-"role": "bird",
-"fh": 0.36,
-"tags": []
-},
-"birds-beasts/stork": {
-"group": "env",
-"role": "bird",
-"fh": 0.38,
-"tags": []
-},
-"birds-beasts/fish": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": [
-"sea"
-]
-},
-"birds-beasts/dolphin": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": []
-},
-"birds-beasts/whale": {
-"group": "env",
-"role": "sea",
-"fh": 0.6,
-"tags": [
-"sea"
-]
-},
-"birds-beasts/sea-monster": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": [
-"sea"
-]
-},
-"birds-beasts/eel": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": []
-},
-"birds-beasts/fish-2": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": [
-"sea"
-]
-},
-"birds-beasts/tuna": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": []
-},
-"birds-beasts/sea-horse": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": [
-"sea"
-]
-},
-"birds-beasts/merman": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": []
-},
-"birds-beasts/sea-serpent": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": [
-"sea"
-]
-},
-"birds-beasts/snake-green": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/snake-spotted": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/lizard": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/frog": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/tortoise": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/scorpion": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/grasshopper": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/bee": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/ladybird": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/dragonfly": {
-"group": "env",
-"role": "animal",
-"fh": 0.1,
-"tags": []
-},
-"birds-beasts/dragon": {
-"group": "env",
-"role": "beast",
-"fh": 0.8,
-"tags": []
-},
-"birds-beasts/griffin": {
-"group": "env",
-"role": "beast",
-"fh": 0.8,
-"tags": []
-},
-"birds-beasts/unicorn": {
-"group": "env",
-"role": "beast",
-"fh": 0.8,
-"tags": []
-},
-"birds-beasts/cockatrice": {
-"group": "env",
-"role": "beast",
-"fh": 0.55,
-"tags": []
-},
-"birds-beasts/winged-lion": {
-"group": "env",
-"role": "beast",
-"fh": 0.8,
-"tags": []
-},
-"birds-beasts/winged-beast": {
-"group": "env",
-"role": "beast",
-"fh": 0.8,
-"tags": []
-},
-"birds-beasts/pegasus": {
-"group": "env",
-"role": "beast",
-"fh": 0.8,
-"tags": []
-},
-"birds-beasts/sphinx": {
-"group": "env",
-"role": "beast",
-"fh": 0.8,
-"tags": []
-},
-"birds-beasts/wyvern": {
-"group": "env",
-"role": "beast",
-"fh": 0.55,
-"tags": []
-},
-"birds-beasts/griffin-white": {
-"group": "env",
-"role": "beast",
-"fh": 0.8,
-"tags": []
-},
-"animals/horse-white-caparison": {
-"group": "env",
-"role": "animal",
-"fh": 0.95,
-"tags": []
-},
-"animals/horse-red": {
-"group": "env",
-"role": "animal",
-"fh": 0.95,
-"tags": []
-},
-"animals/donkey-blue": {
-"group": "env",
-"role": "animal",
-"fh": 0.78,
-"tags": []
-},
-"animals/donkey-cream": {
-"group": "env",
-"role": "animal",
-"fh": 0.78,
-"tags": []
-},
-"animals/horse-red-caparison": {
-"group": "env",
-"role": "animal",
-"fh": 0.95,
-"tags": []
-},
-"animals/horse-brown": {
-"group": "env",
-"role": "animal",
-"fh": 0.95,
-"tags": []
-},
-"animals/horse-cream-saddle": {
-"group": "env",
-"role": "animal",
-"fh": 0.95,
-"tags": []
-},
-"animals/horse-blue-caparison": {
-"group": "env",
-"role": "animal",
-"fh": 0.95,
-"tags": []
-},
-"animals/mule-brown": {
-"group": "env",
-"role": "animal",
-"fh": 0.82,
-"tags": []
-},
-"animals/sheep": {
-"group": "env",
-"role": "animal",
-"fh": 0.42,
-"tags": []
-},
-"animals/ram": {
-"group": "env",
-"role": "animal",
-"fh": 0.45,
-"tags": []
-},
-"animals/lamb": {
-"group": "env",
-"role": "animal",
-"fh": 0.32,
-"tags": [
-"holy"
-]
-},
-"animals/sheep-2": {
-"group": "env",
-"role": "animal",
-"fh": 0.42,
-"tags": []
-},
-"animals/goat-blue": {
-"group": "env",
-"role": "animal",
-"fh": 0.45,
-"tags": []
-},
-"animals/goat-white": {
-"group": "env",
-"role": "animal",
-"fh": 0.45,
-"tags": []
-},
-"animals/ram-orange": {
-"group": "env",
-"role": "animal",
-"fh": 0.45,
-"tags": []
-},
-"animals/sheep-3": {
-"group": "env",
-"role": "animal",
-"fh": 0.42,
-"tags": []
-},
-"animals/goat-black": {
-"group": "env",
-"role": "animal",
-"fh": 0.45,
-"tags": []
-},
-"animals/ox-red": {
-"group": "env",
-"role": "animal",
-"fh": 0.7,
-"tags": []
-},
-"animals/ox-blue": {
-"group": "env",
-"role": "animal",
-"fh": 0.7,
-"tags": []
-},
-"animals/calf": {
-"group": "env",
-"role": "animal",
-"fh": 0.5,
-"tags": []
-},
-"animals/cow-brown": {
-"group": "env",
-"role": "animal",
-"fh": 0.68,
-"tags": []
-},
-"animals/ox-blue-2": {
-"group": "env",
-"role": "animal",
-"fh": 0.7,
-"tags": []
-},
-"animals/bull-curled-horns": {
-"group": "env",
-"role": "animal",
-"fh": 0.72,
-"tags": []
-},
-"animals/cow-spotted": {
-"group": "env",
-"role": "animal",
-"fh": 0.68,
-"tags": []
-},
-"animals/bull-black": {
-"group": "env",
-"role": "animal",
-"fh": 0.72,
-"tags": []
-},
-"animals/boar": {
-"group": "env",
-"role": "animal",
-"fh": 0.42,
-"tags": []
-},
-"animals/dog-yellow": {
-"group": "env",
-"role": "animal",
-"fh": 0.4,
-"tags": []
-},
-"animals/wolf-grey": {
-"group": "env",
-"role": "animal",
-"fh": 0.42,
-"tags": []
-},
-"animals/fox": {
-"group": "env",
-"role": "animal",
-"fh": 0.3,
-"tags": []
-},
-"animals/wolf-blue": {
-"group": "env",
-"role": "animal",
-"fh": 0.42,
-"tags": []
-},
-"animals/cat-cream": {
-"group": "env",
-"role": "animal",
-"fh": 0.24,
-"tags": []
-},
-"animals/cat-black": {
-"group": "env",
-"role": "animal",
-"fh": 0.24,
-"tags": []
-},
-"animals/rabbit-white": {
-"group": "env",
-"role": "animal",
-"fh": 0.16,
-"tags": []
-},
-"animals/hare-brown": {
-"group": "env",
-"role": "animal",
-"fh": 0.18,
-"tags": []
-},
-"animals/rabbit-grey": {
-"group": "env",
-"role": "animal",
-"fh": 0.16,
-"tags": []
-},
-"animals/hare-leaping": {
-"group": "env",
-"role": "animal",
-"fh": 0.18,
-"tags": []
-},
-"animals/lion": {
-"group": "env",
-"role": "animal",
-"fh": 0.58,
-"tags": []
-},
-"animals/bear": {
-"group": "env",
-"role": "animal",
-"fh": 0.62,
-"tags": []
-},
-"animals/doe": {
-"group": "env",
-"role": "animal",
-"fh": 0.62,
-"tags": []
-},
-"animals/stag": {
-"group": "env",
-"role": "animal",
-"fh": 0.78,
-"tags": []
-},
-"animals/fawn-lying": {
-"group": "env",
-"role": "animal",
-"fh": 0.3,
-"tags": []
-},
-"animals/camel": {
-"group": "env",
-"role": "animal",
-"fh": 1.1,
-"tags": [
-"ancient",
-"desert"
-]
-},
-"animals/elephant": {
-"group": "env",
-"role": "animal",
-"fh": 1.25,
-"tags": []
-},
-"wings/wing-spread-a-white": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-a-cream": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-a-gold": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-a-red": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-a-blue": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-a-green-multi": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-a-gold-blue": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-a-ivory": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-a-black": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-white": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-cream": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-gold": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-red": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-blue": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-green-multi": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-gold-blue": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-ivory": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-spread-b-black": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-white": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-cream": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-gold": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-red": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-blue": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-green-multi": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-gold-blue": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-ivory": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-a-black": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-white": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-cream": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-gold": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-red": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-blue": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-green-multi": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-gold-blue": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-ivory": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"wings/wing-folded-b-black": {
-"group": "hand",
-"role": "wings",
-"fh": 0.62,
-"tags": [
-"angel"
-]
-},
-"liturgy-passion/cross": {
-"group": "hand",
-"role": "pole",
-"fh": 0.36,
-"grip": [
-null,
-0.8
-],
-"front": 0,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/crucifix": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"monk"
-]
-},
-"liturgy-passion/orthodox-cross": {
-"group": "hand",
-"role": "pole",
-"fh": 0.36,
-"grip": [
-null,
-0.8
-],
-"front": 0,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/processional-cross": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/rosary": {
-"group": "hand",
-"role": "small",
-"fh": 0.2,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"holy",
-"monk",
-"nun"
-]
-},
-"liturgy-passion/chalice": {
-"group": "hand",
-"role": "small",
-"fh": 0.17,
-"grip": [
-0.5,
-0.8
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/bowl": {
-"group": "interior",
-"role": "floor",
-"fh": 0.1,
-"tags": [
-"holy",
-"soldier"
-]
-},
-"liturgy-passion/monstrance": {
-"group": "hand",
-"role": "small",
-"fh": 0.24,
-"grip": [
-0.5,
-0.8
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/censer": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.03
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/ciborium": {
-"group": "hand",
-"role": "small",
-"fh": 0.17,
-"grip": [
-0.5,
-0.8
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/crown-of-thorns": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"passion",
-"royal"
-]
-},
-"liturgy-passion/nails": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"passion"
-]
-},
-"liturgy-passion/hammer": {
-"group": "hand",
-"role": "blade",
-"fh": 0.4,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common",
-"holy",
-"passion"
-]
-},
-"liturgy-passion/spear": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"holy",
-"passion",
-"soldier"
-]
-},
-"liturgy-passion/sponge-on-reed": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"holy",
-"passion"
-]
-},
-"liturgy-passion/veronica-veil": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"passion"
-]
-},
-"liturgy-passion/veronica-veil-framed": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"passion"
-]
-},
-"liturgy-passion/thirty-silver": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/rooster": {
-"group": "env",
-"role": "bird",
-"fh": 0.16,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/purple-robe": {
-"group": "interior",
-"role": "floor",
-"fh": 0.3,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/tablets-of-law": {
-"group": "hand",
-"role": "small",
-"fh": 0.2,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"ancient",
-"holy"
-]
-},
-"liturgy-passion/ark-of-covenant": {
-"group": "interior",
-"role": "feature",
-"fh": 0.38,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/burning-bush": {
-"group": "env",
-"role": "plant",
-"fh": 0.42,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/bronze-serpent": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/shofar": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"ancient",
-"holy"
-]
-},
-"liturgy-passion/golden-calf": {
-"group": "env",
-"role": "animal",
-"fh": 0.3,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/sling": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"ancient",
-"holy"
-]
-},
-"liturgy-passion/stone": {
-"group": "env",
-"role": "plant",
-"fh": 0.12,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/basket-loaves": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"common",
-"holy",
-"poor"
-]
-},
-"liturgy-passion/incense-altar": {
-"group": "interior",
-"role": "feature",
-"fh": 0.32,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/keys-crossed": {
-"group": "hand",
-"role": "small",
-"fh": 0.17,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"saint"
-]
-},
-"liturgy-passion/sword": {
-"group": "hand",
-"role": "blade",
-"fh": 0.44,
-"grip": [
-null,
-0.14
-],
-"front": 0,
-"tags": [
-"holy",
-"saint",
-"soldier"
-]
-},
-"liturgy-passion/scallop-shell": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy"
-]
-},
-"liturgy-passion/staff": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"ancient",
-"common",
-"holy",
-"poor"
-]
-},
-"liturgy-passion/crozier": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/papal-tiara": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/mitre": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"liturgy-passion/lily": {
-"group": "hand",
-"role": "small",
-"fh": 0.24,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"holy",
-"saint"
-]
-},
-"liturgy-passion/palm": {
-"group": "hand",
-"role": "small",
-"fh": 0.24,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"ancient",
-"desert",
-"holy",
-"saint"
-]
-},
-"liturgy-passion/gospel-book": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"monk",
-"royal"
-]
-},
-"liturgy-passion/wheel": {
-"group": "interior",
-"role": "floor",
-"fh": 0.3,
-"tags": [
-"holy",
-"saint"
-]
-},
-"liturgy-passion/gridiron": {
-"group": "interior",
-"role": "floor",
-"fh": 0.34,
-"tags": [
-"holy",
-"saint"
-]
-},
-"liturgy-passion/arrows": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"saint",
-"soldier"
-]
-},
-"liturgy-passion/tower": {
-"group": "env",
-"role": "building",
-"fh": 1.1,
-"tags": [
-"holy",
-"medieval",
-"saint"
-]
-},
-"liturgy-passion/pincers-tooth": {
-"group": "hand",
-"role": "blade",
-"fh": 0.24,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"holy",
-"saint"
-]
-},
-"liturgy-passion/ointment-jar": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"saint"
-]
-},
-"liturgy-passion/church": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": [
-"holy",
-"medieval"
-]
-},
-"liturgy-passion/skull": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"monk",
-"saint"
-]
-},
-"liturgy-passion/crown": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"holy",
-"royal"
-]
-},
-"liturgy-passion/halo": {
-"group": "hand",
-"role": "halo",
-"fh": 0.2,
-"tags": [
-"holy"
-]
-},
-"weapons-tools/sword-gold": {
-"group": "hand",
-"role": "blade",
-"fh": 0.44,
-"grip": [
-null,
-0.14
-],
-"front": 0,
-"tags": [
-"saint",
-"soldier"
-]
-},
-"weapons-tools/sword-blue": {
-"group": "hand",
-"role": "blade",
-"fh": 0.44,
-"grip": [
-null,
-0.14
-],
-"front": 0,
-"tags": [
-"saint",
-"soldier"
-]
-},
-"weapons-tools/dagger-red": {
-"group": "hand",
-"role": "blade",
-"fh": 0.3,
-"grip": [
-null,
-0.14
-],
-"front": 0,
-"tags": [
-"soldier"
-]
-},
-"weapons-tools/spear": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"passion",
-"soldier"
-]
-},
-"weapons-tools/halberd": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"soldier"
-]
-},
-"weapons-tools/axe": {
-"group": "hand",
-"role": "blade",
-"fh": 0.4,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common",
-"soldier"
-]
-},
-"weapons-tools/mace": {
-"group": "hand",
-"role": "blade",
-"fh": 0.4,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"soldier"
-]
-},
-"weapons-tools/war-hammer": {
-"group": "hand",
-"role": "blade",
-"fh": 0.4,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common",
-"passion"
-]
-},
-"weapons-tools/bow": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"soldier"
-]
-},
-"weapons-tools/crossbow": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"soldier"
-]
-},
-"weapons-tools/shield-round": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.5
-],
-"front": 1,
-"tags": [
-"soldier"
-]
-},
-"weapons-tools/shield-roman": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.5
-],
-"front": 1,
-"tags": [
-"ancient",
-"soldier"
-]
-},
-"weapons-tools/shield-cross": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.5
-],
-"front": 1,
-"tags": [
-"clergy",
-"holy",
-"soldier"
-]
-},
-"weapons-tools/shield-lion": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.5
-],
-"front": 1,
-"tags": [
-"soldier"
-]
-},
-"weapons-tools/arrows": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"saint",
-"soldier"
-]
-},
-"weapons-tools/quiver": {
-"group": "interior",
-"role": "floor",
-"fh": 0.2,
-"tags": []
-},
-"weapons-tools/chain": {
-"group": "interior",
-"role": "floor",
-"fh": 0.12,
-"tags": []
-},
-"weapons-tools/shackles": {
-"group": "interior",
-"role": "floor",
-"fh": 0.1,
-"tags": []
-},
-"weapons-tools/rope": {
-"group": "interior",
-"role": "floor",
-"fh": 0.12,
-"tags": []
-},
-"weapons-tools/ladder": {
-"group": "interior",
-"role": "floor",
-"fh": 0.75,
-"tags": []
-},
-"weapons-tools/hammer": {
-"group": "hand",
-"role": "blade",
-"fh": 0.4,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common",
-"passion"
-]
-},
-"weapons-tools/saw": {
-"group": "hand",
-"role": "blade",
-"fh": 0.4,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common"
-]
-},
-"weapons-tools/chisel": {
-"group": "hand",
-"role": "blade",
-"fh": 0.24,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": []
-},
-"weapons-tools/pincers": {
-"group": "hand",
-"role": "blade",
-"fh": 0.24,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": []
-},
-"weapons-tools/anvil-stump": {
-"group": "interior",
-"role": "floor",
-"fh": 0.26,
-"tags": []
-},
-"weapons-tools/spade": {
-"group": "hand",
-"role": "blade",
-"fh": 0.5,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common"
-]
-},
-"weapons-tools/pickaxe": {
-"group": "hand",
-"role": "blade",
-"fh": 0.5,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common",
-"soldier"
-]
-},
-"weapons-tools/scythe": {
-"group": "hand",
-"role": "pole",
-"fh": 0.85,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"common"
-]
-},
-"weapons-tools/sickle": {
-"group": "hand",
-"role": "blade",
-"fh": 0.24,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": [
-"common"
-]
-},
-"weapons-tools/mattock": {
-"group": "hand",
-"role": "blade",
-"fh": 0.5,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": []
-},
-"weapons-tools/shepherd-crook": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"ancient",
-"common",
-"poor"
-]
-},
-"weapons-tools/staff": {
-"group": "hand",
-"role": "pole",
-"fh": 1.02,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"ancient",
-"common",
-"holy",
-"poor"
-]
-},
-"weapons-tools/fishing-rod": {
-"group": "hand",
-"role": "pole",
-"fh": 0.85,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": [
-"sea"
-]
-},
-"weapons-tools/net": {
-"group": "interior",
-"role": "floor",
-"fh": 0.3,
-"tags": []
-},
-"weapons-tools/oar": {
-"group": "hand",
-"role": "pole",
-"fh": 0.85,
-"grip": [
-null,
-0.5
-],
-"front": 0,
-"tags": []
-},
-"weapons-tools/anchor": {
-"group": "env",
-"role": "sea",
-"fh": 0.3,
-"tags": []
-},
-"weapons-tools/saddle": {
-"group": "interior",
-"role": "floor",
-"fh": 0.2,
-"tags": []
-},
-"weapons-tools/bridle": {
-"group": "interior",
-"role": "floor",
-"fh": 0.16,
-"tags": []
-},
-"weapons-tools/horseshoe": {
-"group": "interior",
-"role": "floor",
-"fh": 0.06,
-"tags": []
-},
-"weapons-tools/whip": {
-"group": "hand",
-"role": "blade",
-"fh": 0.4,
-"grip": [
-null,
-0.86
-],
-"front": 0,
-"tags": []
-},
-"weapons-tools/amphora": {
-"group": "interior",
-"role": "floor",
-"fh": 0.24,
-"tags": []
-},
-"weapons-tools/mortar-pestle": {
-"group": "interior",
-"role": "floor",
-"fh": 0.12,
-"tags": []
-},
-"weapons-tools/scroll-roll": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"ancient",
-"holy"
-]
-},
-"weapons-tools/scales": {
-"group": "interior",
-"role": "floor",
-"fh": 0.2,
-"tags": []
-},
-"weapons-tools/telescope": {
-"group": "interior",
-"role": "floor",
-"fh": 0.26,
-"tags": []
-},
-"weapons-tools/compass-rose": {
-"group": "interior",
-"role": "floor",
-"fh": 0.14,
-"tags": []
-},
-"weapons-tools/trumpet": {
-"group": "hand",
-"role": "small",
-"fh": 0.2,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"angel",
-"royal"
-]
-},
-"weapons-tools/lute": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"common",
-"royal"
-]
-},
-"weapons-tools/harp": {
-"group": "hand",
-"role": "small",
-"fh": 0.3,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"ancient",
-"royal"
-]
-},
-"weapons-tools/drum": {
-"group": "interior",
-"role": "floor",
-"fh": 0.18,
-"tags": []
-},
-"household/amphora": {
-"group": "interior",
-"role": "floor",
-"fh": 0.24,
-"tags": []
-},
-"household/jug": {
-"group": "interior",
-"role": "floor",
-"fh": 0.14,
-"tags": []
-},
-"household/bucket": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"common"
-]
-},
-"household/barrel": {
-"group": "interior",
-"role": "floor",
-"fh": 0.26,
-"tags": []
-},
-"household/cup": {
-"group": "interior",
-"role": "floor",
-"fh": 0.07,
-"tags": []
-},
-"household/goblet": {
-"group": "hand",
-"role": "small",
-"fh": 0.17,
-"grip": [
-0.5,
-0.8
-],
-"front": 1,
-"tags": []
-},
-"household/bowl": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": [
-"soldier"
-]
-},
-"household/plate": {
-"group": "interior",
-"role": "floor",
-"fh": 0.05,
-"tags": []
-},
-"household/cauldron": {
-"group": "interior",
-"role": "floor",
-"fh": 0.16,
-"tags": []
-},
-"household/frying-pan": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": []
-},
-"household/bread": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.62
-],
-"front": 1,
-"tags": [
-"common",
-"poor"
-]
-},
-"household/fish": {
-"group": "interior",
-"role": "floor",
-"fh": 0.07,
-"tags": [
-"sea"
-]
-},
-"household/grapes": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": []
-},
-"household/apple": {
-"group": "interior",
-"role": "floor",
-"fh": 0.05,
-"tags": []
-},
-"household/figs": {
-"group": "interior",
-"role": "floor",
-"fh": 0.05,
-"tags": []
-},
-"household/olives": {
-"group": "interior",
-"role": "floor",
-"fh": 0.06,
-"tags": [
-"ancient"
-]
-},
-"household/cheese": {
-"group": "interior",
-"role": "floor",
-"fh": 0.07,
-"tags": []
-},
-"household/wheat-sheaf": {
-"group": "interior",
-"role": "floor",
-"fh": 0.22,
-"tags": []
-},
-"household/basket-food": {
-"group": "interior",
-"role": "floor",
-"fh": 0.14,
-"tags": [
-"common",
-"poor"
-]
-},
-"household/roast-chicken": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": []
-},
-"household/book-closed": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"holy",
-"monk",
-"royal"
-]
-},
-"household/book-open": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"holy",
-"monk",
-"royal"
-]
-},
-"household/scroll": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"ancient",
-"holy"
-]
-},
-"household/quill": {
-"group": "interior",
-"role": "floor",
-"fh": 0.1,
-"tags": []
-},
-"household/inkwell": {
-"group": "interior",
-"role": "floor",
-"fh": 0.06,
-"tags": []
-},
-"household/letter-sealed": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.6
-],
-"front": 1,
-"tags": [
-"sea"
-]
-},
-"household/wax-seal": {
-"group": "interior",
-"role": "floor",
-"fh": 0.05,
-"tags": [
-"sea"
-]
-},
-"household/writing-slate": {
-"group": "interior",
-"role": "floor",
-"fh": 0.12,
-"tags": []
-},
-"household/abacus": {
-"group": "interior",
-"role": "floor",
-"fh": 0.16,
-"tags": []
-},
-"household/hourglass": {
-"group": "interior",
-"role": "floor",
-"fh": 0.12,
-"tags": []
-},
-"household/purse-red": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"common"
-]
-},
-"household/coins": {
-"group": "interior",
-"role": "floor",
-"fh": 0.06,
-"tags": []
-},
-"household/sack": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"common",
-"poor"
-]
-},
-"household/basket": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": [
-"common",
-"poor"
-]
-},
-"household/satchel": {
-"group": "hand",
-"role": "small",
-"fh": 0.16,
-"grip": [
-0.5,
-0.12
-],
-"front": 1,
-"tags": []
-},
-"household/box": {
-"group": "interior",
-"role": "floor",
-"fh": 0.14,
-"tags": []
-},
-"household/chest-blue": {
-"group": "interior",
-"role": "floor",
-"fh": 0.2,
-"tags": []
-},
-"household/casket-open": {
-"group": "interior",
-"role": "floor",
-"fh": 0.14,
-"tags": []
-},
-"household/necklace": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": []
-},
-"household/ring": {
-"group": "interior",
-"role": "floor",
-"fh": 0.04,
-"tags": []
-},
-"household/candle": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"holy",
-"monk",
-"nun"
-]
-},
-"household/oil-lamp": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": []
-},
-"household/lantern": {
-"group": "hand",
-"role": "small",
-"fh": 0.15,
-"grip": [
-0.5,
-0.85
-],
-"front": 1,
-"tags": [
-"common",
-"monk"
-]
-},
-"household/torch": {
-"group": "hand",
-"role": "pole",
-"fh": 0.34,
-"grip": [
-null,
-0.7
-],
-"front": 0,
-"tags": []
-},
-"household/broom": {
-"group": "hand",
-"role": "pole",
-"fh": 0.62,
-"grip": [
-null,
-0.35
-],
-"front": 0,
-"tags": []
-},
-"household/mirror": {
-"group": "interior",
-"role": "floor",
-"fh": 0.14,
-"tags": []
-},
-"household/comb": {
-"group": "interior",
-"role": "floor",
-"fh": 0.06,
-"tags": []
-},
-"household/scissors": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": []
-},
-"household/towel-folded": {
-"group": "interior",
-"role": "floor",
-"fh": 0.08,
-"tags": []
-},
-"household/blanket": {
-"group": "interior",
-"role": "floor",
-"fh": 0.1,
-"tags": []
-},
-"architecture-furniture/arch-round-red": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/arch-round": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/arch-round-cream": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/arch-round-blue": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/column": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/column-twisted": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/arch-pointed-red": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/arch-gothic-vault": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/arch-tracery": {
-"group": "interior",
-"role": "wall",
-"fh": 1.35,
-"tags": []
-},
-"architecture-furniture/arcade": {
-"group": "interior",
-"role": "wall",
-"fh": 1.2,
-"tags": []
-},
-"architecture-furniture/capital": {
-"group": "interior",
-"role": "wall",
-"fh": 0.25,
-"tags": []
-},
-"architecture-furniture/door-wood": {
-"group": "interior",
-"role": "wall",
-"fh": 1.05,
-"tags": []
-},
-"architecture-furniture/door-iron-hinges": {
-"group": "interior",
-"role": "wall",
-"fh": 1.05,
-"tags": []
-},
-"architecture-furniture/door-blue": {
-"group": "interior",
-"role": "wall",
-"fh": 1.05,
-"tags": []
-},
-"architecture-furniture/door-red": {
-"group": "interior",
-"role": "wall",
-"fh": 1.05,
-"tags": []
-},
-"architecture-furniture/door-pointed": {
-"group": "interior",
-"role": "wall",
-"fh": 1.05,
-"tags": []
-},
-"architecture-furniture/window-lancet": {
-"group": "interior",
-"role": "wall",
-"fh": 0.55,
-"tags": []
-},
-"architecture-furniture/window-double": {
-"group": "interior",
-"role": "wall",
-"fh": 0.55,
-"tags": []
-},
-"architecture-furniture/window-quatrefoil": {
-"group": "interior",
-"role": "wall",
-"fh": 0.55,
-"tags": []
-},
-"architecture-furniture/window-shutters": {
-"group": "interior",
-"role": "wall",
-"fh": 0.55,
-"tags": []
-},
-"architecture-furniture/window-barred": {
-"group": "interior",
-"role": "wall",
-"fh": 0.55,
-"tags": []
-},
-"architecture-furniture/grille": {
-"group": "interior",
-"role": "wall",
-"fh": 0.55,
-"tags": []
-},
-"architecture-furniture/stairs-straight": {
-"group": "interior",
-"role": "feature",
-"fh": 0.9,
-"tags": []
-},
-"architecture-furniture/stairs-railing": {
-"group": "interior",
-"role": "feature",
-"fh": 0.9,
-"tags": []
-},
-"architecture-furniture/stairs-spiral": {
-"group": "interior",
-"role": "feature",
-"fh": 0.9,
-"tags": []
-},
-"architecture-furniture/steps": {
-"group": "interior",
-"role": "feature",
-"fh": 0.35,
-"tags": []
-},
-"architecture-furniture/fireplace": {
-"group": "interior",
-"role": "feature",
-"fh": 0.85,
-"tags": [
-"medieval"
-]
-},
-"architecture-furniture/oven": {
-"group": "interior",
-"role": "feature",
-"fh": 0.65,
-"tags": []
-},
-"architecture-furniture/altar": {
-"group": "interior",
-"role": "feature",
-"fh": 0.95,
-"tags": [
-"holy"
-]
-},
-"architecture-furniture/pulpit": {
-"group": "interior",
-"role": "feature",
-"fh": 1.0,
-"tags": [
-"holy"
-]
-},
-"architecture-furniture/niche-statue": {
-"group": "interior",
-"role": "wall",
-"fh": 0.9,
-"tags": [
-"holy"
-]
-},
-"architecture-furniture/throne": {
-"group": "interior",
-"role": "seat",
-"fh": 0.9,
-"tags": []
-},
-"architecture-furniture/chair": {
-"group": "interior",
-"role": "seat",
-"fh": 0.6,
-"tags": []
-},
-"architecture-furniture/chair-carved": {
-"group": "interior",
-"role": "seat",
-"fh": 0.62,
-"tags": []
-},
-"architecture-furniture/folding-stool": {
-"group": "interior",
-"role": "seat",
-"fh": 0.36,
-"tags": []
-},
-"architecture-furniture/bench": {
-"group": "interior",
-"role": "seat",
-"fh": 0.42,
-"tags": []
-},
-"architecture-furniture/bishops-throne": {
-"group": "interior",
-"role": "seat",
-"fh": 0.95,
-"tags": []
-},
-"architecture-furniture/stool": {
-"group": "interior",
-"role": "seat",
-"fh": 0.32,
-"tags": []
-},
-"architecture-furniture/table-draped": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.45,
-"tags": []
-},
-"architecture-furniture/lectern": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.62,
-"tags": [
-"holy"
-]
-},
-"architecture-furniture/table": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.42,
-"tags": []
-},
-"architecture-furniture/bed-canopy": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.95,
-"tags": []
-},
-"architecture-furniture/bed": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.55,
-"tags": []
-},
-"architecture-furniture/bed-low": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.4,
-"tags": []
-},
-"architecture-furniture/cradle": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.3,
-"tags": []
-},
-"architecture-furniture/wardrobe": {
-"group": "interior",
-"role": "furniture",
-"fh": 1.0,
-"tags": []
-},
-"architecture-furniture/bookshelf": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.9,
-"tags": [
-"holy",
-"monk",
-"royal"
-]
-},
-"architecture-furniture/chest": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.28,
-"tags": []
-},
-"architecture-furniture/chest-fleur-de-lis": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.28,
-"tags": []
-},
-"architecture-furniture/cabinet": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.85,
-"tags": []
-},
-"architecture-furniture/cabinet-gothic": {
-"group": "interior",
-"role": "furniture",
-"fh": 0.9,
-"tags": []
-},
-"water/water-calm": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/water-calm-2": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/waves-small": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/waves-curl": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/wave-crest-double": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/wave-big": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/water-calm-3": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/waves-medium": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/waves-foam": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/waves-storm": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/water-flat": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/river": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/river-banks": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/river-banks-2": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/river-banks-path": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/pond": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/pond-reeds": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/pond-grass": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/pond-small": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/pond-green": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/waterfall-cliff": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": []
-},
-"water/waterfall-rocks": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": []
-},
-"water/waterfall-arch": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": []
-},
-"water/waterfall-wide": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": []
-},
-"water/spring-grotto": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": []
-},
-"water/fountain": {
-"group": "env",
-"role": "feature",
-"fh": 0.55,
-"tags": []
-},
-"water/fountain-tiered": {
-"group": "env",
-"role": "feature",
-"fh": 0.55,
-"tags": []
-},
-"water/well": {
-"group": "env",
-"role": "feature",
-"fh": 0.55,
-"tags": []
-},
-"water/font-cross": {
-"group": "env",
-"role": "feature",
-"fh": 0.55,
-"tags": [
-"clergy",
-"holy"
-]
-},
-"water/basin-octagonal": {
-"group": "env",
-"role": "feature",
-"fh": 0.55,
-"tags": []
-},
-"water/shore-sand": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"desert",
-"sea"
-]
-},
-"water/shore-rocks": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": [
-"sea"
-]
-},
-"water/sea-rocks-peaks": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": [
-"sea"
-]
-},
-"water/shore-grass": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/shore-trees": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/island-trees": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": [
-"sea"
-]
-},
-"water/island-wood": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": [
-"sea"
-]
-},
-"water/island-tree": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": [
-"sea"
-]
-},
-"water/cliff-tower": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"water/cliff": {
-"group": "env",
-"role": "hill",
-"fh": 1.1,
-"tags": []
-},
-"water/splash": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/foam-surf": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/spray": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/ripples": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/whirlpool": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/surf-big": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"water/parted-sea": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/parted-sea-path": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/wave-curl-big": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": [
-"sea"
-]
-},
-"water/splash-small": {
-"group": "env",
-"role": "water",
-"fh": 0.55,
-"tags": []
-},
-"trees-plants/tree-oak": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-umbrella": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-fruit": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/cypress": {
-"group": "env",
-"role": "tree",
-"fh": 1.6,
-"tags": []
-},
-"trees-plants/tree-clusters": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-blue": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-red-blossom": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-veined": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-yellow": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-leaf": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/olive": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"trees-plants/palm": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"ancient",
-"desert",
-"holy",
-"saint"
-]
-},
-"trees-plants/cypress-slim": {
-"group": "env",
-"role": "tree",
-"fh": 1.6,
-"tags": []
-},
-"trees-plants/palm-2": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"ancient",
-"desert",
-"holy",
-"saint"
-]
-},
-"trees-plants/olive-2": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"trees-plants/tree-round": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/cypress-2": {
-"group": "env",
-"role": "tree",
-"fh": 1.6,
-"tags": []
-},
-"trees-plants/tree-blue-2": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/palm-red": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"ancient",
-"desert",
-"holy",
-"saint"
-]
-},
-"trees-plants/tree-broad": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/fir": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"trees-plants/fir-2": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"trees-plants/fir-ornate": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"trees-plants/fir-sparse": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"trees-plants/fir-3": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"trees-plants/tree-bare": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-bare-gnarled": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-bare-2": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-buds": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/tree-sapling": {
-"group": "env",
-"role": "tree",
-"fh": 1.45,
-"tags": []
-},
-"trees-plants/bush": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/bush-berries": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/tulips": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/thorn-bush": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/plant-blue": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/bush-2": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/holly": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/rose-bush": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/vine-grapes": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": []
-},
-"trees-plants/vine-scroll": {
-"group": "env",
-"role": "plant",
-"fh": 0.4,
-"tags": [
-"ancient",
-"holy"
-]
-},
-"trees-plants/flowers-white": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/flowers-blue": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/flower-red": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/grass": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/iris": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/iris-2": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/wheat": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/clover": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/flower-red-2": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": []
-},
-"trees-plants/lily": {
-"group": "env",
-"role": "plant",
-"fh": 0.22,
-"tags": [
-"holy",
-"saint"
-]
-},
-"mountains-rocks/mountain-snow-blue": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/mountain-red": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/peaks-blue": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/mountain-green-snow": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/peaks-stone": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/mountain-blue-banded": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/mountain-red-double": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/mountain-snow-blue-2": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/mountain-green-path": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/mountain-snow-blue-3": {
-"group": "env",
-"role": "far",
-"fh": 2.4,
-"tags": []
-},
-"mountains-rocks/rock-boulder": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/rock-block": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/rocks-round": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/rock-spires": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/rock-slab": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/boulders": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/rock-pinnacles": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/rock-arch": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/rock-crag": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/rock-mesa": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/hill-green": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-terraced": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-plants": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-blue": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-green-2": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-cypresses": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-trees": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-fields": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-cypresses-2": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/hill-ploughed": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/dune": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/dunes": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/hill-red": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/desert-crags": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/dune-low": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/mesa-low": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/desert-rocky": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/desert-grass": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/hill-red-2": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": []
-},
-"mountains-rocks/sand-mound": {
-"group": "env",
-"role": "hill",
-"fh": 1.2,
-"tags": [
-"desert"
-]
-},
-"mountains-rocks/cliff-grass": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"mountains-rocks/cliff-grass-2": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"mountains-rocks/plateau": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"mountains-rocks/plateau-2": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"mountains-rocks/crag": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"mountains-rocks/cliff-terraced": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"mountains-rocks/cliff-red": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"mountains-rocks/cliff-wide": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"mountains-rocks/rock-round": {
-"group": "env",
-"role": "hill",
-"fh": 0.5,
-"tags": []
-},
-"mountains-rocks/cliff-3": {
-"group": "env",
-"role": "hill",
-"fh": 0.9,
-"tags": []
-},
-"castles-churches/wall-gate": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/tower-red-roof": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"castles-churches/tower-round": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"castles-churches/wall-gate-2": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/gatehouse": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/tower-blue-roof": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"castles-churches/wall-arch": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/tower-square": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"castles-churches/castle-chapel": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"holy",
-"medieval"
-]
-},
-"castles-churches/wall-small": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/castle-many-towers": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"castles-churches/castle-on-rock": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/castle-keep": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/castle-blue": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/castle-red": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/castle-hill": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/palace-blue": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": []
-},
-"castles-churches/castle-red-towers": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"castles-churches/castle-flag": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval",
-"royal",
-"soldier"
-]
-},
-"castles-churches/castle-blue-2": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/temple-red": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/temple-blue": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/rotunda-dome": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/temple-steps": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/church-romanesque": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient",
-"holy",
-"medieval"
-]
-},
-"castles-churches/cathedral-gothic": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"holy",
-"medieval"
-]
-},
-"castles-churches/church-tower": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"holy",
-"medieval",
-"saint"
-]
-},
-"castles-churches/basilica-blue": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"holy"
-]
-},
-"castles-churches/cathedral-rose-window": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"holy",
-"medieval"
-]
-},
-"castles-churches/chapel": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"holy",
-"medieval"
-]
-},
-"castles-churches/cave": {
-"group": "env",
-"role": "hill",
-"fh": 0.95,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/cave-chapel": {
-"group": "env",
-"role": "hill",
-"fh": 0.95,
-"tags": [
-"ancient",
-"holy",
-"medieval"
-]
-},
-"castles-churches/tomb-rolling-stone": {
-"group": "env",
-"role": "hill",
-"fh": 0.95,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/rock-tomb": {
-"group": "env",
-"role": "hill",
-"fh": 0.95,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/cave-dwellings": {
-"group": "env",
-"role": "hill",
-"fh": 0.95,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/temple-tomb": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/tholos": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/dolmen": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/pyramid": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"ancient"
-]
-},
-"castles-churches/cave-cross": {
-"group": "env",
-"role": "hill",
-"fh": 0.95,
-"tags": [
-"ancient",
-"clergy",
-"holy"
-]
-},
-"castles-churches/ruin-wall": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": [
-"medieval"
-]
-},
-"castles-churches/ruin-window": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": []
-},
-"castles-churches/ruin-arch": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": []
-},
-"castles-churches/column-fallen": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": []
-},
-"castles-churches/column": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": []
-},
-"castles-churches/column-broken": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": []
-},
-"castles-churches/aqueduct": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": []
-},
-"castles-churches/ruin-house": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": []
-},
-"castles-churches/ruin-tower": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"castles-churches/ruin-column": {
-"group": "env",
-"role": "building",
-"fh": 0.9,
-"tags": []
-},
-"buildings-eras/house-simple": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": []
-},
-"buildings-eras/hut-thatched": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": []
-},
-"buildings-eras/house-tall": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": []
-},
-"buildings-eras/house-stepped": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/house-dome": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/house-wood-porch": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": []
-},
-"buildings-eras/temple-egyptian": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/ziggurat": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/palace-assyrian": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/tower-crenellated": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"buildings-eras/villa-portico": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/house-roman-arches": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/temple-roman": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/villa-tiered": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/palace-arcades": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": []
-},
-"buildings-eras/villa-cypresses": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/basilica-roman": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"ancient",
-"holy"
-]
-},
-"buildings-eras/palazzo-balcony": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"renaissance"
-]
-},
-"buildings-eras/temple-roman-2": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/house-roman": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"buildings-eras/house-half-timbered-blue": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"buildings-eras/house-half-timbered": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"buildings-eras/house-stone": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"buildings-eras/house-jettied": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"buildings-eras/tower-house": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"buildings-eras/house-stone-2": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"buildings-eras/house-timbered-blue": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"buildings-eras/tower-crenellated-2": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval",
-"saint"
-]
-},
-"buildings-eras/house-gabled": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"buildings-eras/guildhall": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"buildings-eras/palazzo-classical": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"renaissance"
-]
-},
-"buildings-eras/palazzo-baroque": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"renaissance"
-]
-},
-"buildings-eras/palace-blue-roof": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": []
-},
-"buildings-eras/palazzo-balconies": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"renaissance"
-]
-},
-"buildings-eras/church-dome": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient",
-"holy",
-"medieval",
-"renaissance"
-]
-},
-"buildings-eras/palazzo-plain": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"renaissance"
-]
-},
-"buildings-eras/town-hall-bell": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"renaissance"
-]
-},
-"buildings-eras/palazzo-red": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"renaissance"
-]
-},
-"buildings-eras/church-clock": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"holy",
-"medieval",
-"renaissance"
-]
-},
-"buildings-eras/palazzo-arcades": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"renaissance"
-]
-},
-"buildings-eras/house-modern": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/townhouse-balconies": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/apartment-yellow": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/apartment-block": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/house-balcony": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/house-garage": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/apartment-tall": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/factory": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/apartment-modern": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"modern"
-]
-},
-"buildings-eras/warehouse": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"modern"
-]
-},
-"houses-large/house-porch": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": []
-},
-"houses-large/house-blue-band": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": []
-},
-"houses-large/manor-crenellated": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"houses-large/house-half-timbered": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"medieval"
-]
-},
-"houses-large/house-cluster": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": []
-},
-"houses-large/church-bell-tower": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"holy",
-"medieval",
-"saint"
-]
-},
-"ancient-large/house-dome-awning": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"ancient-large/temple-egyptian": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"ancient-large/ziggurat-blue": {
-"group": "env",
-"role": "building",
-"fh": 2.0,
-"tags": [
-"ancient"
-]
-},
-"ancient-large/villa-roman": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"ancient-large/temple-greek": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient"
-]
-},
-"ancient-large/villa-tower": {
-"group": "env",
-"role": "building",
-"fh": 1.45,
-"tags": [
-"ancient",
-"medieval",
-"saint"
-]
-}
+ "saint-symbols/shamrock": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/brigid-cross": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "saint"
+  ]
+ },
+ "saint-symbols/basket-roses": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.16,
+  "tags": [
+   "common",
+   "poor",
+   "saint"
+  ]
+ },
+ "saint-symbols/rose": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/crown-of-thorns": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "passion",
+   "royal",
+   "saint"
+  ]
+ },
+ "saint-symbols/crucifix-roses": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "monk",
+   "saint"
+  ]
+ },
+ "saint-symbols/rose-wreath": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/flaming-heart-arrow": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/ring-jewel": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/basket-fruit-flowers": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.16,
+  "tags": [
+   "common",
+   "poor",
+   "saint"
+  ]
+ },
+ "saint-symbols/stag-cross": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.55,
+  "tags": [
+   "clergy",
+   "holy",
+   "saint"
+  ]
+ },
+ "saint-symbols/bucket-pouring": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "saint"
+  ]
+ },
+ "saint-symbols/crossed-candles": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "monk",
+   "nun",
+   "saint"
+  ]
+ },
+ "saint-symbols/windlass": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.3,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/broken-chains": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/deer": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.5,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/millstone": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.16,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/comb": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/anchor": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/plough": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.3,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/flag-fleur-de-lis": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.05,
+  "grip": [
+   null,
+   0.62
+  ],
+  "front": 0,
+  "tags": [
+   "royal",
+   "saint",
+   "soldier"
+  ]
+ },
+ "saint-symbols/banner-red-cross": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.05,
+  "grip": [
+   null,
+   0.62
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "holy",
+   "saint",
+   "soldier"
+  ]
+ },
+ "saint-symbols/shield-red-cross": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.5
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "saint",
+   "soldier"
+  ]
+ },
+ "saint-symbols/fleur-de-lis-sceptre": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "royal",
+   "saint"
+  ]
+ },
+ "saint-symbols/crown-of-thorns-2": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "passion",
+   "royal",
+   "saint"
+  ]
+ },
+ "saint-symbols/axe-in-stump": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": [
+   "common",
+   "saint",
+   "soldier"
+  ]
+ },
+ "saint-symbols/shield-eagle": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.5
+  ],
+  "front": 1,
+  "tags": [
+   "saint",
+   "soldier"
+  ]
+ },
+ "saint-symbols/church": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": [
+   "holy",
+   "medieval",
+   "saint"
+  ]
+ },
+ "saint-symbols/anvil": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.18,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/vase": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.2,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/crozier": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "saint"
+  ]
+ },
+ "saint-symbols/patriarchal-cross": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.36,
+  "grip": [
+   null,
+   0.8
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "holy",
+   "saint"
+  ]
+ },
+ "saint-symbols/medal-saint": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/cord-knot": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/scapular": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/rosary": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.2,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "monk",
+   "nun",
+   "saint"
+  ]
+ },
+ "saint-symbols/ihs-sunburst": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/crucifix-dark": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "monk",
+   "saint"
+  ]
+ },
+ "saint-symbols/illuminated-book": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "monk",
+   "royal",
+   "saint"
+  ]
+ },
+ "saint-symbols/skull": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "monk",
+   "saint"
+  ]
+ },
+ "saint-symbols/veronica-veil": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "passion",
+   "saint"
+  ]
+ },
+ "saint-symbols/cross-botonnee": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.36,
+  "grip": [
+   null,
+   0.8
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "holy",
+   "saint"
+  ]
+ },
+ "saint-symbols/hammer": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.4,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common",
+   "passion",
+   "saint"
+  ]
+ },
+ "saint-symbols/basket-bread": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "poor",
+   "saint"
+  ]
+ },
+ "saint-symbols/greyhound": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.38,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/crab-cross": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.14,
+  "tags": [
+   "clergy",
+   "holy",
+   "saint"
+  ]
+ },
+ "saint-symbols/ship": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.9,
+  "tags": [
+   "saint",
+   "sea"
+  ]
+ },
+ "saint-symbols/money-bag": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "royal",
+   "saint"
+  ]
+ },
+ "saint-symbols/reliquary": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.28,
+  "tags": [
+   "saint"
+  ]
+ },
+ "saint-symbols/crucifix-tall": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.36,
+  "grip": [
+   null,
+   0.8
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "holy",
+   "monk",
+   "saint"
+  ]
+ },
+ "birds-beasts/dove": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.16,
+  "tags": [
+   "holy"
+  ]
+ },
+ "birds-beasts/crow": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.16,
+  "tags": []
+ },
+ "birds-beasts/raven": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.16,
+  "tags": []
+ },
+ "birds-beasts/sparrow": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.16,
+  "tags": []
+ },
+ "birds-beasts/swallow": {
+  "group": "env",
+  "role": "flyer",
+  "fh": 0.12,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "birds-beasts/owl": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.16,
+  "tags": []
+ },
+ "birds-beasts/eagle": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.26,
+  "tags": []
+ },
+ "birds-beasts/bird-flying-blue": {
+  "group": "env",
+  "role": "flyer",
+  "fh": 0.12,
+  "tags": []
+ },
+ "birds-beasts/bird-flying-red": {
+  "group": "env",
+  "role": "flyer",
+  "fh": 0.12,
+  "tags": []
+ },
+ "birds-beasts/bird-flying-dark": {
+  "group": "env",
+  "role": "flyer",
+  "fh": 0.12,
+  "tags": []
+ },
+ "birds-beasts/rooster": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.2,
+  "tags": []
+ },
+ "birds-beasts/hen": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.17,
+  "tags": []
+ },
+ "birds-beasts/chick": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.07,
+  "tags": []
+ },
+ "birds-beasts/duck": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.14,
+  "tags": []
+ },
+ "birds-beasts/goose": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.2,
+  "tags": []
+ },
+ "birds-beasts/swan": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.24,
+  "tags": []
+ },
+ "birds-beasts/peacock": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.32,
+  "tags": []
+ },
+ "birds-beasts/pelican": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.3,
+  "tags": [
+   "holy"
+  ]
+ },
+ "birds-beasts/heron": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.36,
+  "tags": []
+ },
+ "birds-beasts/stork": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.38,
+  "tags": []
+ },
+ "birds-beasts/fish": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": [
+   "sea"
+  ]
+ },
+ "birds-beasts/dolphin": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": []
+ },
+ "birds-beasts/whale": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.6,
+  "tags": [
+   "sea"
+  ]
+ },
+ "birds-beasts/sea-monster": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": [
+   "sea"
+  ]
+ },
+ "birds-beasts/eel": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": []
+ },
+ "birds-beasts/fish-2": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": [
+   "sea"
+  ]
+ },
+ "birds-beasts/tuna": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": []
+ },
+ "birds-beasts/sea-horse": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": [
+   "sea"
+  ]
+ },
+ "birds-beasts/merman": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": []
+ },
+ "birds-beasts/sea-serpent": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": [
+   "sea"
+  ]
+ },
+ "birds-beasts/snake-green": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/snake-spotted": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/lizard": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/frog": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/tortoise": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/scorpion": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/grasshopper": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/bee": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/ladybird": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/dragonfly": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.1,
+  "tags": []
+ },
+ "birds-beasts/dragon": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.8,
+  "tags": []
+ },
+ "birds-beasts/griffin": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.8,
+  "tags": []
+ },
+ "birds-beasts/unicorn": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.8,
+  "tags": []
+ },
+ "birds-beasts/cockatrice": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.55,
+  "tags": []
+ },
+ "birds-beasts/winged-lion": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.8,
+  "tags": []
+ },
+ "birds-beasts/winged-beast": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.8,
+  "tags": []
+ },
+ "birds-beasts/pegasus": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.8,
+  "tags": []
+ },
+ "birds-beasts/sphinx": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.8,
+  "tags": []
+ },
+ "birds-beasts/wyvern": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.55,
+  "tags": []
+ },
+ "birds-beasts/griffin-white": {
+  "group": "env",
+  "role": "beast",
+  "fh": 0.8,
+  "tags": []
+ },
+ "animals/horse-white-caparison": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.95,
+  "tags": []
+ },
+ "animals/horse-red": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.95,
+  "tags": []
+ },
+ "animals/donkey-blue": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.78,
+  "tags": []
+ },
+ "animals/donkey-cream": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.78,
+  "tags": []
+ },
+ "animals/horse-red-caparison": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.95,
+  "tags": []
+ },
+ "animals/horse-brown": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.95,
+  "tags": []
+ },
+ "animals/horse-cream-saddle": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.95,
+  "tags": []
+ },
+ "animals/horse-blue-caparison": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.95,
+  "tags": []
+ },
+ "animals/mule-brown": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.82,
+  "tags": []
+ },
+ "animals/sheep": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.42,
+  "tags": []
+ },
+ "animals/ram": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.45,
+  "tags": []
+ },
+ "animals/lamb": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.32,
+  "tags": [
+   "holy"
+  ]
+ },
+ "animals/sheep-2": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.42,
+  "tags": []
+ },
+ "animals/goat-blue": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.45,
+  "tags": []
+ },
+ "animals/goat-white": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.45,
+  "tags": []
+ },
+ "animals/ram-orange": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.45,
+  "tags": []
+ },
+ "animals/sheep-3": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.42,
+  "tags": []
+ },
+ "animals/goat-black": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.45,
+  "tags": []
+ },
+ "animals/ox-red": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.7,
+  "tags": []
+ },
+ "animals/ox-blue": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.7,
+  "tags": []
+ },
+ "animals/calf": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.5,
+  "tags": []
+ },
+ "animals/cow-brown": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.68,
+  "tags": []
+ },
+ "animals/ox-blue-2": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.7,
+  "tags": []
+ },
+ "animals/bull-curled-horns": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.72,
+  "tags": []
+ },
+ "animals/cow-spotted": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.68,
+  "tags": []
+ },
+ "animals/bull-black": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.72,
+  "tags": []
+ },
+ "animals/boar": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.42,
+  "tags": []
+ },
+ "animals/dog-yellow": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.4,
+  "tags": []
+ },
+ "animals/wolf-grey": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.42,
+  "tags": []
+ },
+ "animals/fox": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.3,
+  "tags": []
+ },
+ "animals/wolf-blue": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.42,
+  "tags": []
+ },
+ "animals/cat-cream": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.24,
+  "tags": []
+ },
+ "animals/cat-black": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.24,
+  "tags": []
+ },
+ "animals/rabbit-white": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.16,
+  "tags": []
+ },
+ "animals/hare-brown": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.18,
+  "tags": []
+ },
+ "animals/rabbit-grey": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.16,
+  "tags": []
+ },
+ "animals/hare-leaping": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.18,
+  "tags": []
+ },
+ "animals/lion": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.58,
+  "tags": []
+ },
+ "animals/bear": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.62,
+  "tags": []
+ },
+ "animals/doe": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.62,
+  "tags": []
+ },
+ "animals/stag": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.78,
+  "tags": []
+ },
+ "animals/fawn-lying": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.3,
+  "tags": []
+ },
+ "animals/camel": {
+  "group": "env",
+  "role": "animal",
+  "fh": 1.1,
+  "tags": [
+   "ancient",
+   "desert"
+  ]
+ },
+ "animals/elephant": {
+  "group": "env",
+  "role": "animal",
+  "fh": 1.25,
+  "tags": []
+ },
+ "wings/wing-spread-a-white": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-a-cream": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-a-gold": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-a-red": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-a-blue": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-a-green-multi": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-a-gold-blue": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-a-ivory": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-a-black": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-white": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-cream": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-gold": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-red": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-blue": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-green-multi": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-gold-blue": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-ivory": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-spread-b-black": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-white": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-cream": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-gold": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-red": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-blue": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-green-multi": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-gold-blue": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-ivory": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-a-black": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-white": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-cream": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-gold": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-red": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-blue": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-green-multi": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-gold-blue": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-ivory": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "wings/wing-folded-b-black": {
+  "group": "hand",
+  "role": "wings",
+  "fh": 0.62,
+  "tags": [
+   "angel"
+  ]
+ },
+ "liturgy-passion/cross": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.36,
+  "grip": [
+   null,
+   0.8
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/crucifix": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "monk"
+  ]
+ },
+ "liturgy-passion/orthodox-cross": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.36,
+  "grip": [
+   null,
+   0.8
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/processional-cross": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/rosary": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.2,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "monk",
+   "nun"
+  ]
+ },
+ "liturgy-passion/chalice": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.17,
+  "grip": [
+   0.5,
+   0.8
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/bowl": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.1,
+  "tags": [
+   "holy",
+   "soldier"
+  ]
+ },
+ "liturgy-passion/monstrance": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.24,
+  "grip": [
+   0.5,
+   0.8
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/censer": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.03
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/ciborium": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.17,
+  "grip": [
+   0.5,
+   0.8
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/crown-of-thorns": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "passion",
+   "royal"
+  ]
+ },
+ "liturgy-passion/nails": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "passion"
+  ]
+ },
+ "liturgy-passion/hammer": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.4,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common",
+   "holy",
+   "passion"
+  ]
+ },
+ "liturgy-passion/spear": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "holy",
+   "passion",
+   "soldier"
+  ]
+ },
+ "liturgy-passion/sponge-on-reed": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "holy",
+   "passion"
+  ]
+ },
+ "liturgy-passion/veronica-veil": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "passion"
+  ]
+ },
+ "liturgy-passion/veronica-veil-framed": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "passion"
+  ]
+ },
+ "liturgy-passion/thirty-silver": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/rooster": {
+  "group": "env",
+  "role": "bird",
+  "fh": 0.16,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/purple-robe": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.3,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/tablets-of-law": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.2,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "ancient",
+   "holy"
+  ]
+ },
+ "liturgy-passion/ark-of-covenant": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.38,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/burning-bush": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.42,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/bronze-serpent": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/shofar": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "ancient",
+   "holy"
+  ]
+ },
+ "liturgy-passion/golden-calf": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.3,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/sling": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "ancient",
+   "holy"
+  ]
+ },
+ "liturgy-passion/stone": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.12,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/basket-loaves": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "holy",
+   "poor"
+  ]
+ },
+ "liturgy-passion/incense-altar": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.32,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/keys-crossed": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.17,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "saint"
+  ]
+ },
+ "liturgy-passion/sword": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.44,
+  "grip": [
+   null,
+   0.14
+  ],
+  "front": 0,
+  "tags": [
+   "holy",
+   "saint",
+   "soldier"
+  ]
+ },
+ "liturgy-passion/scallop-shell": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy"
+  ]
+ },
+ "liturgy-passion/staff": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "ancient",
+   "common",
+   "holy",
+   "poor"
+  ]
+ },
+ "liturgy-passion/crozier": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/papal-tiara": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/mitre": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "liturgy-passion/lily": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.24,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "saint"
+  ]
+ },
+ "liturgy-passion/palm": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.24,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "ancient",
+   "desert",
+   "holy",
+   "saint"
+  ]
+ },
+ "liturgy-passion/gospel-book": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "monk",
+   "royal"
+  ]
+ },
+ "liturgy-passion/wheel": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.3,
+  "tags": [
+   "holy",
+   "saint"
+  ]
+ },
+ "liturgy-passion/gridiron": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.34,
+  "tags": [
+   "holy",
+   "saint"
+  ]
+ },
+ "liturgy-passion/arrows": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "saint",
+   "soldier"
+  ]
+ },
+ "liturgy-passion/tower": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.1,
+  "tags": [
+   "holy",
+   "medieval",
+   "saint"
+  ]
+ },
+ "liturgy-passion/pincers-tooth": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.24,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "holy",
+   "saint"
+  ]
+ },
+ "liturgy-passion/ointment-jar": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "saint"
+  ]
+ },
+ "liturgy-passion/church": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": [
+   "holy",
+   "medieval"
+  ]
+ },
+ "liturgy-passion/skull": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "monk",
+   "saint"
+  ]
+ },
+ "liturgy-passion/crown": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "royal"
+  ]
+ },
+ "liturgy-passion/halo": {
+  "group": "hand",
+  "role": "halo",
+  "fh": 0.2,
+  "tags": [
+   "holy"
+  ]
+ },
+ "weapons-tools/sword-gold": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.44,
+  "grip": [
+   null,
+   0.14
+  ],
+  "front": 0,
+  "tags": [
+   "saint",
+   "soldier"
+  ]
+ },
+ "weapons-tools/sword-blue": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.44,
+  "grip": [
+   null,
+   0.14
+  ],
+  "front": 0,
+  "tags": [
+   "saint",
+   "soldier"
+  ]
+ },
+ "weapons-tools/dagger-red": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.3,
+  "grip": [
+   null,
+   0.14
+  ],
+  "front": 0,
+  "tags": [
+   "soldier"
+  ]
+ },
+ "weapons-tools/spear": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "passion",
+   "soldier"
+  ]
+ },
+ "weapons-tools/halberd": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "soldier"
+  ]
+ },
+ "weapons-tools/axe": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.4,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common",
+   "soldier"
+  ]
+ },
+ "weapons-tools/mace": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.4,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "soldier"
+  ]
+ },
+ "weapons-tools/war-hammer": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.4,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common",
+   "passion"
+  ]
+ },
+ "weapons-tools/bow": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "soldier"
+  ]
+ },
+ "weapons-tools/crossbow": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "soldier"
+  ]
+ },
+ "weapons-tools/shield-round": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.5
+  ],
+  "front": 1,
+  "tags": [
+   "soldier"
+  ]
+ },
+ "weapons-tools/shield-roman": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.5
+  ],
+  "front": 1,
+  "tags": [
+   "ancient",
+   "soldier"
+  ]
+ },
+ "weapons-tools/shield-cross": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.5
+  ],
+  "front": 1,
+  "tags": [
+   "clergy",
+   "holy",
+   "soldier"
+  ]
+ },
+ "weapons-tools/shield-lion": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.5
+  ],
+  "front": 1,
+  "tags": [
+   "soldier"
+  ]
+ },
+ "weapons-tools/arrows": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "saint",
+   "soldier"
+  ]
+ },
+ "weapons-tools/quiver": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.2,
+  "tags": []
+ },
+ "weapons-tools/chain": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.12,
+  "tags": []
+ },
+ "weapons-tools/shackles": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.1,
+  "tags": []
+ },
+ "weapons-tools/rope": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.12,
+  "tags": []
+ },
+ "weapons-tools/ladder": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.75,
+  "tags": []
+ },
+ "weapons-tools/hammer": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.4,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common",
+   "passion"
+  ]
+ },
+ "weapons-tools/saw": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.4,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common"
+  ]
+ },
+ "weapons-tools/chisel": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.24,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": []
+ },
+ "weapons-tools/pincers": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.24,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": []
+ },
+ "weapons-tools/anvil-stump": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.26,
+  "tags": []
+ },
+ "weapons-tools/spade": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.5,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common"
+  ]
+ },
+ "weapons-tools/pickaxe": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.5,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common",
+   "soldier"
+  ]
+ },
+ "weapons-tools/scythe": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.85,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "common"
+  ]
+ },
+ "weapons-tools/sickle": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.24,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": [
+   "common"
+  ]
+ },
+ "weapons-tools/mattock": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.5,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": []
+ },
+ "weapons-tools/shepherd-crook": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "ancient",
+   "common",
+   "poor"
+  ]
+ },
+ "weapons-tools/staff": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 1.02,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "ancient",
+   "common",
+   "holy",
+   "poor"
+  ]
+ },
+ "weapons-tools/fishing-rod": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.85,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": [
+   "sea"
+  ]
+ },
+ "weapons-tools/net": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.3,
+  "tags": []
+ },
+ "weapons-tools/oar": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.85,
+  "grip": [
+   null,
+   0.5
+  ],
+  "front": 0,
+  "tags": []
+ },
+ "weapons-tools/anchor": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": []
+ },
+ "weapons-tools/saddle": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.2,
+  "tags": []
+ },
+ "weapons-tools/bridle": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.16,
+  "tags": []
+ },
+ "weapons-tools/horseshoe": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.06,
+  "tags": []
+ },
+ "weapons-tools/whip": {
+  "group": "hand",
+  "role": "blade",
+  "fh": 0.4,
+  "grip": [
+   null,
+   0.86
+  ],
+  "front": 0,
+  "tags": []
+ },
+ "weapons-tools/amphora": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.24,
+  "tags": []
+ },
+ "weapons-tools/mortar-pestle": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.12,
+  "tags": []
+ },
+ "weapons-tools/scroll-roll": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "ancient",
+   "holy"
+  ]
+ },
+ "weapons-tools/scales": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.2,
+  "tags": []
+ },
+ "weapons-tools/telescope": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.26,
+  "tags": []
+ },
+ "weapons-tools/compass-rose": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.14,
+  "tags": []
+ },
+ "weapons-tools/trumpet": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.2,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "angel",
+   "royal"
+  ]
+ },
+ "weapons-tools/lute": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "royal"
+  ]
+ },
+ "weapons-tools/harp": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.3,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "ancient",
+   "royal"
+  ]
+ },
+ "weapons-tools/drum": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.18,
+  "tags": []
+ },
+ "household/amphora": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.24,
+  "tags": []
+ },
+ "household/jug": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.14,
+  "tags": []
+ },
+ "household/bucket": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "common"
+  ]
+ },
+ "household/barrel": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.26,
+  "tags": []
+ },
+ "household/cup": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.07,
+  "tags": []
+ },
+ "household/goblet": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.17,
+  "grip": [
+   0.5,
+   0.8
+  ],
+  "front": 1,
+  "tags": []
+ },
+ "household/bowl": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": [
+   "soldier"
+  ]
+ },
+ "household/plate": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.05,
+  "tags": []
+ },
+ "household/cauldron": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.16,
+  "tags": []
+ },
+ "household/frying-pan": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": []
+ },
+ "household/bread": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.62
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "poor"
+  ]
+ },
+ "household/fish": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.07,
+  "tags": [
+   "sea"
+  ]
+ },
+ "household/grapes": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": []
+ },
+ "household/apple": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.05,
+  "tags": []
+ },
+ "household/figs": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.05,
+  "tags": []
+ },
+ "household/olives": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.06,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "household/cheese": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.07,
+  "tags": []
+ },
+ "household/wheat-sheaf": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.22,
+  "tags": []
+ },
+ "household/basket-food": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.14,
+  "tags": [
+   "common",
+   "poor"
+  ]
+ },
+ "household/roast-chicken": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": []
+ },
+ "household/book-closed": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "monk",
+   "royal"
+  ]
+ },
+ "household/book-open": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "monk",
+   "royal"
+  ]
+ },
+ "household/scroll": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "ancient",
+   "holy"
+  ]
+ },
+ "household/quill": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.1,
+  "tags": []
+ },
+ "household/inkwell": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.06,
+  "tags": []
+ },
+ "household/letter-sealed": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.6
+  ],
+  "front": 1,
+  "tags": [
+   "sea"
+  ]
+ },
+ "household/wax-seal": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.05,
+  "tags": [
+   "sea"
+  ]
+ },
+ "household/writing-slate": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.12,
+  "tags": []
+ },
+ "household/abacus": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.16,
+  "tags": []
+ },
+ "household/hourglass": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.12,
+  "tags": []
+ },
+ "household/purse-red": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "common"
+  ]
+ },
+ "household/coins": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.06,
+  "tags": []
+ },
+ "household/sack": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "poor"
+  ]
+ },
+ "household/basket": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "poor"
+  ]
+ },
+ "household/satchel": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.16,
+  "grip": [
+   0.5,
+   0.12
+  ],
+  "front": 1,
+  "tags": []
+ },
+ "household/box": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.14,
+  "tags": []
+ },
+ "household/chest-blue": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.2,
+  "tags": []
+ },
+ "household/casket-open": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.14,
+  "tags": []
+ },
+ "household/necklace": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": []
+ },
+ "household/ring": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.04,
+  "tags": []
+ },
+ "household/candle": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "holy",
+   "monk",
+   "nun"
+  ]
+ },
+ "household/oil-lamp": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": []
+ },
+ "household/lantern": {
+  "group": "hand",
+  "role": "small",
+  "fh": 0.15,
+  "grip": [
+   0.5,
+   0.85
+  ],
+  "front": 1,
+  "tags": [
+   "common",
+   "monk"
+  ]
+ },
+ "household/torch": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.34,
+  "grip": [
+   null,
+   0.7
+  ],
+  "front": 0,
+  "tags": []
+ },
+ "household/broom": {
+  "group": "hand",
+  "role": "pole",
+  "fh": 0.62,
+  "grip": [
+   null,
+   0.35
+  ],
+  "front": 0,
+  "tags": []
+ },
+ "household/mirror": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.14,
+  "tags": []
+ },
+ "household/comb": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.06,
+  "tags": []
+ },
+ "household/scissors": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": []
+ },
+ "household/towel-folded": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.08,
+  "tags": []
+ },
+ "household/blanket": {
+  "group": "interior",
+  "role": "floor",
+  "fh": 0.1,
+  "tags": []
+ },
+ "architecture-furniture/arch-round-red": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/arch-round": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/arch-round-cream": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/arch-round-blue": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/column": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/column-twisted": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/arch-pointed-red": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/arch-gothic-vault": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/arch-tracery": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.35,
+  "tags": []
+ },
+ "architecture-furniture/arcade": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.2,
+  "tags": []
+ },
+ "architecture-furniture/capital": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 0.25,
+  "tags": []
+ },
+ "architecture-furniture/door-wood": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.05,
+  "tags": []
+ },
+ "architecture-furniture/door-iron-hinges": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.05,
+  "tags": []
+ },
+ "architecture-furniture/door-blue": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.05,
+  "tags": []
+ },
+ "architecture-furniture/door-red": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.05,
+  "tags": []
+ },
+ "architecture-furniture/door-pointed": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 1.05,
+  "tags": []
+ },
+ "architecture-furniture/window-lancet": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 0.55,
+  "tags": []
+ },
+ "architecture-furniture/window-double": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 0.55,
+  "tags": []
+ },
+ "architecture-furniture/window-quatrefoil": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 0.55,
+  "tags": []
+ },
+ "architecture-furniture/window-shutters": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 0.55,
+  "tags": []
+ },
+ "architecture-furniture/window-barred": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 0.55,
+  "tags": []
+ },
+ "architecture-furniture/grille": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 0.55,
+  "tags": []
+ },
+ "architecture-furniture/stairs-straight": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.9,
+  "tags": []
+ },
+ "architecture-furniture/stairs-railing": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.9,
+  "tags": []
+ },
+ "architecture-furniture/stairs-spiral": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.9,
+  "tags": []
+ },
+ "architecture-furniture/steps": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.35,
+  "tags": []
+ },
+ "architecture-furniture/fireplace": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.85,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "architecture-furniture/oven": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.65,
+  "tags": []
+ },
+ "architecture-furniture/altar": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 0.95,
+  "tags": [
+   "holy"
+  ]
+ },
+ "architecture-furniture/pulpit": {
+  "group": "interior",
+  "role": "feature",
+  "fh": 1.0,
+  "tags": [
+   "holy"
+  ]
+ },
+ "architecture-furniture/niche-statue": {
+  "group": "interior",
+  "role": "wall",
+  "fh": 0.9,
+  "tags": [
+   "holy"
+  ]
+ },
+ "architecture-furniture/throne": {
+  "group": "interior",
+  "role": "seat",
+  "fh": 0.9,
+  "tags": []
+ },
+ "architecture-furniture/chair": {
+  "group": "interior",
+  "role": "seat",
+  "fh": 0.6,
+  "tags": []
+ },
+ "architecture-furniture/chair-carved": {
+  "group": "interior",
+  "role": "seat",
+  "fh": 0.62,
+  "tags": []
+ },
+ "architecture-furniture/folding-stool": {
+  "group": "interior",
+  "role": "seat",
+  "fh": 0.36,
+  "tags": []
+ },
+ "architecture-furniture/bench": {
+  "group": "interior",
+  "role": "seat",
+  "fh": 0.42,
+  "tags": []
+ },
+ "architecture-furniture/bishops-throne": {
+  "group": "interior",
+  "role": "seat",
+  "fh": 0.95,
+  "tags": []
+ },
+ "architecture-furniture/stool": {
+  "group": "interior",
+  "role": "seat",
+  "fh": 0.32,
+  "tags": []
+ },
+ "architecture-furniture/table-draped": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.45,
+  "tags": []
+ },
+ "architecture-furniture/lectern": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.62,
+  "tags": [
+   "holy"
+  ]
+ },
+ "architecture-furniture/table": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.42,
+  "tags": []
+ },
+ "architecture-furniture/bed-canopy": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.95,
+  "tags": []
+ },
+ "architecture-furniture/bed": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.55,
+  "tags": []
+ },
+ "architecture-furniture/bed-low": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.4,
+  "tags": []
+ },
+ "architecture-furniture/cradle": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.3,
+  "tags": []
+ },
+ "architecture-furniture/wardrobe": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 1.0,
+  "tags": []
+ },
+ "architecture-furniture/bookshelf": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.9,
+  "tags": [
+   "holy",
+   "monk",
+   "royal"
+  ]
+ },
+ "architecture-furniture/chest": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.28,
+  "tags": []
+ },
+ "architecture-furniture/chest-fleur-de-lis": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.28,
+  "tags": []
+ },
+ "architecture-furniture/cabinet": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.85,
+  "tags": []
+ },
+ "architecture-furniture/cabinet-gothic": {
+  "group": "interior",
+  "role": "furniture",
+  "fh": 0.9,
+  "tags": []
+ },
+ "water/water-calm": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/water-calm-2": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/waves-small": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/waves-curl": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/wave-crest-double": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/wave-big": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/water-calm-3": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/waves-medium": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/waves-foam": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/waves-storm": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/water-flat": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/river": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/river-banks": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/river-banks-2": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/river-banks-path": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/pond": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/pond-reeds": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/pond-grass": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/pond-small": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/pond-green": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/waterfall-cliff": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": []
+ },
+ "water/waterfall-rocks": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": []
+ },
+ "water/waterfall-arch": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": []
+ },
+ "water/waterfall-wide": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": []
+ },
+ "water/spring-grotto": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": []
+ },
+ "water/fountain": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/fountain-tiered": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/well": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/font-cross": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.55,
+  "tags": [
+   "clergy",
+   "holy"
+  ]
+ },
+ "water/basin-octagonal": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/shore-sand": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "desert",
+   "sea"
+  ]
+ },
+ "water/shore-rocks": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/sea-rocks-peaks": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/shore-grass": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/shore-trees": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/island-trees": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/island-wood": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/island-tree": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/cliff-tower": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "water/cliff": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.1,
+  "tags": []
+ },
+ "water/splash": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/foam-surf": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/spray": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/ripples": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/whirlpool": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/surf-big": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "water/parted-sea": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/parted-sea-path": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/wave-curl-big": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": [
+   "sea"
+  ]
+ },
+ "water/splash-small": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.55,
+  "tags": []
+ },
+ "trees-plants/tree-oak": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-umbrella": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-fruit": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/cypress": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.6,
+  "tags": []
+ },
+ "trees-plants/tree-clusters": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-blue": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-red-blossom": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-veined": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-yellow": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-leaf": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/olive": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "trees-plants/palm": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "ancient",
+   "desert",
+   "holy",
+   "saint"
+  ]
+ },
+ "trees-plants/cypress-slim": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.6,
+  "tags": []
+ },
+ "trees-plants/palm-2": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "ancient",
+   "desert",
+   "holy",
+   "saint"
+  ]
+ },
+ "trees-plants/olive-2": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "trees-plants/tree-round": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/cypress-2": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.6,
+  "tags": []
+ },
+ "trees-plants/tree-blue-2": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/palm-red": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "ancient",
+   "desert",
+   "holy",
+   "saint"
+  ]
+ },
+ "trees-plants/tree-broad": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/fir": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "trees-plants/fir-2": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "trees-plants/fir-ornate": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "trees-plants/fir-sparse": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "trees-plants/fir-3": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "trees-plants/tree-bare": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-bare-gnarled": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-bare-2": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-buds": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/tree-sapling": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.45,
+  "tags": []
+ },
+ "trees-plants/bush": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/bush-berries": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/tulips": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/thorn-bush": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/plant-blue": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/bush-2": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/holly": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/rose-bush": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/vine-grapes": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": []
+ },
+ "trees-plants/vine-scroll": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.4,
+  "tags": [
+   "ancient",
+   "holy"
+  ]
+ },
+ "trees-plants/flowers-white": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/flowers-blue": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/flower-red": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/grass": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/iris": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/iris-2": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/wheat": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/clover": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/flower-red-2": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": []
+ },
+ "trees-plants/lily": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.22,
+  "tags": [
+   "holy",
+   "saint"
+  ]
+ },
+ "mountains-rocks/mountain-snow-blue": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/mountain-red": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/peaks-blue": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/mountain-green-snow": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/peaks-stone": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/mountain-blue-banded": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/mountain-red-double": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/mountain-snow-blue-2": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/mountain-green-path": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/mountain-snow-blue-3": {
+  "group": "env",
+  "role": "far",
+  "fh": 2.4,
+  "tags": []
+ },
+ "mountains-rocks/rock-boulder": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/rock-block": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/rocks-round": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/rock-spires": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/rock-slab": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/boulders": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/rock-pinnacles": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/rock-arch": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/rock-crag": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/rock-mesa": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/hill-green": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-terraced": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-plants": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-blue": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-green-2": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-cypresses": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-trees": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-fields": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-cypresses-2": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/hill-ploughed": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/dune": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/dunes": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/hill-red": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/desert-crags": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/dune-low": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/mesa-low": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/desert-rocky": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/desert-grass": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/hill-red-2": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": []
+ },
+ "mountains-rocks/sand-mound": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "desert"
+  ]
+ },
+ "mountains-rocks/cliff-grass": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "mountains-rocks/cliff-grass-2": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "mountains-rocks/plateau": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "mountains-rocks/plateau-2": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "mountains-rocks/crag": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "mountains-rocks/cliff-terraced": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "mountains-rocks/cliff-red": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "mountains-rocks/cliff-wide": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "mountains-rocks/rock-round": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.5,
+  "tags": []
+ },
+ "mountains-rocks/cliff-3": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.9,
+  "tags": []
+ },
+ "castles-churches/wall-gate": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/tower-red-roof": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "castles-churches/tower-round": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "castles-churches/wall-gate-2": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/gatehouse": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/tower-blue-roof": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "castles-churches/wall-arch": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/tower-square": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "castles-churches/castle-chapel": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "holy",
+   "medieval"
+  ]
+ },
+ "castles-churches/wall-small": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/castle-many-towers": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "castles-churches/castle-on-rock": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/castle-keep": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/castle-blue": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/castle-red": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/castle-hill": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/palace-blue": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": []
+ },
+ "castles-churches/castle-red-towers": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "castles-churches/castle-flag": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval",
+   "royal",
+   "soldier"
+  ]
+ },
+ "castles-churches/castle-blue-2": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/temple-red": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/temple-blue": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/rotunda-dome": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/temple-steps": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/church-romanesque": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient",
+   "holy",
+   "medieval"
+  ]
+ },
+ "castles-churches/cathedral-gothic": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "holy",
+   "medieval"
+  ]
+ },
+ "castles-churches/church-tower": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "holy",
+   "medieval",
+   "saint"
+  ]
+ },
+ "castles-churches/basilica-blue": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "holy"
+  ]
+ },
+ "castles-churches/cathedral-rose-window": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "holy",
+   "medieval"
+  ]
+ },
+ "castles-churches/chapel": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "holy",
+   "medieval"
+  ]
+ },
+ "castles-churches/cave": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.95,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/cave-chapel": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.95,
+  "tags": [
+   "ancient",
+   "holy",
+   "medieval"
+  ]
+ },
+ "castles-churches/tomb-rolling-stone": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.95,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/rock-tomb": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.95,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/cave-dwellings": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.95,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/temple-tomb": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/tholos": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/dolmen": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/pyramid": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "castles-churches/cave-cross": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.95,
+  "tags": [
+   "ancient",
+   "clergy",
+   "holy"
+  ]
+ },
+ "castles-churches/ruin-wall": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "castles-churches/ruin-window": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": []
+ },
+ "castles-churches/ruin-arch": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": []
+ },
+ "castles-churches/column-fallen": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": []
+ },
+ "castles-churches/column": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": []
+ },
+ "castles-churches/column-broken": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": []
+ },
+ "castles-churches/aqueduct": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": []
+ },
+ "castles-churches/ruin-house": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": []
+ },
+ "castles-churches/ruin-tower": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "castles-churches/ruin-column": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": []
+ },
+ "buildings-eras/house-simple": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": []
+ },
+ "buildings-eras/hut-thatched": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": []
+ },
+ "buildings-eras/house-tall": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": []
+ },
+ "buildings-eras/house-stepped": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/house-dome": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/house-wood-porch": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": []
+ },
+ "buildings-eras/temple-egyptian": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/ziggurat": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/palace-assyrian": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/tower-crenellated": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "buildings-eras/villa-portico": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/house-roman-arches": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/temple-roman": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/villa-tiered": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/palace-arcades": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": []
+ },
+ "buildings-eras/villa-cypresses": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/basilica-roman": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "ancient",
+   "holy"
+  ]
+ },
+ "buildings-eras/palazzo-balcony": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "renaissance"
+  ]
+ },
+ "buildings-eras/temple-roman-2": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/house-roman": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "buildings-eras/house-half-timbered-blue": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "buildings-eras/house-half-timbered": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "buildings-eras/house-stone": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "buildings-eras/house-jettied": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "buildings-eras/tower-house": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "buildings-eras/house-stone-2": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "buildings-eras/house-timbered-blue": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "buildings-eras/tower-crenellated-2": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval",
+   "saint"
+  ]
+ },
+ "buildings-eras/house-gabled": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "buildings-eras/guildhall": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "buildings-eras/palazzo-classical": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "renaissance"
+  ]
+ },
+ "buildings-eras/palazzo-baroque": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "renaissance"
+  ]
+ },
+ "buildings-eras/palace-blue-roof": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": []
+ },
+ "buildings-eras/palazzo-balconies": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "renaissance"
+  ]
+ },
+ "buildings-eras/church-dome": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient",
+   "holy",
+   "medieval",
+   "renaissance"
+  ]
+ },
+ "buildings-eras/palazzo-plain": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "renaissance"
+  ]
+ },
+ "buildings-eras/town-hall-bell": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "renaissance"
+  ]
+ },
+ "buildings-eras/palazzo-red": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "renaissance"
+  ]
+ },
+ "buildings-eras/church-clock": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "holy",
+   "medieval",
+   "renaissance"
+  ]
+ },
+ "buildings-eras/palazzo-arcades": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "renaissance"
+  ]
+ },
+ "buildings-eras/house-modern": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/townhouse-balconies": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/apartment-yellow": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/apartment-block": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/house-balcony": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/house-garage": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/apartment-tall": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/factory": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/apartment-modern": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "modern"
+  ]
+ },
+ "buildings-eras/warehouse": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "modern"
+  ]
+ },
+ "houses-large/house-porch": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": []
+ },
+ "houses-large/house-blue-band": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": []
+ },
+ "houses-large/manor-crenellated": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "houses-large/house-half-timbered": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "medieval"
+  ]
+ },
+ "houses-large/house-cluster": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": []
+ },
+ "houses-large/church-bell-tower": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "holy",
+   "medieval",
+   "saint"
+  ]
+ },
+ "ancient-large/house-dome-awning": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "ancient-large/temple-egyptian": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "ancient-large/ziggurat-blue": {
+  "group": "env",
+  "role": "building",
+  "fh": 2.0,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "ancient-large/villa-roman": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "ancient-large/temple-greek": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient"
+  ]
+ },
+ "ancient-large/villa-tower": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.45,
+  "tags": [
+   "ancient",
+   "medieval",
+   "saint"
+  ]
+ },
+ "hell/rock-spires": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.3,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/lava-river": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.0,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/fire-pit": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.9,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/smoke-pale": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/hook": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.35,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/miasma-green": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "hell",
+   "plague"
+  ]
+ },
+ "hell/flame-tall": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.6,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/smoke-dark": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.7,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/cage-fire": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.9,
+  "tags": [
+   "hell",
+   "fire",
+   "prison"
+  ]
+ },
+ "hell/cave-fire": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.2,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/flames-low": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.35,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/tree-dead": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.1,
+  "tags": [
+   "hell",
+   "death"
+  ]
+ },
+ "hell/flame-small": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.45,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/smoke-fire": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/rocks": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.6,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/spiked-ball": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.3,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/lava-fall": {
+  "group": "env",
+  "role": "hill",
+  "fh": 1.3,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/bridge-fire": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.0,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/chain-shackle": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.3,
+  "tags": [
+   "hell",
+   "prison"
+  ]
+ },
+ "hell/spike-pit": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.9,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/thorns": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.5,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/gridiron-fire": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.55,
+  "tags": [
+   "hell",
+   "fire",
+   "martyr"
+  ]
+ },
+ "hell/trident": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.8,
+  "tags": [
+   "hell",
+   "demon"
+  ]
+ },
+ "hell/spikes": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.7,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/hell-mouth": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.3,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/skull-bones": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.3,
+  "tags": [
+   "hell",
+   "death"
+  ]
+ },
+ "hell/wheel-fire": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.8,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/flames-cluster": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.55,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/blood": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.2,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/flames-wall": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.5,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/rocks-skulls": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.6,
+  "tags": [
+   "hell",
+   "death"
+  ]
+ },
+ "hell/worms": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.3,
+  "tags": [
+   "hell"
+  ]
+ },
+ "hell/vortex-fire": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.8,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/cauldron": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.6,
+  "tags": [
+   "hell",
+   "fire"
+  ]
+ },
+ "hell/thorn-ring": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.25,
+  "tags": [
+   "hell",
+   "passion"
+  ]
+ },
+ "prison-death/window-barred": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": [
+   "prison"
+  ]
+ },
+ "prison-death/cross-wood": {
+  "group": "env",
+  "role": "feature",
+  "fh": 1.2,
+  "tags": [
+   "execution",
+   "passion"
+  ]
+ },
+ "prison-death/cage-hanging": {
+  "group": "env",
+  "role": "feature",
+  "fh": 1.0,
+  "tags": [
+   "prison"
+  ]
+ },
+ "prison-death/pillory": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.8,
+  "tags": [
+   "execution"
+  ]
+ },
+ "prison-death/sarcophagus": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.6,
+  "tags": [
+   "death",
+   "saint"
+  ]
+ },
+ "prison-death/stake-pyre": {
+  "group": "env",
+  "role": "feature",
+  "fh": 1.1,
+  "tags": [
+   "execution",
+   "martyr",
+   "fire"
+  ]
+ },
+ "prison-death/coffin": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.5,
+  "tags": [
+   "death"
+  ]
+ },
+ "prison-death/tomb-stone-rolled": {
+  "group": "env",
+  "role": "building",
+  "fh": 0.9,
+  "tags": [
+   "death",
+   "passion",
+   "easter"
+  ]
+ },
+ "prison-death/breaking-wheel": {
+  "group": "env",
+  "role": "feature",
+  "fh": 1.0,
+  "tags": [
+   "execution",
+   "martyr"
+  ]
+ },
+ "prison-death/grave-open": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.4,
+  "tags": [
+   "death"
+  ]
+ },
+ "prison-death/dungeon-door": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.1,
+  "tags": [
+   "prison"
+  ]
+ },
+ "prison-death/shackles": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.4,
+  "tags": [
+   "prison"
+  ]
+ },
+ "prison-death/scourging-pillar": {
+  "group": "env",
+  "role": "feature",
+  "fh": 1.0,
+  "tags": [
+   "passion",
+   "martyr"
+  ]
+ },
+ "prison-death/grate": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.8,
+  "tags": [
+   "prison"
+  ]
+ },
+ "nature-plagues/pestilence-green": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/cloud-rays": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.8,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/halo-ring": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.25,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/sparks": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.35,
+  "tags": [
+   "fire"
+  ]
+ },
+ "nature-plagues/smoke-pale": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": []
+ },
+ "nature-plagues/flames-big": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.6,
+  "tags": [
+   "fire"
+  ]
+ },
+ "nature-plagues/dust": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.5,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/whirlpool": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.7,
+  "tags": []
+ },
+ "nature-plagues/smoke-dark": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": []
+ },
+ "nature-plagues/flies": {
+  "group": "env",
+  "role": "flyer",
+  "fh": 0.3,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/sun-face": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/star": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/frogs": {
+  "group": "env",
+  "role": "animal",
+  "fh": 0.3,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/torch": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.5,
+  "tags": [
+   "fire"
+  ]
+ },
+ "nature-plagues/rays": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.8,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/sea-parted": {
+  "group": "env",
+  "role": "sea",
+  "fh": 1.3,
+  "tags": [
+   "exodus"
+  ]
+ },
+ "nature-plagues/fire-wall": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.5,
+  "tags": [
+   "fire"
+  ]
+ },
+ "nature-plagues/cloud-rays-wide": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.8,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/wisps-green": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.5,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/storm-cloud": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.9,
+  "tags": [
+   "storm",
+   "judgment"
+  ]
+ },
+ "nature-plagues/wave-big": {
+  "group": "env",
+  "role": "sea",
+  "fh": 1.0,
+  "tags": [
+   "flood"
+  ]
+ },
+ "nature-plagues/splash": {
+  "group": "env",
+  "role": "water",
+  "fh": 0.4,
+  "tags": []
+ },
+ "nature-plagues/wisps-dark": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.5,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/ash-cloud": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.5,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/waves-small": {
+  "group": "env",
+  "role": "sea",
+  "fh": 0.3,
+  "tags": []
+ },
+ "nature-plagues/wind": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.5,
+  "tags": [
+   "storm"
+  ]
+ },
+ "nature-plagues/mandorla": {
+  "group": "env",
+  "role": "far",
+  "fh": 1.0,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/locusts": {
+  "group": "env",
+  "role": "flyer",
+  "fh": 0.35,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/lightning-double": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.9,
+  "tags": [
+   "storm",
+   "judgment"
+  ]
+ },
+ "nature-plagues/bonfire": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.6,
+  "tags": [
+   "fire"
+  ]
+ },
+ "nature-plagues/blood-drops": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.25,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/cloud-dark": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "storm"
+  ]
+ },
+ "nature-plagues/lightning": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.9,
+  "tags": [
+   "storm",
+   "judgment"
+  ]
+ },
+ "nature-plagues/pestilence-purple": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "plague"
+  ]
+ },
+ "nature-plagues/cloud-blue": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.5,
+  "tags": []
+ },
+ "nature-plagues/flame": {
+  "group": "env",
+  "role": "effect",
+  "fh": 0.45,
+  "tags": [
+   "fire"
+  ]
+ },
+ "nature-plagues/sun-ring": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.6,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/rain-cloud": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.8,
+  "tags": [
+   "storm"
+  ]
+ },
+ "nature-plagues/stars": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.5,
+  "tags": [
+   "holy"
+  ]
+ },
+ "nature-plagues/blood-pool": {
+  "group": "env",
+  "role": "feature",
+  "fh": 0.15,
+  "tags": [
+   "plague"
+  ]
+ },
+ "heaven/heaven-gate": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.3,
+  "tags": [
+   "heaven",
+   "holy"
+  ]
+ },
+ "heaven/clouds-heaven": {
+  "group": "env",
+  "role": "far",
+  "fh": 0.7,
+  "tags": [
+   "heaven"
+  ]
+ },
+ "heaven/arcade-heaven": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.1,
+  "tags": [
+   "heaven"
+  ]
+ },
+ "heaven/lilies": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.5,
+  "tags": [
+   "heaven",
+   "marian"
+  ]
+ },
+ "heaven/roses": {
+  "group": "env",
+  "role": "plant",
+  "fh": 0.5,
+  "tags": [
+   "heaven",
+   "marian"
+  ]
+ },
+ "heaven/heavenly-city": {
+  "group": "env",
+  "role": "building",
+  "fh": 1.6,
+  "tags": [
+   "heaven",
+   "holy"
+  ]
+ },
+ "heaven/tree-golden-fruit": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.2,
+  "tags": [
+   "heaven",
+   "eden"
+  ]
+ },
+ "heaven/path-to-light": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.8,
+  "tags": [
+   "heaven"
+  ]
+ },
+ "heaven/stream-rocks": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.7,
+  "tags": [
+   "heaven"
+  ]
+ },
+ "heaven/cypresses": {
+  "group": "env",
+  "role": "tree",
+  "fh": 1.4,
+  "tags": [
+   "heaven"
+  ]
+ },
+ "heaven/meadow-lilies": {
+  "group": "env",
+  "role": "hill",
+  "fh": 0.7,
+  "tags": [
+   "heaven"
+  ]
+ }
 }
