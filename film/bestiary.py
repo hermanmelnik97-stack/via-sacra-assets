@@ -181,7 +181,7 @@ def shots():
         body(P, ['or by him were all things created,', 'visible and invisible,', 'whether they be thrones,', 'or dominions, or principalities,', 'or powers.'],
              230, 1230, 1.2, letter='F', size=44, lead=78, red=(2,))
     S.append(dict(kind='page', len=L(4), build=p4, seed=22, figs=[('m-old-05', 's8-01', {'F': 'liturgy-passion/sword', 'B': 'household/book-closed'}, .42, .355, .36, .7)],
-                  cr=[('angels/throne', .76, .235, .10, 1, 1.4)]))
+                  cr=[('angels/throne', .69, .25, .10, 1, 1.4)]))
     # 5 the three triads: the nine choirs as a miniature, the first triad in red below
     def p5(P, d):
         P.layer(I.text('the hierarchy', (W / 2, 210), I.F('fell-i', 46), I.RED), .05, .5)

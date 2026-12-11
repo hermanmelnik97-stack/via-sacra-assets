@@ -419,7 +419,7 @@ class Kit:
             if q['at'] != 'free' and q['at'] not in hand_pts: continue
             mt = PM.get(q['id'], {}); im = self.prop_image(q['id'])
             g0, g1 = (.5, .3) if mt.get('role') == 'wings' else (.5, .5) if mt.get('role') == 'halo' else \
-                     ((mt['grip'][0] if mt['grip'][0] is not None else .5), mt['grip'][1]) if mt.get('grip') else (.5, 1)
+                     ((mt['grip'][0] if mt['grip'][0] is not None else self._grip(im, dict(grip=[None, mt['grip'][1]]))[0] / im.width), mt['grip'][1]) if mt.get('grip') else (.5, 1)
             hH = (mt.get('fh') or .3) * FIG * q.get('s', 1); ww = im.width / im.height * hH
             ax, ay = (nx + q['x'] * H, b['h'] + q['y'] * H) if q['at'] == 'free' else (hand_pts[q['at']][0] + q['x'] * H, hand_pts[q['at']][1] + q['y'] * H)
             n = f'Q{len(Q)}'; Q.append((n, 2 if q.get('front') else 1 if q['at'] != 'free' else 0))
