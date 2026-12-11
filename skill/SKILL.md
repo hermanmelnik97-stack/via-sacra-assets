@@ -61,3 +61,14 @@ He writes Russian/Ukrainian, wants results and decisions, not option lists, and 
 
 ## Limits
 No walking or kneeling bodies (slide with a small bob), few arm poses, source art is about 250 px wide (upscale 2 to 3x), objects in hands follow the hand point but do not rotate with the arm; props are icons about 150 to 300 px tall, fine up to about half the frame height.
+
+## Films (vertical 1080x1920, folder `film/`)
+Two styles in one film, joined by straight cuts (never gold-screen or iris links):
+- **Story scenes** `film/story.py`: figures from the kit on painted backgrounds, caption plate, `build_shots()` lists the shots. Arms come from Herman's saved fits (`ARMS` per body); never mirror an arm unless tagged `both`.
+- **Info blocks** `film/info.py`: one vellum scroll, camera slides down it, rubric divider between pages; text, numbers, timelines, diagrams, quotes written on with a pen wipe. Materials in `film/paper.py` (vellum, pen ink, mineral pigment). Fonts: uncial titles, Fell italic captions.
+
+Run, from an empty project folder:
+1. `pip install --break-system-packages numpy opencv-python-headless pillow soundfile`
+2. Voice: English Kokoro `bm_george`, speed 1.07. Get the library with the lemo-opuscar skill (`setup.sh` then `setup.sh deps voice`), write `lines.json` like `film/example_lines.json`, run `python core/tts/tts.py lines.json vo` from the library (its venv).
+3. Edit `build_shots()` in a copy of `story.py` (and the panels in `info.py`), then `PROJ=. python3 story.py still <shot> <sec>` to check stills, `PROJ=. python3 story.py all` to render, `PROJ=. python3 audio.py`, then concat `seg/s*.mp4` with `audio.wav` in ffmpeg. Info: `OUT=. python3 info.py video`.
+4. Check facts before writing lines; look at a still of every shot before the full render. One CTA at the end, no prices.
