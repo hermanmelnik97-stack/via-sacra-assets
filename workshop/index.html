@@ -119,12 +119,13 @@ const ht = n => ({ sex: 'm', grot: false, hat: 'none', ...(TAGS.heads[n] || {}),
 const R = TAGS.rules;
 function why(h, b) {   // пустая строка — пара допустима, иначе причина
   const H = ht(h), B = bt(b);
-  if (H.sex === 'child') return 'детская голова на взрослом теле';
+  if ((H.sex === 'child') !== (B.sex === 'child')) return H.sex === 'child' ? 'детская голова на взрослом теле' : 'взрослая голова на детском теле';
+  if (B.sex === 'child') return '';
   if (B.sex !== 'u' && H.sex !== B.sex) return B.sex === 'f' ? 'мужская голова на женском теле' : 'женская голова на мужском теле';
   if (H.grot && B.robe) return 'гротескная голова на рясе или облачении';
   return '';
 }
-const ROLE = { holy: 'Библейский/святой', clergy: 'Духовенство', monk: 'Монах', nun: 'Монахиня', royal: 'Знать', ancient: 'Античность', soldier: 'Воин', common: 'Простой люд', poor: 'Бедняк' };
+const ROLE = { holy: 'Библейский/святой', clergy: 'Духовенство', monk: 'Монах', nun: 'Монахиня', royal: 'Знать', ancient: 'Античность', soldier: 'Воин', common: 'Простой люд', poor: 'Бедняк', modern: 'Современность' };
 const HAT = { none: 'без убора', veil: 'покрывало', nunveil: 'монашеский плат', tonsure: 'тонзура', eastern: 'восточный платок', hood: 'капюшон', cap: 'шапка', pilgrim: 'шляпа паломника', coif: 'шлем/кольчужный капюшон', jester: 'колпак шута', demon: 'демон' };
 const SEX = { m: 'мужское', f: 'женское', u: 'любое', child: 'детская' };
 let showAll = false;

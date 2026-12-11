@@ -94,8 +94,10 @@ class Kit:
     def why(self, head, body):
         """'' if the pair is allowed, otherwise the reason. THE TWO PAIRING RULES (plus children)."""
         H, B = self.head_tag(head), self.body_tag(body)
-        if H['sex'] == 'child':
-            return 'child head on adult body'
+        if (H['sex'] == 'child') != (B['sex'] == 'child'):
+            return 'child head on adult body' if H['sex'] == 'child' else 'adult head on child body'
+        if B['sex'] == 'child':
+            return ''
         if B['sex'] != 'u' and H['sex'] != B['sex']:
             return 'male head on female body' if B['sex'] == 'f' else 'female head on male body'
         if H['grot'] and B['robe']:
@@ -330,7 +332,7 @@ class Kit:
 
     def is_seated(self, body):
         b = self.bodies[body]
-        return b['h'] / b['H'] < 6.5
+        return b['seated'] if 'seated' in b else b['h'] / b['H'] < 6.5
 
     def _grip(self, im, meta):
         """Grip point in prop-image px. u=None: centre of the shaft at that height."""
