@@ -209,7 +209,7 @@ function handsOf(b) {
 const anchorOf = (q, b, hands) => q.at === 'free' ? { x: b.neck[0] + q.x * b.H, y: b.h + q.y * b.H } : { x: hands[q.at].x + q.x * b.H, y: hands[q.at].y + q.y * b.H };
 const gripOf = id => { const m = PM[id] || {}; if (m.role === 'wings') return [.5, .3]; if (m.role === 'halo') return [.5, .5]; if (m.grip) return [m.grip[0] ?? .5, m.grip[1]]; return [.5, 1]; };
 const holdable = id => { const m = PM[id] || {}; return m.group === 'hand' && m.role !== 'wings' && m.role !== 'halo'; };
-const PCAT = { 'saint-symbols': 'Символы святых', 'birds-beasts': 'Птицы и звери', 'liturgy-passion': 'Литургия и Страсти', 'weapons-tools': 'Оружие и орудия', household: 'Быт', water: 'Вода', 'trees-plants': 'Деревья и травы', 'mountains-rocks': 'Горы и скалы', 'castles-churches': 'Замки и храмы', 'buildings-eras': 'Постройки эпох', animals: 'Животные', wings: 'Крылья', 'houses-large': 'Большие дома', 'ancient-large': 'Античные большие', 'architecture-furniture': 'Архитектура и мебель' };
+const PCAT = { hell: 'Ад', 'nature-plagues': 'Стихии и казни', heaven: 'Рай', 'prison-death': 'Тюрьма, казнь, смерть', 'saint-symbols': 'Символы святых', 'birds-beasts': 'Птицы и звери', 'liturgy-passion': 'Литургия и Страсти', 'weapons-tools': 'Оружие и орудия', household: 'Быт', water: 'Вода', 'trees-plants': 'Деревья и травы', 'mountains-rocks': 'Горы и скалы', 'castles-churches': 'Замки и храмы', 'buildings-eras': 'Постройки эпох', animals: 'Животные', wings: 'Крылья', 'houses-large': 'Большие дома', 'ancient-large': 'Античные большие', 'architecture-furniture': 'Архитектура и мебель' };
 const pname = id => id.split('/')[1].replace(/-/g, ' ');
 // как ставили этот предмет раньше: по нему самому, иначе размер по его категории
 function propDef(id) {

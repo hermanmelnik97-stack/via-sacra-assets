@@ -5785,5 +5785,605 @@
 "sheet": "kit/props-src/ancient-large.png",
 "row": 1,
 "col": 2
+},
+"hell/rock-spires": {
+"cat": "hell",
+"name": "rock-spires",
+"w": 248,
+"h": 205
+},
+"hell/lava-river": {
+"cat": "hell",
+"name": "lava-river",
+"w": 253,
+"h": 199
+},
+"hell/fire-pit": {
+"cat": "hell",
+"name": "fire-pit",
+"w": 293,
+"h": 215
+},
+"hell/smoke-pale": {
+"cat": "hell",
+"name": "smoke-pale",
+"w": 149,
+"h": 194
+},
+"hell/hook": {
+"cat": "hell",
+"name": "hook",
+"w": 90,
+"h": 200
+},
+"hell/miasma-green": {
+"cat": "hell",
+"name": "miasma-green",
+"w": 211,
+"h": 158
+},
+"hell/flame-tall": {
+"cat": "hell",
+"name": "flame-tall",
+"w": 121,
+"h": 196
+},
+"hell/smoke-dark": {
+"cat": "hell",
+"name": "smoke-dark",
+"w": 206,
+"h": 218
+},
+"hell/cage-fire": {
+"cat": "hell",
+"name": "cage-fire",
+"w": 173,
+"h": 219
+},
+"hell/cave-fire": {
+"cat": "hell",
+"name": "cave-fire",
+"w": 246,
+"h": 204
+},
+"hell/flames-low": {
+"cat": "hell",
+"name": "flames-low",
+"w": 215,
+"h": 140
+},
+"hell/tree-dead": {
+"cat": "hell",
+"name": "tree-dead",
+"w": 222,
+"h": 160
+},
+"hell/flame-small": {
+"cat": "hell",
+"name": "flame-small",
+"w": 124,
+"h": 172
+},
+"hell/smoke-fire": {
+"cat": "hell",
+"name": "smoke-fire",
+"w": 228,
+"h": 191
+},
+"hell/rocks": {
+"cat": "hell",
+"name": "rocks",
+"w": 186,
+"h": 130
+},
+"hell/spiked-ball": {
+"cat": "hell",
+"name": "spiked-ball",
+"w": 171,
+"h": 180
+},
+"hell/lava-fall": {
+"cat": "hell",
+"name": "lava-fall",
+"w": 240,
+"h": 207
+},
+"hell/bridge-fire": {
+"cat": "hell",
+"name": "bridge-fire",
+"w": 360,
+"h": 182
+},
+"hell/chain-shackle": {
+"cat": "hell",
+"name": "chain-shackle",
+"w": 310,
+"h": 180
+},
+"hell/spike-pit": {
+"cat": "hell",
+"name": "spike-pit",
+"w": 266,
+"h": 207
+},
+"hell/thorns": {
+"cat": "hell",
+"name": "thorns",
+"w": 237,
+"h": 149
+},
+"hell/gridiron-fire": {
+"cat": "hell",
+"name": "gridiron-fire",
+"w": 273,
+"h": 194
+},
+"hell/trident": {
+"cat": "hell",
+"name": "trident",
+"w": 129,
+"h": 210
+},
+"hell/spikes": {
+"cat": "hell",
+"name": "spikes",
+"w": 234,
+"h": 161
+},
+"hell/hell-mouth": {
+"cat": "hell",
+"name": "hell-mouth",
+"w": 294,
+"h": 227
+},
+"hell/skull-bones": {
+"cat": "hell",
+"name": "skull-bones",
+"w": 159,
+"h": 142
+},
+"hell/wheel-fire": {
+"cat": "hell",
+"name": "wheel-fire",
+"w": 265,
+"h": 210
+},
+"hell/flames-cluster": {
+"cat": "hell",
+"name": "flames-cluster",
+"w": 242,
+"h": 192
+},
+"hell/blood": {
+"cat": "hell",
+"name": "blood",
+"w": 278,
+"h": 146
+},
+"hell/flames-wall": {
+"cat": "hell",
+"name": "flames-wall",
+"w": 273,
+"h": 188
+},
+"hell/rocks-skulls": {
+"cat": "hell",
+"name": "rocks-skulls",
+"w": 209,
+"h": 150
+},
+"hell/worms": {
+"cat": "hell",
+"name": "worms",
+"w": 247,
+"h": 152
+},
+"hell/vortex-fire": {
+"cat": "hell",
+"name": "vortex-fire",
+"w": 225,
+"h": 191
+},
+"hell/cauldron": {
+"cat": "hell",
+"name": "cauldron",
+"w": 215,
+"h": 224
+},
+"hell/thorn-ring": {
+"cat": "hell",
+"name": "thorn-ring",
+"w": 240,
+"h": 164
+},
+"prison-death/window-barred": {
+"cat": "prison-death",
+"name": "window-barred",
+"w": 305,
+"h": 360
+},
+"prison-death/cross-wood": {
+"cat": "prison-death",
+"name": "cross-wood",
+"w": 278,
+"h": 360
+},
+"prison-death/cage-hanging": {
+"cat": "prison-death",
+"name": "cage-hanging",
+"w": 201,
+"h": 360
+},
+"prison-death/pillory": {
+"cat": "prison-death",
+"name": "pillory",
+"w": 360,
+"h": 317
+},
+"prison-death/sarcophagus": {
+"cat": "prison-death",
+"name": "sarcophagus",
+"w": 351,
+"h": 239
+},
+"prison-death/stake-pyre": {
+"cat": "prison-death",
+"name": "stake-pyre",
+"w": 271,
+"h": 360
+},
+"prison-death/coffin": {
+"cat": "prison-death",
+"name": "coffin",
+"w": 360,
+"h": 274
+},
+"prison-death/tomb-stone-rolled": {
+"cat": "prison-death",
+"name": "tomb-stone-rolled",
+"w": 360,
+"h": 278
+},
+"prison-death/breaking-wheel": {
+"cat": "prison-death",
+"name": "breaking-wheel",
+"w": 308,
+"h": 360
+},
+"prison-death/grave-open": {
+"cat": "prison-death",
+"name": "grave-open",
+"w": 360,
+"h": 230
+},
+"prison-death/dungeon-door": {
+"cat": "prison-death",
+"name": "dungeon-door",
+"w": 334,
+"h": 360
+},
+"prison-death/shackles": {
+"cat": "prison-death",
+"name": "shackles",
+"w": 306,
+"h": 360
+},
+"prison-death/scourging-pillar": {
+"cat": "prison-death",
+"name": "scourging-pillar",
+"w": 222,
+"h": 360
+},
+"prison-death/grate": {
+"cat": "prison-death",
+"name": "grate",
+"w": 310,
+"h": 360
+},
+"nature-plagues/pestilence-green": {
+"cat": "nature-plagues",
+"name": "pestilence-green",
+"w": 206,
+"h": 147
+},
+"nature-plagues/cloud-rays": {
+"cat": "nature-plagues",
+"name": "cloud-rays",
+"w": 202,
+"h": 192
+},
+"nature-plagues/halo-ring": {
+"cat": "nature-plagues",
+"name": "halo-ring",
+"w": 161,
+"h": 77
+},
+"nature-plagues/sparks": {
+"cat": "nature-plagues",
+"name": "sparks",
+"w": 175,
+"h": 170
+},
+"nature-plagues/smoke-pale": {
+"cat": "nature-plagues",
+"name": "smoke-pale",
+"w": 155,
+"h": 197
+},
+"nature-plagues/flames-big": {
+"cat": "nature-plagues",
+"name": "flames-big",
+"w": 225,
+"h": 198
+},
+"nature-plagues/dust": {
+"cat": "nature-plagues",
+"name": "dust",
+"w": 184,
+"h": 162
+},
+"nature-plagues/whirlpool": {
+"cat": "nature-plagues",
+"name": "whirlpool",
+"w": 178,
+"h": 169
+},
+"nature-plagues/smoke-dark": {
+"cat": "nature-plagues",
+"name": "smoke-dark",
+"w": 151,
+"h": 196
+},
+"nature-plagues/flies": {
+"cat": "nature-plagues",
+"name": "flies",
+"w": 185,
+"h": 161
+},
+"nature-plagues/sun-face": {
+"cat": "nature-plagues",
+"name": "sun-face",
+"w": 206,
+"h": 201
+},
+"nature-plagues/star": {
+"cat": "nature-plagues",
+"name": "star",
+"w": 174,
+"h": 245
+},
+"nature-plagues/frogs": {
+"cat": "nature-plagues",
+"name": "frogs",
+"w": 229,
+"h": 224
+},
+"nature-plagues/torch": {
+"cat": "nature-plagues",
+"name": "torch",
+"w": 131,
+"h": 199
+},
+"nature-plagues/rays": {
+"cat": "nature-plagues",
+"name": "rays",
+"w": 199,
+"h": 199
+},
+"nature-plagues/sea-parted": {
+"cat": "nature-plagues",
+"name": "sea-parted",
+"w": 274,
+"h": 180
+},
+"nature-plagues/fire-wall": {
+"cat": "nature-plagues",
+"name": "fire-wall",
+"w": 246,
+"h": 172
+},
+"nature-plagues/cloud-rays-wide": {
+"cat": "nature-plagues",
+"name": "cloud-rays-wide",
+"w": 239,
+"h": 188
+},
+"nature-plagues/wisps-green": {
+"cat": "nature-plagues",
+"name": "wisps-green",
+"w": 156,
+"h": 200
+},
+"nature-plagues/storm-cloud": {
+"cat": "nature-plagues",
+"name": "storm-cloud",
+"w": 302,
+"h": 188
+},
+"nature-plagues/wave-big": {
+"cat": "nature-plagues",
+"name": "wave-big",
+"w": 223,
+"h": 177
+},
+"nature-plagues/splash": {
+"cat": "nature-plagues",
+"name": "splash",
+"w": 192,
+"h": 153
+},
+"nature-plagues/wisps-dark": {
+"cat": "nature-plagues",
+"name": "wisps-dark",
+"w": 162,
+"h": 190
+},
+"nature-plagues/ash-cloud": {
+"cat": "nature-plagues",
+"name": "ash-cloud",
+"w": 145,
+"h": 154
+},
+"nature-plagues/waves-small": {
+"cat": "nature-plagues",
+"name": "waves-small",
+"w": 212,
+"h": 73
+},
+"nature-plagues/wind": {
+"cat": "nature-plagues",
+"name": "wind",
+"w": 204,
+"h": 167
+},
+"nature-plagues/mandorla": {
+"cat": "nature-plagues",
+"name": "mandorla",
+"w": 142,
+"h": 223
+},
+"nature-plagues/locusts": {
+"cat": "nature-plagues",
+"name": "locusts",
+"w": 214,
+"h": 185
+},
+"nature-plagues/lightning-double": {
+"cat": "nature-plagues",
+"name": "lightning-double",
+"w": 141,
+"h": 184
+},
+"nature-plagues/bonfire": {
+"cat": "nature-plagues",
+"name": "bonfire",
+"w": 212,
+"h": 201
+},
+"nature-plagues/blood-drops": {
+"cat": "nature-plagues",
+"name": "blood-drops",
+"w": 137,
+"h": 165
+},
+"nature-plagues/cloud-dark": {
+"cat": "nature-plagues",
+"name": "cloud-dark",
+"w": 276,
+"h": 169
+},
+"nature-plagues/lightning": {
+"cat": "nature-plagues",
+"name": "lightning",
+"w": 120,
+"h": 187
+},
+"nature-plagues/pestilence-purple": {
+"cat": "nature-plagues",
+"name": "pestilence-purple",
+"w": 210,
+"h": 153
+},
+"nature-plagues/cloud-blue": {
+"cat": "nature-plagues",
+"name": "cloud-blue",
+"w": 237,
+"h": 151
+},
+"nature-plagues/flame": {
+"cat": "nature-plagues",
+"name": "flame",
+"w": 110,
+"h": 171
+},
+"nature-plagues/sun-ring": {
+"cat": "nature-plagues",
+"name": "sun-ring",
+"w": 192,
+"h": 175
+},
+"nature-plagues/rain-cloud": {
+"cat": "nature-plagues",
+"name": "rain-cloud",
+"w": 208,
+"h": 170
+},
+"nature-plagues/stars": {
+"cat": "nature-plagues",
+"name": "stars",
+"w": 197,
+"h": 178
+},
+"nature-plagues/blood-pool": {
+"cat": "nature-plagues",
+"name": "blood-pool",
+"w": 215,
+"h": 104
+},
+"heaven/heaven-gate": {
+"cat": "heaven",
+"name": "heaven-gate",
+"w": 346,
+"h": 360
+},
+"heaven/clouds-heaven": {
+"cat": "heaven",
+"name": "clouds-heaven",
+"w": 360,
+"h": 230
+},
+"heaven/arcade-heaven": {
+"cat": "heaven",
+"name": "arcade-heaven",
+"w": 360,
+"h": 200
+},
+"heaven/lilies": {
+"cat": "heaven",
+"name": "lilies",
+"w": 287,
+"h": 290
+},
+"heaven/roses": {
+"cat": "heaven",
+"name": "roses",
+"w": 253,
+"h": 283
+},
+"heaven/heavenly-city": {
+"cat": "heaven",
+"name": "heavenly-city",
+"w": 360,
+"h": 260
+},
+"heaven/tree-golden-fruit": {
+"cat": "heaven",
+"name": "tree-golden-fruit",
+"w": 356,
+"h": 334
+},
+"heaven/path-to-light": {
+"cat": "heaven",
+"name": "path-to-light",
+"w": 360,
+"h": 237
+},
+"heaven/stream-rocks": {
+"cat": "heaven",
+"name": "stream-rocks",
+"w": 360,
+"h": 231
+},
+"heaven/cypresses": {
+"cat": "heaven",
+"name": "cypresses",
+"w": 276,
+"h": 320
+},
+"heaven/meadow-lilies": {
+"cat": "heaven",
+"name": "meadow-lilies",
+"w": 360,
+"h": 197
 }
 }
