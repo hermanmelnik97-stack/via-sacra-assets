@@ -60,10 +60,10 @@ def icon_panel(f, cx, cy, w, h):
 # ---------------------------------------------------------------- info page as a shot (one vellum sheet, pen-written layers)
 class Page:
     def __init__(self, seed):
-        self.bg = vellum(W, H, seed).astype(np.float32); self.P = I.Panel(0)
-    def frame(self, t):
-        f = self.bg.copy()
-        for L in self.P.layers:
+        self.bg = vellum(W, H, seed).astype(np.float32); self.P = I.Panel(0); self.over = I.Panel(0)
+    def frame(self, t, f=None, layers=None):
+        f = self.bg.copy() if f is None else f
+        for L in (self.P.layers if layers is None else layers):
             r = I.reveal(L, t)
             if r <= 0: continue
             img = L['img']; h, w = img.shape[:2]; a = img[..., 3].astype(np.float32) / 255; x, y = L['x'], L['y']
@@ -79,7 +79,7 @@ class Page:
 # ---------------------------------------------------------------- bestiary folio parts: framed miniature, initial with pen flourishing, body text
 SS = I.SS
 BLUE, GREEN, PINK, GOLDC, WHITE = (44, 66, 146), (52, 120, 92), (214, 160, 140), (204, 158, 66), (240, 232, 214)
-def miniature(P, x0, y0, x1, y1, ground='gold', t0=.3):
+def miniature(P, x0, y0, x1, y1, ground='gold', t0=.3, parts='both', over=None):
     """bestiary frame: blue top/bottom and green sides with white-dot roundels, red quatrefoil corners, gold fillet, patterned ground"""
     def gnd(d, im):
         X0, Y0, X1, Y1 = [v * SS for v in (x0 + 46, y0 + 46, x1 - 46, y1 - 46)]
@@ -110,7 +110,8 @@ def miniature(P, x0, y0, x1, y1, ground='gold', t0=.3):
         for (a, c) in (((X0, Y0), (X1, Y0)), ((X1, Y0), (X1, Y1)), ((X1, Y1), (X0, Y1)), ((X0, Y1), (X0, Y0)),
                        ((X0 + b, Y0 + b), (X1 - b, Y0 + b)), ((X1 - b, Y0 + b), (X1 - b, Y1 - b)), ((X1 - b, Y1 - b), (X0 + b, Y1 - b)), ((X0 + b, Y1 - b), (X0 + b, Y0 + b))):
             pen_line(d, a, c, 4 * SS, I.INK + (255,), I.R, taper=.05)
-    P.layer(gnd, t0, .6, 'fade'); P.layer(frame, t0 + .2, 1.0, 'down')
+    if parts in ('both', 'ground'): P.layer(gnd, t0, .6, 'fade')
+    if parts in ('both', 'frame'): (over or P).layer(frame, t0 + .2, 1.0, 'down')
 
 def flourish(P, x, y0, y1, t0):
     """pen flourishing down the margin from the initial: a stem with alternating red and blue curls"""
@@ -190,27 +191,26 @@ def reel_frame(f, t, s):
     u = np.clip((t - t0) / (t1 - t0), 0, 1); e = 1 - (1 - u) ** 3
     pos = today - 9 + 9 * e                       # one full turn, ending on today
     rev = np.clip((t - t1 - .2) / .9, 0, 1)
-    cx, cy, R, step = W / 2, 1040, 520, math.radians(34)
-    f0 = f.copy(); draw = []
+    cx, cy, R, step = W / 2, 1140, 560, math.radians(30)
+    X0, Y0, X1, Y1 = 162, 672, 918, 1608          # inside of the window frame: cards are cut by it, as by a drum's casing
+    cw = 720; draw = []
     for n in range(-5, 6):
         k = int(round(pos)) + n; th = (k - pos) * step
-        if abs(th) > math.radians(82): continue
+        if abs(th) > math.radians(85): continue
         draw.append((math.cos(th), k, th))
     for c, k, th in sorted(draw):
         kk = k % 9; known = kk < today
         img = card(kk, known)
         if kk == today:
             img = card(kk, False) * (1 - rev) + card(kk, True) * rev if rev > 0 else card(kk, False)
-        h = max(2, int(CH * c)); im = cv2.resize(img, (CW, h), interpolation=cv2.INTER_AREA)
-        im[..., :3] *= (.55 + .45 * c)
-        yc = cy + R * math.sin(th); x0, y0 = int(cx - CW / 2), int(yc - h / 2)
-        ya, yb = max(0, y0), min(H, y0 + h); al = im[ya - y0:yb - y0, :, 3:4] / 255 * min(1, c * 1.6)
-        f[ya:yb, x0:x0 + CW] = f[ya:yb, x0:x0 + CW] * (1 - al) + im[ya - y0:yb - y0, :, :3] * al
-    # cards fade into the page toward the top and bottom of the drum
-    ys = np.arange(H, dtype=np.float32); k = np.clip((np.abs(ys - cy) - (R - 330)) / 330, 0, 1) ** 1.3
-    f = f * (1 - k[:, None, None]) + f0 * k[:, None, None]
-    for sx in (-1, 1):   # red pointers at today's place
-        x = cx + sx * (CW / 2 + 26); pts = np.array([[x + sx * 22, cy - 22], [x + sx * 22, cy + 22], [x - sx * 4, cy]], np.int32)
+        h = max(2, int(CH * cw / CW * c)); im = cv2.resize(img, (cw, h), interpolation=cv2.INTER_AREA)
+        yc = cy + R * math.sin(th); x0, y0 = int(cx - cw / 2), int(yc - h / 2)
+        ya, yb = max(Y0, y0), min(Y1, y0 + h)
+        if yb <= ya: continue
+        al = im[ya - y0:yb - y0, :, 3:4] / 255
+        f[ya:yb, x0:x0 + cw] = f[ya:yb, x0:x0 + cw] * (1 - al) + im[ya - y0:yb - y0, :, :3] * al
+    for sx in (-1, 1):   # red pointers at today's place, outside the frame
+        x = cx + sx * 458; pts = np.array([[x + sx * 18, cy - 18], [x + sx * 18, cy + 18], [x - sx * 2, cy]], np.int32)
         cv2.fillPoly(f, [pts], (158, 40, 30), cv2.LINE_AA); cv2.polylines(f, [pts], True, (58, 38, 26), 2, cv2.LINE_AA)
     return f
 
@@ -226,9 +226,10 @@ def shots():
     S.append(dict(kind='sky', len=L(0) + .4, cap=('Thrones', 'the third choir of angels'), seed=3,
                   cr=[('angels/throne', .5, .40, .40, 0)], cam=lambda u: 1 + .10 * u))
     # 1 the nine choirs on a drum: spins, stops on today's choir, which turns from silhouette to colour
-    def p1(P, d):
+    def p1(P, d, over):
         I.title_block(P, 'the nine choirs', 'Episode three', t0=.1)
-        P.layer(I.text('today', (W / 2, 1660), I.F('fell-i', 46), I.RED), 4.6, .5)
+        miniature(P, 110, 620, 970, 1660, 'pink', .2, 'ground'); miniature(P, 110, 620, 970, 1660, 'pink', .2, 'frame', over)
+        P.layer(I.text('today', (W / 2, 1750), I.F('fell-i', 50), I.RED), 4.6, .5)
     S.append(dict(kind='page', len=L(1), build=p1, seed=21, reel=True, today=2))
     # 2 Ezekiel sees the wheels by the river
     S.append(dict(kind='scene', len=L(2), cap=('Ezekiel', 'wheels full of eyes, a throne above'), seed=5,
@@ -292,7 +293,7 @@ def render(idx, s, out, frames=None):
     bd = tex.border(W, H); pl, shd, box = tex.plate(W, H, 940, 200, 1520); cap = tex.caption_layer(W, H, box, *s['cap']) if s.get('cap') else None
     bgimg = base(s); page = None; sc = None; figim = None
     if s['kind'] == 'page':
-        page = Page(s['seed']); s['build'](page.P, s['len'])
+        page = Page(s['seed']); s['build'](page.P, s['len']) if not s.get('reel') else s['build'](page.P, s['len'], page.over)
     if s['kind'] == 'church':
         kit, props = Kit(), Props()
         from scene import auto_interior
@@ -310,7 +311,7 @@ def render(idx, s, out, frames=None):
         t = i / FPS; u = t / s['len']
         if page is not None:
             f = page.frame(t)
-            if s.get('reel'): f = reel_frame(f, t, s)
+            if s.get('reel'): f = reel_frame(f, t, s); f = page.frame(t, f, page.over.layers)
             for h_, b_, hold, x, y, hf, t0 in s.get('figs', []):
                 al = I.ease(min(1, max(0, (t - t0) / .8)))
                 if al > 0: f = paste(f, kitfig(h_, b_, hold, hf), x * W, y * H, al)
