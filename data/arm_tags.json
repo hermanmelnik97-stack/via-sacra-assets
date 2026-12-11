@@ -19,14 +19,10 @@
   "side": "R"
  },
  "arm2-bare-open-a": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-bare-open-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-long-down-a": {
   "side": "R",
@@ -48,14 +44,10 @@
   "side": "R"
  },
  "arm2-long-open-a": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-long-open-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-mail-down-a": {
   "side": "R"
@@ -76,18 +68,14 @@
   "side": "R"
  },
  "arm2-mail-open-a": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-mail-open-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-short-down-a": {
-  "side": "R",
-  "both": true
+  "both": true,
+  "side": "R"
  },
  "arm2-short-down-b": {
   "side": "R"
@@ -105,14 +93,10 @@
   "side": "R"
  },
  "arm2-short-open-a": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-short-open-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-tight-down-a": {
   "side": "R"
@@ -133,66 +117,83 @@
   "side": "R"
  },
  "arm2-tight-open-a": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-tight-open-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-wide-down-a": {
-  "side": "R",
-  "both": true
+  "both": true,
+  "side": "R"
  },
  "arm2-wide-down-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-wide-downfist-a": {
   "side": "R"
  },
  "arm2-wide-downfist-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-wide-downopen-a": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-wide-downopen-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-wide-fist-a": {
   "side": "R"
  },
  "arm2-wide-fist-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L",
+  "both": false
  },
  "arm2-wide-low-a": {
   "side": "R"
  },
  "arm2-wide-low-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-wide-open-a": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
  },
  "arm2-wide-open-b": {
-  "side": "R",
-  "both": true,
-  "was": "L"
+  "side": "L"
+ },
+ "arm2-bare-down-c": {
+  "side": "L"
+ },
+ "arm2-bare-fist-c": {
+  "side": "L"
+ },
+ "arm2-bare-low-c": {
+  "side": "L"
+ },
+ "arm2-bare-open-c": {
+  "side": "L"
+ },
+ "arm2-short-down-c": {
+  "side": "L"
+ },
+ "arm2-short-fist-c": {
+  "side": "L"
+ },
+ "arm2-short-low-c": {
+  "side": "L"
+ },
+ "arm2-short-open-c": {
+  "side": "L"
+ },
+ "arm2-wide-down-c": {
+  "side": "L"
+ },
+ "arm2-wide-fist-c": {
+  "side": "L"
+ },
+ "arm2-wide-low-c": {
+  "side": "L"
+ },
+ "arm2-wide-open-c": {
+  "side": "L"
  }
 }
