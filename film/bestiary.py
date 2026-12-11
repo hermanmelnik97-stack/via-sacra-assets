@@ -143,6 +143,77 @@ def kitfig(head, bodyn, hold, hfrac):
         _FIG[k] = cv2.resize(im, (int(im.shape[1] * fh / im.shape[0]), fh), interpolation=cv2.INTER_AREA)
     return _FIG[k]
 
+
+# ---------------------------------------------------------------- reel of the nine choirs: known ones in colour, the rest silhouettes with "?"
+NAMES9 = ['seraph', 'cherub', 'throne', 'dominion', 'virtue', 'power', 'principality', 'archangel', 'angel']
+CW, CH = 800, 340
+_CARDS = {}
+def card(k, known):
+    key = (k, known)
+    if key in _CARDS: return _CARDS[key]
+    from paper import treat
+    S2 = 2; im = Image.new('RGBA', (CW * S2, CH * S2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    X0, Y0, X1, Y1 = 0, 0, CW * S2 - 1, CH * S2 - 1; b = 30 * S2
+    d.rectangle((X0, Y0, X1, Y1), fill=BLUE + (255,)); d.rectangle((X0 + b, Y0 + b, X1 - b, Y1 - b), fill=(GOLDC if known else (92, 78, 66)) + (255,))
+    r = 9 * S2
+    for x in range(int(b * 1.5), int(X1 - b), int(b)):
+        for y in (b / 2, Y1 - b / 2): d.ellipse((x - r, y - r, x + r, y + r), outline=WHITE + (255,), width=3 * S2)
+    for y in range(int(b * 1.5), int(Y1 - b), int(b)):
+        for x in (b / 2, X1 - b / 2): d.ellipse((x - r, y - r, x + r, y + r), outline=WHITE + (255,), width=3 * S2)
+    for cx, cy in ((b / 2, b / 2), (X1 - b / 2, b / 2), (b / 2, Y1 - b / 2), (X1 - b / 2, Y1 - b / 2)): d.ellipse((cx - 12 * S2, cy - 12 * S2, cx + 12 * S2, cy + 12 * S2), fill=(190, 52, 34, 255))
+    for (a, c) in (((X0, Y0), (X1, Y0)), ((X1, Y0), (X1, Y1)), ((X1, Y1), (X0, Y1)), ((X0, Y1), (X0, Y0)), ((b, b), (X1 - b, b)), ((X1 - b, b), (X1 - b, Y1 - b)), ((X1 - b, Y1 - b), (b, Y1 - b)), ((b, Y1 - b), (b, b))):
+        pen_line(d, a, c, 4 * S2, I.INK + (255,), I.R, taper=.04)
+    num = f'{k + 1}.'
+    if known:
+        d.text((330 * S2, 120 * S2), num, font=I.F('uncial', 52), fill=I.RED + (255,), anchor='lm')
+        d.text((330 * S2, 200 * S2), CHOIRS[k], font=I.F('uncial', 70 if len(CHOIRS[k]) < 11 else 54), fill=I.INK + (255,), anchor='lm')
+    else:
+        d.text((330 * S2, 120 * S2), num, font=I.F('uncial', 52), fill=(214, 196, 160, 255), anchor='lm')
+        d.text((330 * S2, 200 * S2), '? ? ?', font=I.F('uncial', 70), fill=(214, 196, 160, 255), anchor='lm')
+    a = treat(np.array(im), 300 + k + 50 * known); a = cv2.resize(a, (CW, CH), interpolation=cv2.INTER_AREA).astype(np.float32)
+    # the figure: colour when known, an ink silhouette with a red question mark when not
+    sp = sprite('angels/' + NAMES9[k]); hh = CH - 90; ww = int(sp.shape[1] * hh / sp.shape[0])
+    if ww > 270: ww = 270; hh = int(sp.shape[0] * ww / sp.shape[1])
+    sp = cv2.resize(sp, (ww, hh), interpolation=cv2.INTER_AREA).astype(np.float32)
+    if not known:
+        al = sp[..., 3:4] / 255; sp = np.dstack([np.zeros_like(sp[..., :3]) + np.array([40, 30, 26], np.float32), sp[..., 3]])
+    x0, y0 = 45 + (270 - ww) // 2, (CH - hh) // 2; al = sp[..., 3:4] / 255
+    a[y0:y0 + hh, x0:x0 + ww, :3] = a[y0:y0 + hh, x0:x0 + ww, :3] * (1 - al) + sp[..., :3] * al
+    if not known:
+        q = Image.new('RGBA', (CW, CH), (0, 0, 0, 0)); ImageDraw.Draw(q).text((45 + 135, CH // 2 + 8), '?', font=tex.font('uncial', 150), fill=(196, 52, 36, 255), anchor='mm', stroke_width=4, stroke_fill=(240, 232, 214, 255))
+        q = np.array(q).astype(np.float32); qa = q[..., 3:4] / 255; a[..., :3] = a[..., :3] * (1 - qa) + q[..., :3] * qa
+    _CARDS[key] = a; return a
+
+def reel_frame(f, t, s):
+    """the drum: cards on a cylinder seen from the front; spins one turn and stops on today's choir, which then turns from silhouette to colour"""
+    today = s['today']; t0, t1 = .8, 4.2
+    u = np.clip((t - t0) / (t1 - t0), 0, 1); e = 1 - (1 - u) ** 3
+    pos = today - 9 + 9 * e                       # one full turn, ending on today
+    rev = np.clip((t - t1 - .2) / .9, 0, 1)
+    cx, cy, R, step = W / 2, 1040, 520, math.radians(34)
+    f0 = f.copy(); draw = []
+    for n in range(-5, 6):
+        k = int(round(pos)) + n; th = (k - pos) * step
+        if abs(th) > math.radians(82): continue
+        draw.append((math.cos(th), k, th))
+    for c, k, th in sorted(draw):
+        kk = k % 9; known = kk < today
+        img = card(kk, known)
+        if kk == today:
+            img = card(kk, False) * (1 - rev) + card(kk, True) * rev if rev > 0 else card(kk, False)
+        h = max(2, int(CH * c)); im = cv2.resize(img, (CW, h), interpolation=cv2.INTER_AREA)
+        im[..., :3] *= (.55 + .45 * c)
+        yc = cy + R * math.sin(th); x0, y0 = int(cx - CW / 2), int(yc - h / 2)
+        ya, yb = max(0, y0), min(H, y0 + h); al = im[ya - y0:yb - y0, :, 3:4] / 255 * min(1, c * 1.6)
+        f[ya:yb, x0:x0 + CW] = f[ya:yb, x0:x0 + CW] * (1 - al) + im[ya - y0:yb - y0, :, :3] * al
+    # cards fade into the page toward the top and bottom of the drum
+    ys = np.arange(H, dtype=np.float32); k = np.clip((np.abs(ys - cy) - (R - 330)) / 330, 0, 1) ** 1.3
+    f = f * (1 - k[:, None, None]) + f0 * k[:, None, None]
+    for sx in (-1, 1):   # red pointers at today's place
+        x = cx + sx * (CW / 2 + 26); pts = np.array([[x + sx * 22, cy - 22], [x + sx * 22, cy + 22], [x - sx * 4, cy]], np.int32)
+        cv2.fillPoly(f, [pts], (158, 40, 30), cv2.LINE_AA); cv2.polylines(f, [pts], True, (58, 38, 26), 2, cv2.LINE_AA)
+    return f
+
 # ---------------------------------------------------------------- episode: Thrones (third choir)
 DUR = json.load(open(os.path.join(PROJ, 'vo', 'dur.json')))
 def L(i): return LEAD + DUR[f'l{i}'] + TAIL
@@ -154,15 +225,11 @@ def shots():
     # 0 hook: the wheels of eyes, alone in a starry lapis sky
     S.append(dict(kind='sky', len=L(0) + .4, cap=('Thrones', 'the third choir of angels'), seed=3,
                   cr=[('angels/throne', .5, .40, .40, 0)], cam=lambda u: 1 + .10 * u))
-    # 1 the nine choirs, two done, today the third
+    # 1 the nine choirs on a drum: spins, stops on today's choir, which turns from silhouette to colour
     def p1(P, d):
         I.title_block(P, 'the nine choirs', 'Episode three', t0=.1)
-        for k, n in enumerate(CHOIRS):
-            y = 560 + k * 102; col = I.RED if k == 2 else (I.INK if k < 2 else (120, 100, 80))
-            sz = 74 if k == 2 else 56
-            P.layer(I.text(f'{k + 1}.  {n}', (300, y), I.F('uncial', sz), col, 'lm'), .6 + k * .18, .45)
-            if k < 2: P.layer(lambda dd, im, y=y: pen_path(dd, [(222 * I.SS, (y - 2) * I.SS), (238 * I.SS, (y + 16) * I.SS), (270 * I.SS, (y - 22) * I.SS)], 7 * I.SS, I.RED + (255,), I.R, taper=.2), 2.6 + k * .3, .4)
-    S.append(dict(kind='page', len=L(1), build=p1, seed=21))
+        P.layer(I.text('today', (W / 2, 1660), I.F('fell-i', 46), I.RED), 4.6, .5)
+    S.append(dict(kind='page', len=L(1), build=p1, seed=21, reel=True, today=2))
     # 2 Ezekiel sees the wheels by the river
     S.append(dict(kind='scene', len=L(2), cap=('Ezekiel', 'wheels full of eyes, a throne above'), seed=5,
                   fig=('m-old-01', 's8-01', .26), cr=[('angels/throne', .64, .30, .30, 1)], cam=lambda u: 1 + .08 * u))
@@ -243,6 +310,7 @@ def render(idx, s, out, frames=None):
         t = i / FPS; u = t / s['len']
         if page is not None:
             f = page.frame(t)
+            if s.get('reel'): f = reel_frame(f, t, s)
             for h_, b_, hold, x, y, hf, t0 in s.get('figs', []):
                 al = I.ease(min(1, max(0, (t - t0) / .8)))
                 if al > 0: f = paste(f, kitfig(h_, b_, hold, hf), x * W, y * H, al)
