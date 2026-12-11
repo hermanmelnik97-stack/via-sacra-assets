@@ -75,6 +75,74 @@ class Page:
             f[ya:yb, x:x + w] = bgp * (1 - aa) + img[sl, :, :3] * (bgp / 228.) * aa
         return f
 
+
+# ---------------------------------------------------------------- bestiary folio parts: framed miniature, initial with pen flourishing, body text
+SS = I.SS
+BLUE, GREEN, PINK, GOLDC, WHITE = (44, 66, 146), (52, 120, 92), (214, 160, 140), (204, 158, 66), (240, 232, 214)
+def miniature(P, x0, y0, x1, y1, ground='gold', t0=.3):
+    """bestiary frame: blue top/bottom and green sides with white-dot roundels, red quatrefoil corners, gold fillet, patterned ground"""
+    def gnd(d, im):
+        X0, Y0, X1, Y1 = [v * SS for v in (x0 + 46, y0 + 46, x1 - 46, y1 - 46)]
+        if ground == 'gold': d.rectangle((X0, Y0, X1, Y1), fill=GOLDC + (255,))
+        else:
+            d.rectangle((X0, Y0, X1, Y1), fill=PINK + (255,)); rng = np.random.default_rng(7)
+            for gy in range(int(Y0 + 40 * SS), int(Y1), 110 * SS):
+                for gx in range(int(X0 + 40 * SS) + (gy // (110 * SS)) % 2 * 55 * SS, int(X1), 110 * SS):     # gold trefoils and white sprigs
+                    for a in (0, 2.1, 4.2):
+                        d.ellipse((gx + 16 * SS * math.cos(a) - 12 * SS, gy + 16 * SS * math.sin(a) - 12 * SS, gx + 16 * SS * math.cos(a) + 12 * SS, gy + 16 * SS * math.sin(a) + 12 * SS), fill=GOLDC + (255,))
+                    pen_path(d, [(gx + 30 * SS, gy + 34 * SS), (gx + 44 * SS, gy + 60 * SS), (gx + 40 * SS, gy + 82 * SS)], 3 * SS, WHITE + (255,), I.R)
+    def frame(d, im):
+        X0, Y0, X1, Y1 = [v * SS for v in (x0, y0, x1, y1)]; b = 46 * SS
+        d.rectangle((X0, Y0, X1, Y0 + b), fill=BLUE + (255,)); d.rectangle((X0, Y1 - b, X1, Y1), fill=BLUE + (255,))
+        d.rectangle((X0, Y0 + b, X0 + b, Y1 - b), fill=GREEN + (255,)); d.rectangle((X1 - b, Y0 + b, X1, Y1 - b), fill=GREEN + (255,))
+        r = 13 * SS
+        for x in range(int(X0 + b * 1.5), int(X1 - b), int(b)):
+            for y in (Y0 + b / 2, Y1 - b / 2): d.ellipse((x - r, y - r, x + r, y + r), outline=WHITE + (255,), width=4 * SS); d.ellipse((x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS), fill=WHITE + (255,))
+        for y in range(int(Y0 + b * 1.5), int(Y1 - b), int(b)):
+            for x in (X0 + b / 2, X1 - b / 2): d.ellipse((x - r, y - r, x + r, y + r), outline=WHITE + (255,), width=4 * SS); d.ellipse((x - 4 * SS, y - 4 * SS, x + 4 * SS, y + 4 * SS), fill=WHITE + (255,))
+        for cx, cy in ((X0 + b / 2, Y0 + b / 2), (X1 - b / 2, Y0 + b / 2), (X0 + b / 2, Y1 - b / 2), (X1 - b / 2, Y1 - b / 2)):
+            d.rectangle((cx - b / 2, cy - b / 2, cx + b / 2, cy + b / 2), fill=WHITE + (255,))
+            for a in range(4):
+                q = a * math.pi / 2; d.ellipse((cx + 11 * SS * math.cos(q) - 10 * SS, cy + 11 * SS * math.sin(q) - 10 * SS, cx + 11 * SS * math.cos(q) + 10 * SS, cy + 11 * SS * math.sin(q) + 10 * SS), fill=(190, 52, 34, 255))
+        g = 8 * SS
+        d.rectangle((X0 + b, Y0 + b, X1 - b, Y0 + b + g), fill=GOLDC + (255,)); d.rectangle((X0 + b, Y1 - b - g, X1 - b, Y1 - b), fill=GOLDC + (255,))
+        d.rectangle((X0 + b, Y0 + b, X0 + b + g, Y1 - b), fill=GOLDC + (255,)); d.rectangle((X1 - b - g, Y0 + b, X1 - b, Y1 - b), fill=GOLDC + (255,))
+        for (a, c) in (((X0, Y0), (X1, Y0)), ((X1, Y0), (X1, Y1)), ((X1, Y1), (X0, Y1)), ((X0, Y1), (X0, Y0)),
+                       ((X0 + b, Y0 + b), (X1 - b, Y0 + b)), ((X1 - b, Y0 + b), (X1 - b, Y1 - b)), ((X1 - b, Y1 - b), (X0 + b, Y1 - b)), ((X0 + b, Y1 - b), (X0 + b, Y0 + b))):
+            pen_line(d, a, c, 4 * SS, I.INK + (255,), I.R, taper=.05)
+    P.layer(gnd, t0, .6, 'fade'); P.layer(frame, t0 + .2, 1.0, 'down')
+
+def flourish(P, x, y0, y1, t0):
+    """pen flourishing down the margin from the initial: a stem with alternating red and blue curls"""
+    def f(d, im):
+        pen_line(d, (x * SS, y0 * SS), (x * SS + 2, y1 * SS), 3 * SS, I.RED + (255,), I.R, taper=.05)
+        for k, y in enumerate(range(int(y0) + 30, int(y1) - 10, 46)):
+            col = (I.RED if k % 2 else BLUE) + (255,); sgn = -1 if k % 2 else 1
+            pts = [(x + sgn * (8 + 22 * math.sin(a)) , y + 18 * (1 - math.cos(a)) - 8) for a in np.linspace(0, 3.6, 14)]
+            pen_path(d, [(px * SS, py * SS) for px, py in pts], 3 * SS, col, I.R, taper=.3)
+            d.ellipse(((pts[-1][0] - 4) * SS, (pts[-1][1] - 4) * SS, (pts[-1][0] + 4) * SS, (pts[-1][1] + 4) * SS), fill=col)
+        pen_path(d, [((x + 50 * math.sin(a)) * SS, (y1 + 28 * (1 - math.cos(a))) * SS) for a in np.linspace(0, 4, 18)], 3 * SS, BLUE + (255,), I.R, taper=.2)
+    P.layer(f, t0, 1.2, 'down')
+
+def body(P, lines, x, y, t0, letter=None, size=46, lead=70, red=()):
+    """rubricated text block: a two-line initial in red with blue pen filigree, flourishing down the margin"""
+    if letter:
+        def ini(d, im):
+            d.text(((x - 6) * SS, (y + 52) * SS), letter, font=I.F('uncial', 150), fill=I.RED + (255,), anchor='lm')
+            for k in range(5): pen_path(d, [((x - 20 + 8 * k) * SS, (y - 30 + 34 * k) * SS), ((x - 34 + 8 * k) * SS, (y - 14 + 34 * k) * SS)], 2.6 * SS, BLUE + (255,), I.R)
+        P.layer(ini, t0, .5, 'fade'); flourish(P, x - 44, y + 120, y + lead * max(3, len(lines)) + 40, t0 + .3)
+    for k, s in enumerate(lines):
+        xx = x + (120 if letter and k < 2 else 0)
+        P.layer(I.text(s, (xx, y + k * lead), I.F('fell', size), I.RED if k in red else I.INK, 'lm'), t0 + .4 + k * .45, .6)
+
+_FIG = {}
+def kitfig(head, bodyn, hold, hfrac):
+    k = (head, bodyn, tuple(sorted(hold.items())), hfrac)
+    if k not in _FIG:
+        im = np.array(Kit().render(head, bodyn, hold=hold, seed=3, scale=2, allow_invalid=True)); fh = int(H * hfrac)
+        _FIG[k] = cv2.resize(im, (int(im.shape[1] * fh / im.shape[0]), fh), interpolation=cv2.INTER_AREA)
+    return _FIG[k]
+
 # ---------------------------------------------------------------- episode: Thrones (third choir)
 DUR = json.load(open(os.path.join(PROJ, 'vo', 'dur.json')))
 def L(i): return LEAD + DUR[f'l{i}'] + TAIL
@@ -106,40 +174,34 @@ def shots():
         P.layer(I.text('the wheels become', (W / 2, 1360), I.F('fell-i', 50)), 1.4, .6)
         P.layer(I.text('the Thrones', (W / 2, 1450), I.F('uncial', 80), I.RED), 1.9, .6)
     S.append(dict(kind='page', len=L(3), build=p3, seed=25, cr=[('angels/throne', .5, .465, .30, 0)], fade=.9))
-    # 4 Saint Paul, Colossians 1:16 (KJV)
+    # 4 Saint Paul, Colossians 1:16 (KJV): Paul with sword and book in a framed miniature, the verse below
     def p4(P, d):
-        I.title_block(P, 'Colossians 1:16', 'Saint Paul', t0=.1)
-        lines = ['For by him were all things created,', 'that are in heaven, and that are in earth,', 'visible and invisible,',
-                 'whether they be thrones,', 'or dominions, or principalities, or powers.']
-        for k, s in enumerate(lines):
-            P.layer(I.text(s, (W / 2, 640 + k * 96), I.F('fell-i', 50), I.RED if k == 3 else I.INK), .7 + k * .55, .7)
-    S.append(dict(kind='page', len=L(4), build=p4, seed=22))
-    # 5 the three triads, Thrones close the first
+        P.layer(I.text('Colossians 1:16', (W / 2, 210), I.F('fell-i', 46), I.RED), .05, .5)
+        miniature(P, 150, 260, 930, 1110, 'pink', .15)
+        body(P, ['or by him were all things created,', 'visible and invisible,', 'whether they be thrones,', 'or dominions, or principalities,', 'or powers.'],
+             230, 1230, 1.2, letter='F', size=44, lead=78, red=(2,))
+    S.append(dict(kind='page', len=L(4), build=p4, seed=22, figs=[('m-old-05', 's8-01', {'F': 'liturgy-passion/sword', 'B': 'household/book-closed'}, .42, .355, .36, .7)],
+                  cr=[('angels/throne', .76, .235, .10, 1, 1.4)]))
+    # 5 the three triads: the nine choirs as a miniature, the first triad in red below
     def p5(P, d):
-        I.title_block(P, 'the hierarchy', 'Three triads', t0=.1)
-        for k in range(3):
-            y = 600 + k * 330
-            P.layer(I.text(['First', 'Second', 'Third'][k] + ' triad', (W / 2, y), I.F('fell-i', 46), I.RED), .6 + k * .9, .5)
-            for j in range(3):
-                n = CHOIRS[k * 3 + j]; x = W / 2 + (j - 1) * 290; hi = (k == 0 and j == 2)
-                P.layer(I.text(n, (x, y + 110), I.F('uncial', 44 if len(n) < 10 else 34), I.RED if hi else I.INK), .9 + k * .9 + j * .15, .4)
-                if hi: P.layer(I.rule(x - 100, x + 100, y + 160), 1.6, .4)
-        P.layer(I.text('nearest to God', (W / 2, 520), I.F('fell-i', 40)), 3.6, .6)
-    S.append(dict(kind='page', len=L(5), build=p5, seed=23))
+        P.layer(I.text('the hierarchy', (W / 2, 210), I.F('fell-i', 46), I.RED), .05, .5)
+        miniature(P, 120, 260, 960, 1260, 'gold', .15)
+        for k in range(3): P.layer(I.text(['first', 'second', 'third'][k] + ' triad', (W / 2, 330 + k * 316), I.F('fell-i', 32), I.INK), 1.0 + k * .7, .4)
+        body(P, ['hree triads of three choirs.', 'The first stands nearest to God:', 'Seraphim, Cherubim, Thrones.'], 230, 1380, 2.6, letter='T', size=46, lead=80, red=(2,))
+    names = ['seraph', 'cherub', 'throne', 'dominion', 'virtue', 'power', 'principality', 'archangel', 'angel']
+    S.append(dict(kind='page', len=L(5), build=p5, seed=23,
+                  cr=[('angels/' + n, .5 + (k % 3 - 1) * .245, (480 + (k // 3) * 316) / H, .125 if n != 'throne' else .14, k, 1.0 + (k // 3) * .7 + (k % 3) * .12) for k, n in enumerate(names)]))
     # 6 judgments carried out, order passed on to the choirs below
     S.append(dict(kind='sky', len=L(6), cap=("God's judgments", 'and his order, passed on'), seed=7,
                   cr=[('angels/throne', .5, .25, .30, 0), ('angels/dominion', .22, .57, .30, 1), ('angels/power', .78, .57, .30, 2)],
                   cam=lambda u: 1 + .06 * u))
-    # 7 toward God; the nations belong to another choir
+    # 7 toward God: the Thrones in glory; a Principality in the margin stands for the choir of nations
     def p7(P, d):
-        I.title_block(P, 'their service', 'Turned toward God', t0=.1)
-        P.layer(I.text('Thrones', (W / 2, 640), I.F('uncial', 96), I.RED), .6, .7)
-        P.layer(I.text('stand before God', (W / 2, 740), I.F('fell-i', 50)), 1.2, .6)
-        P.layer(I.rule(330, W - 330, 860, I.INK, 3), 2.0, .5)
-        P.layer(I.text('nations and kingdoms', (W / 2, 990), I.F('fell-i', 50)), 2.6, .6)
-        P.layer(I.text('another choir', (W / 2, 1090), I.F('uncial', 70)), 3.2, .6)
-        P.layer(I.text('later in the series', (W / 2, 1180), I.F('fell-i', 40), I.RED), 3.8, .6)
-    S.append(dict(kind='page', len=L(7), build=p7, seed=24))
+        P.layer(I.text('their service', (W / 2, 210), I.F('fell-i', 46), I.RED), .05, .5)
+        miniature(P, 150, 260, 930, 1010, 'gold', .15)
+        body(P, ['heir service is turned', 'toward God.', 'Nations and kingdoms belong', 'to another choir,', 'later in the series.'], 230, 1130, 1.3, letter='T', size=44, lead=78, red=(3,))
+    S.append(dict(kind='page', len=L(7), build=p7, seed=24,
+                  cr=[('angels/throne', .5, .33, .30, 0, .6), ('angels/principality', .84, .70, .15, 2, 3.4)]))
     # 8 tomorrow: the Dominions
     S.append(dict(kind='sky', len=L(8) + 1.4, cap=('Tomorrow: Dominions', 'follow for the whole hierarchy'), seed=11,
                   cr=[('angels/dominion', .5, .40, .46, 0)], cam=lambda u: 1.08 - .08 * u))
@@ -181,9 +243,13 @@ def render(idx, s, out, frames=None):
         t = i / FPS; u = t / s['len']
         if page is not None:
             f = page.frame(t)
-            for name, x, y, hf, sd in s.get('cr', []):    # miniature painted onto the page
-                a = creature_layer(name, t, hf, sd); al = I.ease(min(1, max(0, (t - s.get('fade', 0)) / .8)))
-                f = paste(f, a, x * W, y * H, al)
+            for h_, b_, hold, x, y, hf, t0 in s.get('figs', []):
+                al = I.ease(min(1, max(0, (t - t0) / .8)))
+                if al > 0: f = paste(f, kitfig(h_, b_, hold, hf), x * W, y * H, al)
+            for c in s.get('cr', []):    # miniatures painted onto the page
+                name, x, y, hf, sd = c[:5]; t0 = c[5] if len(c) > 5 else s.get('fade', 0)
+                al = I.ease(min(1, max(0, (t - t0) / .8)))
+                if al > 0: f = paste(f, creature_layer(name, t, hf, sd), x * W, y * H + 6 * math.sin(t * 1.1 + sd), al)
         else:
             f = (sc.frame(t, {'x': 0, 'y': 0, 'zoom': 1}) if sc else bgimg).astype(np.float32).copy()
             if figim is not None:
