@@ -1,7 +1,9 @@
 """Via Sacra info style: one long vellum scroll, the camera slides down it; elements are written on with a pen wipe.
 python3 info.py video | python3 info.py stills"""
 import sys, math, subprocess, numpy as np, cv2
-sys.path.insert(0, '/home/claude/film')
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+OUT = os.environ.get('OUT', '.')
 import tex
 from paper import vellum, treat, pen_line, pen_circle, pen_path
 R = np.random.default_rng(3)
@@ -204,9 +206,9 @@ if __name__ == '__main__':
             ims.append(Image.fromarray(frame(starts[i] + HOLD[i] - .05, bg, ps, starts, bd)).resize((360, 640)))
         ims.append(Image.fromarray(frame(starts[2] + HOLD[2] + PAN * .5, bg, ps, starts, bd)).resize((360, 640)))
         sh = Image.new('RGB', (360 * 7, 640)); [sh.paste(im, (k * 360, 0)) for k, im in enumerate(ims)]
-        sh.save('/home/claude/film/info/sheet.jpg', quality=88); sys.exit()
+        sh.save(os.path.join(OUT, 'sheet.jpg'), quality=88); sys.exit()
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '/home/claude/film/info/info_style.mp4'], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', os.path.join(OUT, 'info.mp4')], stdin=subprocess.PIPE)
     for k in range(int((tot + .5) * FPS)):
         p.stdin.write(frame(k / FPS, bg, ps, starts, bd).tobytes())
     p.stdin.close(); p.wait(); print('ok', tot)
