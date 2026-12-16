@@ -142,7 +142,7 @@ class Kit:
 
     # ------------------------------------------------------------------ learned arm placement
     # Herman's corrections 2026-12-16: the wide sleeve with a fist hangs further out and higher than other hanging arms
-    ARM_PLACE = {'arm2-wide-downfist-a': dict(x=-1.30, y=-0.086)}
+    ARM_PLACE = {'arm2-wide-downfist-a': dict(x=-1.31, y=-0.04)}
 
     def arm_default(self, slot, raised, body, arm_id=None):
         rows = [f for f in self.arm_fits if f['slot'] == slot and is_raised(f['id']) == raised]
