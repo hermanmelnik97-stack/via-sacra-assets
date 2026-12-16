@@ -141,10 +141,16 @@ class Kit:
         return dict(dx=round(h['dx'] + ddx, 3), dy=round(h['dy'] + ddy, 3), scale=round(h['scale'] * ks, 2), rot=round(h['rot'], 1), over=over)
 
     # ------------------------------------------------------------------ learned arm placement
-    def arm_default(self, slot, raised, body):
+    # Herman's corrections 2026-12-16: the wide sleeve with a fist hangs further out and higher than other hanging arms
+    ARM_PLACE = {'arm2-wide-downfist-a': dict(x=-1.30, y=-0.086)}
+
+    def arm_default(self, slot, raised, body, arm_id=None):
         rows = [f for f in self.arm_fits if f['slot'] == slot and is_raised(f['id']) == raised]
+        same = [f for f in rows if f['id'] == arm_id]; same_mine = [f for f in same if f['body'] == body]
         mine = [f for f in rows if f['body'] == body]
-        use = mine if mine else (rows if len(rows) >= 3 else None)
+        if not same_mine and arm_id in self.ARM_PLACE:
+            base = self.arm_default(slot, raised, body); base.update(self.ARM_PLACE[arm_id]); return base
+        use = same_mine or (same if len(same) >= 2 else None) or mine or (rows if len(rows) >= 3 else None)
         fb = ARM_FALLBACK[slot][raised]
         if not use:
             return dict(fb)
@@ -159,7 +165,7 @@ class Kit:
             raise ValueError(f'{arm_id} is a {nat} arm and is not tagged "both": it may not be mirrored onto the {want} side')
         raised = is_raised(arm_id)
         rot = (-LEAN if flip else LEAN) if (is_down(arm_id) and nat == 'R') else 0
-        return dict(id=arm_id, flip=flip, rot=rot, raised=raised, **self.arm_default(slot, raised, body))
+        return dict(id=arm_id, flip=flip, rot=rot, raised=raised, **self.arm_default(slot, raised, body, arm_id))
 
     def random_arms(self, body, rng):
         ids = list(self.arms)
@@ -281,6 +287,17 @@ class Kit:
         cat = key.split('/')[0]; c = [q for f in self.wfits for q in (f.get('props') or []) if q['id'].split('/')[0] == cat]
         return dict(s=round(med([q['s'] for q in c]), 3)) if len(c) >= 3 else None
 
+    POLE = re.compile(r'(staff|crozier|crook|sceptre|banner|flag|spear|lance|processional|patriarchal-cross|trident|scythe)')
+    TOOL = re.compile(r'(hammer|axe|pickaxe|sickle|mace|sword|saw|knife|club|sling|arrows)')
+
+    def prop_class(self, key):
+        m = self._props().get(key, {})
+        if self.POLE.search(key) or m.get('role') == 'pole': return 'pole'
+        if 'shield' in key: return 'shield'
+        if self.TOOL.search(key) or m.get('role') == 'blade': return 'tool'
+        if re.search(r'(bucket|basket|sack|cauldron)', key): return 'load'
+        return 'show'
+
     def auto_props(self, head, body, hold, arms=None):
         """hold {'F'|'B': prop key} -> props placed by the Workshop's own rules (mkProp):
         exact save of this pair > usual place of this prop > category size; books to the left hand and >= 1.4; long thin things <= 0.62."""
@@ -300,10 +317,16 @@ class Kit:
                 q.update(at=at, x=round(med([x['x'] for x in T]), 3), y=round(med([x['y'] for x in T]), 3), s=round(med([x['s'] for x in T]), 3),
                          rot=round(med([x['rot'] for x in T]), 1), front=sum(x['front'] for x in T) * 2 >= len(T))
             elif d and d.get('s') and not d.get('at'): q['s'] = d['s']
+            cls = self.prop_class(key)
+            if not S:     # no saves of this prop: the class rule from Herman's corrections (2026-12-16)
+                if cls == 'pole': q.update(at='F', s=.4, front=False)
+                elif cls in ('tool', 'load'): q.update(at='F', front=False)
+                elif cls == 'shield': q.update(s=max(q['s'], 1.3), front=True)
+                elif cls == 'show': q.update(at='B', s=max(q['s'], 1.35), front=True)
             book = bool(re.search(r'(^|/)(book|gospel-book|illuminated-book|[a-z-]*-book)(-|$)', key)) and 'bookshelf' not in key
             elong = max(im.size) / max(1, min(im.size)) >= 2.6 or (m.get('role') == 'pole' and (m.get('fh') or 0) >= .8)
             if book: q['at'] = 'B'; q['s'] = max(q['s'], 1.4)
-            elif elong: q['s'] = min(q['s'], .62)
+            elif elong or cls == 'pole': q['s'] = min(q['s'], .45 if cls == 'pole' else .62)
             if not has.get(q['at']): q['at'] = 'B' if q['at'] == 'F' else 'F'
             out.append(dict(id=key, **q))
         return out

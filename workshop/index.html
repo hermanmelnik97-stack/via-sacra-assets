@@ -197,9 +197,9 @@ function view(b) {
 
 // Предметы. Размер = fh × рост фигуры (6.8 H) × s. Точка хвата (grip) предмета лежит в кисти руки (F — правая, B — левая)
 // или, для стоящих предметов, на земле: x в H от ворота, y в H от низа тела. Смещения x, y всегда в единицах H.
-function handsOf(b) {
+function handsOf(b, A1 = arm, A2 = back) {
   const H = b.H, out = {};
-  for (const [slot, A] of [['F', arm], ['B', back]]) {
+  for (const [slot, A] of [['F', A1], ['B', A2]]) {
     const m = A && ARMS[A.id];
     if (m && m.hand) { const k = 2.9 * H / m.ref * (A.s || 1); let lx = k * (m.hand[0] - .28 * m.w); const ly = k * m.hand[1]; if (A.flip) lx = -lx; const r = (A.rot || 0) * Math.PI / 180;
       out[slot] = { x: b.neck[0] + A.x * H + lx * Math.cos(r) - ly * Math.sin(r), y: b.neck[1] + A.y * H + lx * Math.sin(r) + ly * Math.cos(r) }; }
@@ -214,13 +214,34 @@ const PCAT = { hell: 'Ад', 'nature-plagues': 'Стихии и казни', hea
 const pname = id => id.split('/')[1].replace(/-/g, ' ');
 // как ставили этот предмет раньше: по нему самому, иначе размер по его категории
 function propDef(id) {
-  const rows = all().flatMap(f => (f.props || []).filter(q => q.id === id));
+  // предмет меряется от той кисти, у которой он стоит на самом деле (часто он приписан к правой, а стоит у поднятой левой)
+  const rows = [];
+  for (const f of all()) for (const q of (f.props || [])) {
+    if (q.id !== id) continue; const b = BODY[f.body];
+    if (q.at === 'free' || !b) { rows.push({ ...q }); continue; }
+    const h = handsOf(b, f.arm, f.back), a = { x: h[q.at].x + q.x * b.H, y: h[q.at].y + q.y * b.H };
+    const at = ['F', 'B'].filter(k => h[k]).sort((u, v) => Math.hypot(h[u].x - a.x, h[u].y - a.y) - Math.hypot(h[v].x - a.x, h[v].y - a.y))[0];
+    rows.push({ ...q, at, x: (a.x - h[at].x) / b.H, y: (a.y - h[at].y) / b.H });
+  }
   if (rows.length) {
     const at = ['F', 'B', 'free'].map(a => [a, rows.filter(q => q.at === a).length]).sort((x, y) => y[1] - x[1])[0][0], R = rows.filter(q => q.at === at), m = k => +med(R.map(q => q[k] ?? 0)).toFixed(3);
-    return { at, x: m('x'), y: m('y'), s: m('s'), rot: m('rot'), front: R.filter(q => q.front).length * 2 >= R.length, flip: R.filter(q => q.flip).length * 2 > R.length };
+    return { at, x: m('x'), y: m('y'), s: m('s'), rot: m('rot'), front: R.filter(q => q.front).length * 2 >= R.length, flip: R.filter(q => q.flip).length * 2 > R.length, n: R.length };
   }
   const cat = (PI[id] || {}).cat, c = all().flatMap(f => (f.props || []).filter(q => (PI[q.id] || {}).cat === cat));
   return c.length >= 3 ? { s: +med(c.map(q => q.s)).toFixed(3) } : null;
+}
+// классы предметов по правкам 16.12: длинные древки мельче (~0.4) и за кистью; орудия и оружие в правой, за кистью;
+// то, что показывают (пальма, скрижали, распятие, череп, чаша, свиток, книга…), в поднятой левой, поверх, крупнее (~1.4); щиты крупнее
+const POLE = /(staff|crozier|crook|sceptre|banner|flag|spear|lance|processional|patriarchal-cross|trident|scythe)/;
+const TOOL = /(hammer|axe|pickaxe|sickle|mace|sword|saw|knife|club|sling|arrows)/;
+const SHIELD = /shield/;
+function propClass(id, im) {
+  const m = PM[id] || {}; if (!holdable(id)) return null;
+  if (POLE.test(id) || m.role === 'pole') return 'pole';
+  if (SHIELD.test(id)) return 'shield';
+  if (TOOL.test(id) || m.role === 'blade') return 'tool';
+  if (/(bucket|basket|sack|cauldron)/.test(id)) return 'load';
+  return 'show';
 }
 function mkProp(id, im, at) {
   const m = PM[id] || {}, b = BODY[bodyName], H = b.H, hold = holdable(id), d = propDef(id);
@@ -229,12 +250,21 @@ function mkProp(id, im, at) {
   else if (m.role === 'wings') q = { at: 'free', x: 0, y: +((b.neck[1] + .9 * H - b.h) / H).toFixed(3), s: 1, rot: 0, front: false, flip: false };
   else if (m.role === 'halo') q = { at: 'free', x: +fit.dx.toFixed(3), y: +((b.neck[1] + .3 * H + fit.dy * H - 1.45 * H * fit.scale * .95 - b.h) / H).toFixed(3), s: 1, rot: 0, front: false, flip: false };
   else { const wH = ((m.fh || .3) * 6.8 * im.width / im.height) / 2; q = { at: 'free', x: +(1.2 + wH).toFixed(2), y: 0, s: 1, rot: 0, front: false, flip: false }; }
-  if (d && (d.at === 'free') === !hold && (!at || d.at === at)) Object.assign(q, d); else if (d && d.s && !d.at) q.s = d.s;
-  // по правкам: книги идут в левую руку (B) и крупнее, длинные и продолговатые предметы мельче
+  const cls = propClass(id, im);
+  if (d && d.at && (d.at === 'free') === !hold) { const { n, ...dd } = d; Object.assign(q, dd); }
+  else if (d && d.s && !d.at) q.s = d.s;
+  if (hold && !(d && d.at)) {          // нет своих сохранений: правило класса
+    if (cls === 'pole') Object.assign(q, { at: 'F', s: .4, front: false });
+    else if (cls === 'tool') Object.assign(q, { at: 'F', front: false });
+    else if (cls === 'shield') Object.assign(q, { s: Math.max(q.s, 1.3), front: true });
+    else if (cls === 'load') Object.assign(q, { at: 'F', front: false });
+    else if (cls === 'show') Object.assign(q, { at: 'B', s: Math.max(q.s, 1.35), front: true });
+  }
+  if (at && hold) q.at = at;
   const isBook = /(^|\/)(book|gospel-book|illuminated-book|[a-z-]*-book)(-|$)/.test(id) && !/bookshelf/.test(id);
   const elong = Math.max(im.width, im.height) / Math.max(1, Math.min(im.width, im.height)) >= 2.6;
   if (hold && isBook) { if (!at) q.at = 'B'; q.s = Math.max(q.s, 1.4); }
-  else if (hold && elong) q.s = Math.min(q.s, 0.62);
+  else if (hold && (elong || cls === 'pole')) q.s = Math.min(q.s, cls === 'pole' ? .45 : .62);
   if (q.at !== 'free' && !(q.at === 'F' ? arm : back) && hold) q.at = q.at === 'F' ? 'B' : 'F';
   return { id, ...q };
 }
@@ -250,7 +280,7 @@ async function dropProps() {
   const role = bt(bodyName).role, want = new Set([role, role === 'holy' ? 'saint' : role === 'clergy' || role === 'monk' ? 'holy' : role]);
   const ids = Object.keys(PM), hand = ids.filter(holdable), match = hand.filter(i => (PM[i].tags || []).some(t => want.has(t)));
   const first = pick1(match.length ? match : hand), isBk = /book/.test(first) && !/bookshelf/.test(first);
-  const pickList = [[first, isBk ? 'B' : Math.random() < .7 ? 'F' : 'B']];
+  const pickList = [[first, undefined]];
   const out = [];
   for (const [id, at] of pickList) { const im = await propImg(id); if (!im) continue; const q = mkProp(id, im, at === 'free' ? undefined : at); if (q.at === 'free' && !holdable(id) && Math.random() < .5 && (PM[id] || {}).role !== 'halo') q.x = -q.x; out.push(q); }
   props = out; selP = -1; if (String(sel)[0] === 'P') sel = 'H';
@@ -425,10 +455,12 @@ function auto() {
 const ARM_FALLBACK = { F: { h: { x: -0.88, y: 0.06, s: 1.12, front: true }, r: { x: -0.80, y: 0.15, s: 1.12, front: true } },
                        B: { h: { x: 0.80, y: 0.07, s: 1, front: true }, r: { x: 1.06, y: 0.15, s: 1, front: false } } };
 const isRaised = id => /-(open|fist|low)-/.test(id || '');
-function armDef(slot, raised, body) {
+function armDef(slot, raised, body, id) {
   const key = slot === 'F' ? 'arm' : 'back', fb = ARM_FALLBACK[slot][raised ? 'r' : 'h'];
   const rows = all().filter(f => f[key] && /^arm2-/.test(f[key].id || '') && 'flip' in f[key] && isRaised(f[key].id) === raised);
-  const mine = rows.filter(f => f.body === body), use = mine.length ? mine : rows.length >= 3 ? rows : null;
+  // правки: у каждой руки своё привычное место (широкий рукав с кулаком — дальше и выше), поэтому сначала та же рука
+  const same = id ? rows.filter(f => f[key].id === id) : [], sameMine = same.filter(f => f.body === body);
+  const mine = rows.filter(f => f.body === body), use = sameMine.length ? sameMine : same.length >= 2 ? same : mine.length ? mine : rows.length >= 3 ? rows : null;
   if (!use) return { ...fb };
   const m = k => +med(use.map(f => f[key][k])).toFixed(3);
   return { x: m('x'), y: m('y'), s: m('s'), front: use.filter(f => f[key].front).length * 2 >= use.length };
@@ -439,7 +471,7 @@ const rnd = a => a[Math.floor(Math.random() * a.length)];
 const sleeveOf = id => (id.match(/^arm2-(\w+?)-/) || [])[1];
 function mkArm(slot, id, body) {
   const side = slot === 'F' ? 'R' : 'L', nat = sideOf(id), flip = nat !== side, raised = isRaised(id), down = /-(down|downfist|downopen)-/.test(id);
-  return { ...(slot === 'F' ? ARM0 : BACK0), ...armDef(slot, raised, body), id, flip, rot: down && nat === 'R' ? (flip ? -14 : 14) : 0, raised, tint: 'auto' };
+  return { ...(slot === 'F' ? ARM0 : BACK0), ...armDef(slot, raised, body, id), id, flip, rot: down && nat === 'R' ? (flip ? -14 : 14) : 0, raised, tint: 'auto' };
 }
 function randArms(body) {
   const ids = Object.keys(ARMS), pool = (sv, side) => ids.filter(i => sleeveOf(i) === sv && (sideOf(i) === side || bothOf(i)));
@@ -593,9 +625,16 @@ function openMenu(btn, x, y) {
   const t = e.touches[0]; openMenu(b, t.clientX, t.clientY); }, { passive: false }));
 $('allh').onclick = () => { showAll = !showAll; $('allh').setAttribute('aria-pressed', showAll); sync(); };
 
+function rehome() {   // предмет приписывается к ближней кисти, координаты пересчитываются (на экране ничего не двигается)
+  const b = BODY[bodyName]; if (!b) return; const h = handsOf(b);
+  for (const q of props) { if (q.at === 'free' || !h[q.at]) continue; const a = { x: h[q.at].x + q.x * b.H, y: h[q.at].y + q.y * b.H };
+    const to = ['F', 'B'].filter(k => h[k] && (k === 'F' ? arm : back)).sort((u, v) => Math.hypot(h[u].x - a.x, h[u].y - a.y) - Math.hypot(h[v].x - a.x, h[v].y - a.y))[0];
+    if (to && to !== q.at) { q.at = to; q.x = +((a.x - h[to].x) / b.H).toFixed(3); q.y = +((a.y - h[to].y) / b.H).toFixed(3); } }
+}
 async function doSave() {
+  const changed = diffOf(before); rehome();
   if (!db) { say('Сохранение недоступно: открой страницу в Claude, войдя в аккаунт.'); return false; }
-  const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, back: back ? { ...back } : null, props: props.map(q => ({ ...q })), before, changed: diffOf(before), at: Date.now() };
+  const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, back: back ? { ...back } : null, props: props.map(q => ({ ...q })), before, changed, at: Date.now() };
   try { await db.doc('fits/' + key()).set(rec); fits[key()] = rec; marks(); before = snap('save'); say('Сохранено: ' + headName + ' на ' + bodyName + (rec.changed.length ? '. Изменено: ' + rec.changed.join(', ') : '. Без изменений')); return true; }
   catch (e) { say('Не сохранилось: ' + (e.message || e)); return false; }
 }
@@ -618,7 +657,7 @@ $('arms').onclick = e => { const b = e.target.closest('button'); if (!b) return;
   const base = slot === 'F' ? ARM0 : BACK0, cur = slot === 'F' ? arm : back;
   // привычные положения из сохранённых посадок: правую крупнее, поднятую левую назад и дальше от тела
   const raised = /-(open|fist|low)-/.test(n);
-  const dflt = armDef(slot, raised, bodyName);
+  const dflt = armDef(slot, raised, bodyName, n);
   const v = { ...(cur || base), id: n, flip, rot, ...((!cur || cur.raised !== raised) ? dflt : {}), raised };
   if (slot === 'F') arm = v; else back = v;
   target = sel = slot;
