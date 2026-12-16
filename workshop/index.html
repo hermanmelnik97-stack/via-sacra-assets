@@ -279,7 +279,7 @@ function syncProp() {
   ['pat', 'pflip', 'pfr', 'pdel'].forEach(id => { $(id).disabled = !q; });
   $('pclear').disabled = !props.length;
 }
-let cur = null;
+let cur = null, lastHands = null;
 async function draw() {
   const b = BODY[bodyName], [bi, hi] = await Promise.all([img('bodies/' + bodyName + '.webp'), img('heads/' + headName + '.webp')]);
   if (!bi || !hi) return;
@@ -302,6 +302,13 @@ async function draw() {
   };
   const drawArm = await mk(arm, false), drawBack = await mk(back, true);
   const hands = handsOf(b); cur.hands = hands;
+  // предметы не привязаны к руке: если кисть сдвинулась (рука перемещена, повёрнута, заменена), предмет остаётся на месте
+  if (lastHands && lastHands.k === key()) for (const q of props) {
+    const o = lastHands.h[q.at], n = hands[q.at];
+    if (q.at === 'free' || !o || !n || (o.x === n.x && o.y === n.y)) continue;
+    q.x = +(q.x + (o.x - n.x) / b.H).toFixed(3); q.y = +(q.y + (o.y - n.y) / b.H).toFixed(3);
+  }
+  lastHands = { k: key(), h: hands };
   const pim = await Promise.all(props.map(q => propImg(q.id)));
   const layer = q => q.front ? 2 : q.at !== 'free' ? 1 : 0;   // 0 за фигурой, 1 поверх тела под кистью, 2 поверх всего
   const dp = L => props.forEach((q, i) => { const im = pim[i]; if (!im || layer(q) !== L) return;
