@@ -279,7 +279,7 @@ function syncProp() {
   ['pat', 'pflip', 'pfr', 'pdel'].forEach(id => { $(id).disabled = !q; });
   $('pclear').disabled = !props.length;
 }
-let cur = null, lastHands = null;
+let cur = null, lastHands = null, autoArms = null;
 async function draw() {
   const b = BODY[bodyName], [bi, hi] = await Promise.all([img('bodies/' + bodyName + '.webp'), img('heads/' + headName + '.webp')]);
   if (!bi || !hi) return;
@@ -441,6 +441,7 @@ function load() {
   if (f && 'arm' in f) { arm = f.arm ? { ...ARM0, ...f.arm } : null; back = f.back === undefined ? { ...BACK0 } : f.back ? { ...BACK0, ...f.back } : null;
     if (arm && back && arm.id === back.id && ARMS[arm.id]) { const r = randArms(bodyName); back = r.back.id === arm.id ? back : r.back; dup = true; } }
   else { const r = randArms(bodyName); arm = r.arm; back = r.back; }
+  autoArms = f && 'arm' in f ? (f.auto || null) : { arm: arm ? { ...arm } : null, back: back ? { ...back } : null };   // what the auto-pick proposed, kept with the save
   if (f && Array.isArray(f.props)) props = f.props.map(p => ({ ...p })); else if (!keepProps) props = [];
   selP = -1; if (String(sel)[0] === 'P') sel = 'H'; syncProp();
   lastBody = bodyName; syncPart();
@@ -573,7 +574,7 @@ $('allh').onclick = () => { showAll = !showAll; $('allh').setAttribute('aria-pre
 
 async function doSave() {
   if (!db) { say('Сохранение недоступно: открой страницу в Claude, войдя в аккаунт.'); return false; }
-  const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, back: back ? { ...back } : null, props: props.map(q => ({ ...q })), at: Date.now() };
+  const rec = { head: headName, body: bodyName, dx: fit.dx, dy: fit.dy, scale: fit.scale, rot: fit.rot, over: !!fit.over, arm: arm ? { ...arm } : null, back: back ? { ...back } : null, props: props.map(q => ({ ...q })), auto: autoArms, at: Date.now() };
   try { await db.doc('fits/' + key()).set(rec); fits[key()] = rec; marks(); say('Сохранено: ' + headName + ' на ' + bodyName); return true; }
   catch (e) { say('Не сохранилось: ' + (e.message || e)); return false; }
 }
@@ -602,7 +603,7 @@ $('arms').onclick = e => { const b = e.target.closest('button'); if (!b) return;
   target = sel = slot;
   syncPart(); draw(); };
 $('pside').onclick = () => { const A = T(); if (!A) return; fix('a:' + A.id, { both: !bothOf(A.id) }).then(syncPart); };
-$('reroll').onclick = () => { const r = randArms(bodyName); arm = r.arm; back = r.back; syncPart(); draw(); };
+$('reroll').onclick = () => { const r = randArms(bodyName); arm = r.arm; back = r.back; autoArms = { arm: arm ? { ...arm } : null, back: back ? { ...back } : null }; syncPart(); draw(); };
 $('tgt').onclick = () => { target = target === 'F' ? 'B' : 'F'; sel = target; syncPart(); draw(); };
 $('pick').onclick = () => { picking = !picking; $('pick').setAttribute('aria-pressed', picking); if (picking) say('Нажми на одежду, чтобы взять её цвет для рукава.'); };
 $('pauto').onclick = () => { if (T()) { T().tint = 'auto'; draw(); } };
