@@ -181,8 +181,11 @@ class Kit:
         a = choose('R', 0.35)
         if not LEFT_ARM:     # Herman 2026-12-10: the kit has no usable left arm (L-tagged arms are right arms; mirrored ones look wrong)
             return dict(F=self.make_arm('F', a, body), B=None)
-        c_low = [i for i in ids if i.endswith('-low-c') and sleeve(i) == sv and i != a]
-        bb = rng.choice(c_low) if c_low and rng.random() < .8 else choose('L', 0.9, a)
+        # Herman's saves (2026-12-16): the left arm is an open palm (-open-a/-b) of the same sleeve, raised behind the body;
+        # with a wide sleeve he takes a long or short sleeve instead
+        svb = [sv] if sv != 'wide' else ['long', 'short']
+        opens = [i for i in ids if re.search(r'-open-[ab]$', i) and sleeve(i) in svb and self.side(i) == 'L' and i != a]
+        bb = rng.choice(opens) if opens and rng.random() < .9 else choose('L', 0.9, a)
         return dict(F=self.make_arm('F', a, body), B=self.make_arm('B', bb, body))
 
     # ------------------------------------------------------------------ valid pairs

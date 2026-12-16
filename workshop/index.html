@@ -432,7 +432,7 @@ function randArms(body) {
     return rnd(nat.length ? pick(nat) : P.length ? pick(P) : ids.filter(i => i !== not)); };
   const a = choose('R', 0.35);
   // по последним сохранениям: задняя рука — новая левая «согнута» (-c), поднята и за телом
-  const cLow = ids.filter(i => /-low-c$/.test(i) && sleeveOf(i) === sv && i !== a), b = cLow.length && Math.random() < 0.8 ? rnd(cLow) : choose('L', 0.9, a);
+  const svb = sv === 'wide' ? ['long', 'short'] : [sv], opens = ids.filter(i => /-open-[ab]$/.test(i) && svb.includes(sleeveOf(i)) && sideOf(i) === 'L' && i !== a), b = opens.length && Math.random() < 0.9 ? rnd(opens) : choose('L', 0.9, a);
   return { arm: mkArm('F', a, body), back: mkArm('B', b, body) };
 }
 function load() {
