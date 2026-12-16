@@ -34,6 +34,10 @@ def figure(spec, seed=1):
         im = Image.open(os.path.join(ROOT, 'kit/props', spec['prop'] + '.png')).convert('RGBA')
         return im.crop(im.getbbox())
     k = kit(); h, b = spec['head'], spec['body']
+    why = k.why(h, b)
+    if why: raise ValueError(f'{h} on {b}: {why}')
+    # a saint (anyone with a halo) never takes a grotesque head, whatever the body
+    if spec.get('halo', True) and k.head_tag(h).get('grot'): raise ValueError(f'{h} is grotesque: not for a saint')
     hold = spec.get('hold') or {}
     arms = k.random_arms(b, random.Random(seed))
     # a hand that holds something should be a fist, not an open palm
@@ -45,6 +49,6 @@ def figure(spec, seed=1):
         for q in pr:
             q['s'] = q.get('s', 1) * spec.get('ps', 1)
             if any(w in q['id'] for w in ('crozier', 'cross', 'sceptre', 'staff', 'spear', 'crook')): q['x'] = min(q['x'], .02)   # the shaft sits in the fist
-    im = k.render(h, b, arms=arms, props=pr, seed=seed, halo=spec.get('halo', True), wings=spec.get('wings'), allow_invalid=True)
+    im = k.render(h, b, arms=arms, props=pr, seed=seed, halo=spec.get('halo', True), wings=spec.get('wings'))
     im = skin_hands(im)
     return im.crop(im.getbbox())

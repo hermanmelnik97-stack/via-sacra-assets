@@ -60,7 +60,7 @@ SAINTS = {
     '01-07': ('Saint Raymond of Penyafort', 'm', None, F(head='m-mix-15', body='s10-03', hold={'B': 'household/book-closed'}, ps=1.0)),
 }
 HOLY_FAMILY = ('The Holy Family', 'F', 'white', F(head='m-old-08', body='s3-00', hold={'B': 'liturgy-passion/lily'}, ps=1.0))
-BAPTISM = ('The Baptism of the Lord', 'F', 'white', F(head='m-mix-20', body='s6-04', hold={'B': 'liturgy-passion/scallop-shell'}, ps=1.2))
+BAPTISM = ('The Baptism of the Lord', 'F', 'white', F(head='m-old-04', body='s6-04', hold={'B': 'liturgy-passion/scallop-shell'}, ps=1.2))
 
 # ------------------------------------------------------------------ the year
 def easter(y):
