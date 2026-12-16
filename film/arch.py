@@ -1,5 +1,6 @@
 """Via Sacra calendar arch: the month arch of a book of hours, painted for one day.
-Vellum, gold leaf, lapis and pen ink from paper.py / tex.py; zodiac figures and props from the kit.
+Vellum, gold leaf, lapis and pen ink from paper.py / tex.py; the day's saint or feast and the season, as kit figures holding their attributes;
+red-letter days, fasts, and the sun or moon for the hour.
 
     python3 film/arch.py                      # today, now (Europe/Rome), -> arch.png
     python3 film/arch.py 2026-12-16 11 out.png
@@ -11,16 +12,16 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import tex
+from calendar_data import day_info, SEASON_FIG, SEASON_FIG2
+from figs import figure
 from paper import vellum, treat, pen_path, pen_line, pen_circle, fbm
 
 W, H = 2000, 1110
 CX, CY = 1000, 1040
 SS = 2
 INK = (52, 34, 24); RED = (164, 40, 28); LAPIS = (30, 50, 128); WHITE = (246, 240, 224); OCHRE = (226, 190, 104)
-RING = dict(out=960, rim=942, day=850, g1=838, name=776, g2=766, zod=578, g3=566, moon=498, g4=486)
+RING = dict(out=960, rim=942, day=850, g1=838, name=776, g2=766, zod=496, g3=484, moon=416, g4=404)
 MONTHS = ['Ianuarius', 'Februarius', 'Martius', 'Aprilis', 'Maius', 'Iunius', 'Iulius', 'Augustus', 'September', 'October', 'November', 'December']
-SIGNS = ['Capricornus', 'Aquarius', 'Pisces', 'Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpius', 'Sagittarius']
-SIGN_START = [20, 19, 21, 20, 21, 21, 23, 23, 23, 23, 22, 22]
 LIT = dict(violet=(92, 64, 130), rose=(196, 120, 142), white=(240, 228, 196), red=(164, 40, 28), green=(60, 104, 66))
 
 # ---------------------------------------------------------------- the day's facts (same rules as the site's js/arch.js)
@@ -84,7 +85,7 @@ def paint(day, hour=11.0, seed=4):
     t = dt.datetime(day.year, day.month, day.day, int(hour), int(hour % 1 * 60))
     m = day.month - 1; n = (dt.date(day.year + (m == 11), m % 12 + 2 if m < 11 else 1, 1) - dt.timedelta(1)).day
     ang = lambda i: math.pi - (i - .5) / n * math.pi
-    lit = LIT[colour(day)]
+    info = day_info(day); lit = LIT[info['colour']]
 
     # grounds ---------------------------------------------------------------
     bg = vellum(W, H, seed).astype(np.float32)
@@ -106,7 +107,7 @@ def paint(day, hour=11.0, seed=4):
     img = bg.copy()
     M_lap = ring(RING['zod'], RING['g2']) | (RAD < RING['g4']) & ABOVE
     M_gold = ring(RING['rim'], RING['out']) | ring(RING['day'] - 12, RING['day']) | ring(RING['g2'], RING['name']) | ring(RING['g3'], RING['zod']) | ring(RING['g4'], RING['moon'])
-    M_gold |= (yy >= CY) & (yy < CY + 26) & (xx > CX - RING['out'] - 6) & (xx < CX + RING['out'] + 6)
+    M_gold |= (yy >= CY) & (yy < CY + 46) & (xx > CX - RING['out'] - 6) & (xx < CX + RING['out'] + 6)
     # today: a disc of the day's colour on the day ring, rimmed in gold
     tx, ty = P((RING['day'] + RING['rim']) / 2, ang(day.day))
     disc = np.hypot(xx - tx, yy - ty)
@@ -115,7 +116,7 @@ def paint(day, hour=11.0, seed=4):
     # the sun (by day) or the moon (by night) on the inner sky
     daytime = 6 <= hour < 18
     a = math.pi - ((hour - 6) / 12 if daytime else ((hour + 6) % 24) / 12) * math.pi
-    a = min(math.pi - .3, max(.3, a)); sx, sy = P(372, a)
+    a = min(math.pi - .3, max(.3, a)); sx, sy = P(296, a)
     sd = np.hypot(xx - sx, yy - sy)
     if daytime: M_gold |= sd < 50
     def put(mask, src):
@@ -137,7 +138,7 @@ def paint(day, hour=11.0, seed=4):
         inner = r.random() < .42
         rad = (40 + (RING['g4'] - 70) * math.sqrt(r.random())) if inner else r.uniform(RING['zod'] + 16, RING['g2'] - 16)
         aa = r.uniform(.05, math.pi - .05); x, y = P(rad, aa)
-        if y > CY - 30 or (daytime and math.hypot(x - sx, y - sy) < 125): continue
+        if y > CY - 30 or (daytime and math.hypot(x - sx, y - sy) < 115): continue
         if r.random() < .35: tex.star8(img, x, y, r.uniform(7, 13))
         else: cv2.circle(img, (int(x), int(y)), int(r.integers(2, 4)), tex.GOLD, -1, cv2.LINE_AA)
     for _ in range(16):
@@ -147,20 +148,34 @@ def paint(day, hour=11.0, seed=4):
 
     # the heavenly city on clouds at the foot of the inner sky ------------------
     city = Image.open(os.path.join(ROOT, 'kit/props/heaven/heavenly-city.png')).convert('RGBA')
-    cw = 430; city = city.resize((cw, int(city.height * cw / city.width)), Image.LANCZOS)
+    cw = 370; city = city.resize((cw, int(city.height * cw / city.width)), Image.LANCZOS)
     cimg = Image.fromarray(img).convert('RGBA'); cimg.alpha_composite(city, (int(CX - cw / 2), int(CY - city.height + 6)))
-    # zodiac figures: the sign the month opens in (left) and the one it turns to (right)
-    for side, sign in ((-1, SIGNS[m]), (1, SIGNS[(m + 1) % 12])):
-        fig = zodiac_figure(sign)
-        if fig is None: continue
-        if side > 0 and sign not in FACE_LEFT: fig = fig.transpose(Image.FLIP_LEFT_RIGHT)
-        if side < 0 and sign in FACE_LEFT: fig = fig.transpose(Image.FLIP_LEFT_RIGHT)
-        tall = fig.height > fig.width * 1.2
-        fh = 330 if tall else 190
-        sc = min(fh / fig.height, (175 if tall else 200) / fig.width)
+    # the day's saint or feast on the left, the season on the right; both face the centre
+    sfig, slabel = SEASON_FIG[info['season']]
+    if info['feast']:
+        left, llabel = info['feast'][3], info['feast'][0]
+        right, rlabel = SEASON_FIG2[info['season']] if (info['feast'][1] == 'O' or left.get('body') == sfig.get('body')) else (sfig, slabel)
+    else: (left, llabel), (right, rlabel) = (sfig, slabel), SEASON_FIG2[info['season']]
+    labels = (llabel, rlabel)
+    for side, spec in ((-1, left), (1, right)):
+        fig = figure(spec)
+        if side > 0: fig = fig.transpose(Image.FLIP_LEFT_RIGHT)
+        tall = fig.height > fig.width * 1.15
+        sc = min((400 if tall else 240) / fig.height, (260 if tall else 280) / fig.width)
         fig = fig.resize((int(fig.width * sc), int(fig.height * sc)), Image.LANCZOS)
-        aa = math.pi * (.5 + side * (-.385 if tall else -.36) * -1) if False else (math.pi * (.885 if side < 0 else .115) if tall else math.pi * (.83 if side < 0 else .17))
+        aa = math.pi * (.875 if side < 0 else .125)
         fx, fy = P((RING['zod'] + RING['g2']) / 2, aa)
+        # keep the figure inside the lapis band: shrink until its outline clears both gold rings
+        al_ = np.array(fig)[..., 3] > 40
+        ys_, xs_ = np.nonzero(al_[::4, ::4]); ys_, xs_ = ys_ * 4, xs_ * 4
+        for _ in range(30):
+            r_ = np.hypot(fx - fig.width / 2 + xs_ - CX, fy - fig.height / 2 + ys_ - CY)
+            if r_.min() > RING['zod'] + 6 and r_.max() < RING['g2'] - 6: break
+            fig = fig.resize((int(fig.width * .95), int(fig.height * .95)), Image.LANCZOS)
+            al_ = np.array(fig)[..., 3] > 40; ys_, xs_ = np.nonzero(al_[::4, ::4]); ys_, xs_ = ys_ * 4, xs_ * 4
+        sh = Image.new('RGBA', fig.size, (8, 14, 50, 0)); a_ = np.array(fig)[..., 3]
+        shadow = Image.fromarray(np.dstack([np.full(a_.shape + (3,), (8, 14, 50), np.uint8), (a_ * .35).astype(np.uint8)]))
+        cimg.alpha_composite(shadow, (int(fx - fig.width / 2) + 5, int(fy - fig.height / 2) + 6))
         cimg.alpha_composite(fig, (int(fx - fig.width / 2), int(fy - fig.height / 2)))
     img = np.array(cimg.convert('RGB'))
 
@@ -172,7 +187,7 @@ def paint(day, hour=11.0, seed=4):
         pen_path(d, S(arcpts(RING[key])), (4.2 if key in ('out', 'g4') else 3) * SS, ink, rng, taper=.02)
     for r_ in (RING['day'] + 6, RING['rim'] - 6, RING['name'] + 5, RING['g1'] - 5, RING['moon'] + 5, RING['g3'] - 5):
         pen_path(d, S(arcpts(r_)), 1.3 * SS, (RED[0], RED[1], RED[2], 190), rng, taper=.02)
-    for yb in (CY, CY + 26):
+    for yb in (CY, CY + 46):
         pen_line(d, ((CX - RING['out'] - 6) * SS, yb * SS), ((CX + RING['out'] + 6) * SS, yb * SS), 3.4 * SS, ink, rng, taper=.02)
     # day ring: rules between days, numbers in red and blue ink
     fnum = tex.font('fell', 40 * SS); fnow = tex.font('fell', 46 * SS)
@@ -183,22 +198,23 @@ def paint(day, hour=11.0, seed=4):
             pen_circle(d, tx * SS, ty * SS, 44 * SS, 3 * SS, ink, rng); pen_circle(d, tx * SS, ty * SS, 35 * SS, 2.2 * SS, ink, rng)
             put_glyph(d, str(i), pos, 90 - math.degrees(a_), fnow, (WHITE if sum(lit) < 420 else INK) + (255,))
         else:
-            put_glyph(d, str(i), pos, 90 - math.degrees(a_), fnum, (RED if i % 2 else LAPIS) + (255,))
+            di = day_info(dt.date(day.year, day.month, i))
+            put_glyph(d, str(i), pos, 90 - math.degrees(a_), fnum, (RED if di['red'] else (40, 30, 26)) + (255,))
+            mx, my = P(RING['day'] + 14, a_)
+            if di['fast'] == 'Fast and abstinence':
+                pen_line(d, ((mx - 6) * SS, my * SS), ((mx + 6) * SS, my * SS), 2 * SS, RED + (255,), rng); pen_line(d, (mx * SS, (my - 6) * SS), (mx * SS, (my + 6) * SS), 2 * SS, RED + (255,), rng)
+            elif di['fast'] == 'Friday abstinence':
+                d.ellipse(((mx - 4) * SS, (my - 4) * SS, (mx + 4) * SS, (my + 4) * SS), fill=LAPIS + (255,))
     # name band: the month and the two signs, in rubric
     fu = tex.font('uncial', 34 * SS)
     rn = (RING['g1'] + RING['name']) / 2 - 2
     glyphs_on_arc(d, 'Mensis ' + MONTHS[m], rn, math.pi / 2, fu, RED + (255,), 1.05)
-    glyphs_on_arc(d, SIGNS[m], rn, math.pi * .80, fu, LAPIS + (255,), 1.08)
-    glyphs_on_arc(d, SIGNS[(m + 1) % 12], rn, math.pi * .20, fu, LAPIS + (255,), 1.08)
+    fl = tex.font('uncial', (34 if max(len(x) for x in labels) < 22 else 28) * SS)
+    glyphs_on_arc(d, labels[0], rn, math.pi * .80, fl, (RED if info['feast'] and info['feast'][1] in 'SFO' else LAPIS) + (255,), 1.04)
+    glyphs_on_arc(d, labels[1], rn, math.pi * .20, fl, LAPIS + (255,), 1.04)
     for a_ in (math.pi * .66, math.pi * .34):    # small gold-and-red stops between the words
         x, y = P(rn, a_)
         for dx_, dy_ in ((0, -9), (-8, 5), (8, 5)): d.ellipse(((x + dx_ - 4) * SS, (y + dy_ - 4) * SS, (x + dx_ + 4) * SS, (y + dy_ + 4) * SS), fill=RED + (255,))
-    # where the sun enters the next sign
-    cut = ang(SIGN_START[m] - .5)
-    for off in (-.006, .006):
-        pen_line(d, [v * SS for v in P(RING['zod'], cut + off)], [v * SS for v in P(RING['g2'], cut + off)], 3 * SS, OCHRE + (255,), rng, taper=.02)
-    for k in range(1, 6):
-        x, y = P(RING['zod'] + (RING['g2'] - RING['zod']) * k / 6, cut); d.ellipse(((x - 4) * SS, (y - 4) * SS, (x + 4) * SS, (y + 4) * SS), fill=RED + (255,))
     # moon ring: tonight's moon for every day of the month
     for i in range(1, n + 1):
         cx_, cy_ = P((RING['moon'] + RING['g3']) / 2, ang(i)); rm = 17
@@ -229,6 +245,10 @@ def paint(day, hour=11.0, seed=4):
         f = moon_f(t)
         if .03 < f < .97: d.polygon(S(moon_poly(sx, sy, rm - 2, f)), fill=(236, 222, 170, 255))
         pen_circle(d, sx * SS, sy * SS, rm * SS, 3 * SS, ink, rng)
+    # the day written on the gold bar, in ink
+    fb = tex.font('uncial', 28 * SS)
+    line = f"{info['weekday']}  ·  {info['name']}  ·  {info['fast']}"
+    w_ = fb.getlength(line); d.text((CX * SS - w_ / 2, (CY + 46 / 2) * SS), line, font=fb, fill=INK + (255,), anchor='lm')
     # spandrels: pen flourishing in red and blue, the scribe's filigree
 
     ov = treat(np.array(lay), seed)
@@ -237,45 +257,9 @@ def paint(day, hour=11.0, seed=4):
     out = img.astype(np.float32) * (1 - a) + ov[..., :3].astype(np.float32) * (.82 + .18 * paper) * a
     # outside the arch the page stays bare vellum; soften the outer edge into it
     out = np.clip(out, 0, 255).astype(np.uint8)
-    inside = ((RAD < RING['out'] + 12) & (yy < CY + 40)) | ((yy >= CY - 2) & (yy < CY + 40) & (np.abs(xx - CX) < RING['out'] + 12))
+    inside = ((RAD < RING['out'] + 12) & (yy < CY + 58)) | ((yy >= CY - 2) & (yy < CY + 58) & (np.abs(xx - CX) < RING['out'] + 12))
     al = cv2.GaussianBlur(inside.astype(np.float32), (0, 0), 1.2)
-    return np.dstack([out, (al * 255).astype(np.uint8)])[:CY + 40]
-
-FACE_LEFT = set()   # signs whose kit figure faces left as drawn
-
-def zodiac_figure(sign):
-    """the kit's own pictures for the signs we have; others fall back to nothing for now"""
-    if sign == 'Capricornus':
-        return Image.open(os.path.join(ROOT, 'kit/props/animals/goat-white.png')).convert('RGBA')
-    if sign == 'Aries':
-        return Image.open(os.path.join(ROOT, 'kit/props/animals/ram.png')).convert('RGBA')
-    if sign == 'Taurus':
-        return Image.open(os.path.join(ROOT, 'kit/props/animals/bull-curled-horns.png')).convert('RGBA')
-    if sign == 'Leo':
-        return Image.open(os.path.join(ROOT, 'kit/props/animals/lion.png')).convert('RGBA')
-    if sign == 'Scorpius':
-        return Image.open(os.path.join(ROOT, 'kit/props/birds-beasts/scorpion.png')).convert('RGBA')
-    if sign == 'Pisces':
-        return Image.open(os.path.join(ROOT, 'kit/props/birds-beasts/fish.png')).convert('RGBA')
-    if sign == 'Sagittarius':
-        return archer()
-    return None
-
-def archer():
-    from assemble import Kit
-    import random
-    k = Kit(); h, b = 'm-young-10', 's1-07'
-    arms = k.random_arms(b, random.Random(0))
-    pr = k.auto_props(h, b, {'F': 'weapons-tools/bow'}, arms)
-    for q in pr: q['s'] = q.get('s', 1) * 2.3
-    im = k.render(h, b, arms=arms, props=pr, seed=0)
-    a = np.array(im).astype(np.float32)
-    rgb, al = a[..., :3], a[..., 3]
-    sat = rgb.max(-1) - rgb.min(-1); lum = rgb.mean(-1)
-    grey = (sat < 26) & (lum > 70) & (lum < 225) & (al > 0)          # the kit's untinted hand: give it skin
-    skin = np.array([226, 182, 150], np.float32) * (lum[..., None] / 190)
-    rgb[grey] = np.clip(skin[grey], 0, 255)
-    return Image.fromarray(np.dstack([rgb, al]).astype(np.uint8)).crop(im.getbbox())
+    return np.dstack([out, (al * 255).astype(np.uint8)])[:CY + 60]
 
 def flourish(d, rng, side):
     """filigree in the corner above the arch: tendrils that end in small spirals, red over blue"""
