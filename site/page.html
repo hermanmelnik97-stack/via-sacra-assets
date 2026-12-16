@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Via Sacra daily Catholic calendar</title>
+<meta name="description" content="{{DATE_LONG}}: {{TITLE}}. The Catholic day in one page: season, liturgical colour, saint, fasting and what we are waiting for. Free by email every morning.">
+<meta property="og:title" content="{{TITLE}} · Via Sacra">
+<meta property="og:description" content="The Catholic day in one page, and free by email every morning.">
+<meta property="og:image" content="{{ARCH}}">
+<meta name="theme-color" content="#f5efe3">
+<link rel="preload" as="image" href="{{ARCH}}">
+<style>
+@font-face{font-family:"VS";src:url(/static/fonts/eb-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"VS";src:url(/static/fonts/eb-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"VS";src:url(/static/fonts/eb-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"VS";src:url(/static/fonts/eb-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Uncial";src:url(/static/fonts/uncial.ttf) format("truetype");font-display:swap}
+:root{--paper:#f5efe3;--ink:#231d1a;--muted:#6a5f57;--line:rgba(35,29,26,.14);--red:#9b2c1d;--lapis:#22388a;--day:{{COLOUR}}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.55 "VS",Georgia,serif;font-feature-settings:"kern","liga","onum"}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 6px}
+.brand{font:400 26px/1 "Uncial",serif;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--red)}
+header a.sub{font-size:16px;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:9px 18px;transition:background .2s,color .2s}
+header a.sub:hover{background:var(--ink);color:#fff}
+.arch{position:relative;margin:10px auto 0;max-width:1100px;aspect-ratio:2000/1100}
+.arch::before{content:"";position:absolute;inset:6% 2% 0;border-radius:50% 50% 0 0/100% 100% 0 0;background:radial-gradient(60% 80% at 50% 100%,#2a4196 0,#1d2f78 70%);opacity:.9;transition:opacity .6s}
+.arch img{position:relative;display:block;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+.arch img.on{opacity:1}
+.arch.loaded::before{opacity:0}
+.day{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);margin:clamp(28px,4vw,48px) auto 0;max-width:1100px}
+.date{font:400 15px/1.2 "Uncial",serif;letter-spacing:.06em;color:var(--red);margin:0 0 12px}
+h1{font-weight:500;font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.01em;margin:0}
+.about{margin:18px 0 0;font-size:21px;max-width:38ch}
+.about::first-letter{float:left;font:500 3.1em/.82 "VS",Georgia,serif;color:#fff;background:var(--day);padding:.12em .14em .1em;margin:.06em .14em 0 0;border-radius:3px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.ant{margin:26px 0 0;padding:18px 0 0 20px;border-left:3px solid var(--red)}
+.ant .lab{margin:0 0 6px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.ant p{margin:0;font-style:italic;font-size:20px}
+dl{margin:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:9.5em 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted);font-size:17px}
+dd{margin:0}
+dd .note{display:block;color:var(--muted);font-size:16px;line-height:1.4;margin-top:2px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-size:16px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.signup{margin:clamp(48px,7vw,88px) auto 0;max-width:1100px;background:var(--lapis);color:#f4eedf;border-radius:14px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;
+  background-image:radial-gradient(1.5px 1.5px at 20% 30%,#e9cf86 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 60%,#e9cf86 50%,transparent 51%),radial-gradient(1.2px 1.2px at 40% 80%,#e9cf86 50%,transparent 51%),radial-gradient(1.2px 1.2px at 88% 22%,#e9cf86 50%,transparent 51%);background-size:180px 140px}
+.signup h2{font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.08;margin:0}
+.signup p{margin:12px 0 0;color:#d9d3e8;font-size:19px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;min-width:0;height:52px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font:400 18px "VS",Georgia,serif;outline:none}
+input::placeholder{color:#c9c4dc}
+input:focus{border-color:#e9cf86;background:rgba(255,255,255,.16)}
+button{height:52px;padding:0 26px;border:0;border-radius:999px;background:#e9cf86;color:#231d1a;font:500 18px "VS",Georgia,serif;cursor:pointer;transition:transform .15s,background .2s}
+button:hover{background:#f2dc9c}
+button:active{transform:scale(.98)}
+.msg{flex-basis:100%;margin:6px 0 0;font-size:16px;color:#e9cf86;min-height:1.4em}
+footer{max-width:1100px;margin:56px auto 0;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.5}
+@media (max-width:820px){
+  .day{grid-template-columns:1fr}
+  .signup{grid-template-columns:1fr}
+  .row{grid-template-columns:8em 1fr}
+  body{font-size:18px}
+  .about{font-size:19px}
+}
+@media (max-width:420px){header a.sub{display:none}.row{grid-template-columns:1fr;gap:2px}.arch{margin:6px -12px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/">Via <span>Sacra</span></a>
+  <a class="sub" href="#subscribe">Get it by email</a>
+</header>
+
+<main>
+  <div class="arch" id="arch"><img src="{{ARCH}}" alt="{{ALT}}" width="2000" height="1100" onload="this.classList.add('on');this.parentNode.classList.add('loaded')"></div>
+
+  <section class="day" aria-labelledby="t">
+    <div>
+      <p class="date">{{DATE_LONG}}</p>
+      <h1 id="t">{{TITLE}}</h1>
+      <p class="about">{{ABOUT}}</p>
+      {{ANTIPHON}}
+    </div>
+    <div>
+      <dl>{{ROWS}}</dl>
+      <nav class="nav" aria-label="Other days">{{NAV}}</nav>
+    </div>
+  </section>
+
+  <section class="signup" id="subscribe" aria-labelledby="s">
+    <div>
+      <h2 id="s">The whole day, every morning</h2>
+      <p>The readings, the full story of the saint and a short reflection, in one email before breakfast. Free.</p>
+    </div>
+    <form id="f" novalidate>
+      <input type="email" name="email" required placeholder="Your email" aria-label="Your email" autocomplete="email">
+      <button type="submit">Subscribe</button>
+      <p class="msg" id="m" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>Via Sacra is an independent project of lay Catholics. It is not affiliated with or endorsed by the Holy See. The calendar arch is painted afresh for each day and hour.</footer>
+</div>
+<script>
+{
+  const f = document.getElementById('f'), m = document.getElementById('m');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email)) { m.textContent = 'Please check the address.'; return; }
+    f.querySelector('button').disabled = true; m.textContent = 'Sending…';
+    try {
+      const r = await fetch('/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+      const j = await r.json();
+      if (j.ok) { m.textContent = 'Thank you, you are on the list.'; f.email.disabled = true; }
+      else { m.textContent = j.error || 'Something went wrong. Please try again.'; f.querySelector('button').disabled = false; }
+    } catch (_) { m.textContent = 'Something went wrong. Please try again.'; f.querySelector('button').disabled = false; }
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.git
+kit/props-src
+kit/bodies-src
+kit/heads-src
+kit/bodies
+kit/heads
+kit/arms
+kit/arms2
+kit/arms-left
+kit/creatures
+**/__pycache__
