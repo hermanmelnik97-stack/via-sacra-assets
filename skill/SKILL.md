@@ -63,6 +63,8 @@ He writes Russian/Ukrainian, wants results and decisions, not option lists, and 
 No walking or kneeling bodies (slide with a small bob), few arm poses, source art is about 250 px wide (upscale 2 to 3x), objects in hands follow the hand point but do not rotate with the arm; props are icons about 150 to 300 px tall, fine up to about half the frame height.
 
 ## Films (vertical 1080x1920, folder `film/`)
+
+- **Finished episodes** `film/episodes/`: scripts and narration of every film made so far (Loreto, O Emmanuel, Thrones). Start a new film by copying the closest one; see `film/episodes/README.md`.
 Two styles in one film, joined by straight cuts (never gold-screen or iris links):
 - **Story scenes** `film/story.py`: figures from the kit on painted backgrounds, caption plate, `build_shots()` lists the shots. Arms come from Herman's saved fits (`ARMS` per body); never mirror an arm unless tagged `both`.
 - **Info blocks** `film/info.py`: one vellum scroll, camera slides down it, rubric divider between pages; text, numbers, timelines, diagrams, quotes written on with a pen wipe. Materials in `film/paper.py` (vellum, pen ink, mineral pigment). Fonts: uncial titles, Fell italic captions.
