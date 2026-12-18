@@ -1,0 +1,16 @@
+{
+  "min_fullscreen_share": 0.67,
+  "excluded_props": [
+    "column-twisted"
+  ],
+  "voice": {
+    "id": "16",
+    "language": "en-gb",
+    "base": "bm_lewis",
+    "accent": "am_santa",
+    "prosody_mix": 0.32,
+    "question": 1.13,
+    "short": 1.17,
+    "long": 1.22
+  }
+}

@@ -62,15 +62,10 @@ He writes Russian/Ukrainian, wants results and decisions, not option lists, and 
 ## Limits
 No walking or kneeling bodies (slide with a small bob), few arm poses, source art is about 250 px wide (upscale 2 to 3x), objects in hands follow the hand point but do not rotate with the arm; props are icons about 150 to 300 px tall, fine up to about half the frame height.
 
-## Films (vertical 1080x1920, folder `film/`)
+## Films · 1080 × 1920, 24 fps
 
-- **Finished episodes** `film/episodes/`: scripts and narration of every film made so far (Loreto, O Emmanuel, Thrones). Start a new film by copying the closest one; see `film/episodes/README.md`.
-Two styles in one film, joined by straight cuts (never gold-screen or iris links):
-- **Story scenes** `film/story.py`: figures from the kit on painted backgrounds, caption plate, `build_shots()` lists the shots. Arms come from Herman's saved fits (`ARMS` per body); never mirror an arm unless tagged `both`.
-- **Info blocks** `film/info.py`: one vellum scroll, camera slides down it, rubric divider between pages; text, numbers, timelines, diagrams, quotes written on with a pen wipe. Materials in `film/paper.py` (vellum, pen ink, mineral pigment). Fonts: uncial titles, Fell italic captions.
+Read `film/STUDIO.md`, `film/studio/policy.json` and `film/episodes/README.md` before production. Start from numbered template 001 (story), 002 (comparison) or 003 (angelic orders). Preserve approved scripts and hooks. Verify factual claims for new scripts. Keep one CTA.
 
-Run, from an empty project folder:
-1. `pip install --break-system-packages numpy opencv-python-headless pillow soundfile`
-2. Voice: English Kokoro `bm_george`, speed 1.07. Get the library with the lemo-opuscar skill (`setup.sh` then `setup.sh deps voice`), write `lines.json` like `film/example_lines.json`, run `python core/tts/tts.py lines.json vo` from the library (its venv).
-3. Edit `build_shots()` in a copy of `story.py` (and the panels in `info.py`), then `PROJ=. python3 story.py still <shot> <sec>` to check stills, `PROJ=. python3 story.py all` to render, `PROJ=. python3 audio.py`, then concat `seg/s*.mp4` with `audio.wav` in ffmpeg. Info: `OUT=. python3 info.py video`.
-4. Check facts before writing lines; look at a still of every shot before the full render. One CTA at the end, no prices.
+- Use the single approved narrator **16 · Lewis Subtle** in `film/studio/voice.py`. Never substitute a legacy example voice. Run `python film/build.py 003 video --models /path/to/kokoro` with local v1.0 model and voices. See the production guide for setup.
+- Treat min_fullscreen_share as a configurable lower bound on time. Give story art as much space as needed. Vary the other pages with the composition library and meaningful manuscript inserts. Use Thrones paper, ink, initials and choir reel. Avoid duplicate frames, meaningless detail crops, floating props, overly smooth vector art, blurred enlargements and striped columns.
+- Run `python film/build.py 002 catalog` to see page options. Use `python film/build.py 003 check` and `python film/build.py 003 still` for preflight, substituting the episode number. Inspect every shot, especially hands, necks, halos and lettering. Check sound, duration and the final reveal after rendering.

@@ -138,7 +138,14 @@ class Kit:
             sheet = body.split('-')[0]
             same = [f for f in F if f['body'].split('-')[0] == sheet]
             over = len(same) >= 2 and sum(f['over'] for f in same) * 2 > len(same)
-        return dict(dx=round(h['dx'] + ddx, 3), dy=round(h['dy'] + ddy, 3), scale=round(h['scale'] * ks, 2), rot=round(h['rot'], 1), over=over)
+        result = dict(dx=round(h['dx'] + ddx, 3), dy=round(h['dy'] + ddy, 3), scale=round(h['scale'] * ks, 2), rot=round(h['rot'], 1), over=over)
+        # Calibrated neck joins. Explicit fits passed to render() still take priority.
+        if fits is None:
+            result.update({
+                ("w-02", "s2-00"): dict(dx=-.015, dy=.105, over=False),
+                ("w-13", "s4-01"): dict(dx=-.202, dy=.136, over=False),
+            }.get((head, body), {}))
+        return result
 
     # ------------------------------------------------------------------ learned arm placement
     # Herman's corrections 2026-12-16: the wide sleeve with a fist hangs further out and higher than other hanging arms
@@ -454,8 +461,12 @@ class Kit:
             parts.append((n, im, dict(tx=ax, ty=ay, rot=q.get('rot', 0), flip=q.get('flip', False), x0=-g0 * ww, y0=-g1 * hH, w=ww, h=hH), 1.0))
         if halo:
             im = self.prop_image(halo) if isinstance(halo, str) else drawn_halo(); d = hw * 1.25
-            cy = hy - hh * .62
-            parts.append(('halo', im, dict(tx=hx, ty=cy, rot=fit['rot'], flip=False, x0=-d / 2, y0=-d * im.height / im.width / 2, w=d,
+            theta = math.radians(fit["rot"])
+            radius_offset = hh * (.554 if head=="m-old-06" else .597)
+            cy = hy - radius_offset*math.cos(theta)
+            cx_halo = hx + radius_offset*math.sin(theta) + (.002*hw if head=="m-old-06" else 0)
+            d=max(d,hh*1.12)*1.066
+            parts.append(('halo', im, dict(tx=cx_halo, ty=cy, rot=fit['rot'], flip=False, x0=-d / 2, y0=-d * im.height / im.width / 2, w=d,
                                            h=d * im.height / im.width), 1.0))
         if wings:
             im = self.prop_image(wings); folded = 'folded' in wings

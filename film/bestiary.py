@@ -29,7 +29,7 @@ def creature_layer(name, t, hfrac, seed=0, flicker=True):
         fire = cv2.GaussianBlur(fire, (0, 0), 6)
         hh, ww = fire.shape; yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
         dx = 3.5 * np.sin(yy * .045 + t * 7 + seed) * fire; dy = 4.5 * np.sin(xx * .05 + t * 9) * fire
-        a = cv2.remap(a, xx + dx, yy + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        a = cv2.remap(a, (xx + dx).astype(np.float32), (yy + dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     return a
 
 def paste(f, a, cx, cy, alpha=1.0):
@@ -215,12 +215,15 @@ def reel_frame(f, t, s):
     return f
 
 # ---------------------------------------------------------------- episode: Thrones (third choir)
-DUR = json.load(open(os.path.join(PROJ, 'vo', 'dur.json')))
+DUR = None
 def L(i): return LEAD + DUR[f'l{i}'] + TAIL
 
 CHOIRS = ['Seraphim', 'Cherubim', 'Thrones', 'Dominions', 'Virtues', 'Powers', 'Principalities', 'Archangels', 'Angels']
 
 def shots():
+    global DUR
+    with open(os.path.join(PROJ, 'vo', 'dur.json')) as handle:
+        DUR = json.load(handle)
     S = []
     # 0 hook: the wheels of eyes, alone in a starry lapis sky
     S.append(dict(kind='sky', len=L(0) + .4, cap=('Thrones', 'the third choir of angels'), seed=3,
@@ -274,6 +277,7 @@ def shots():
     S.append(dict(kind='sky', len=L(8) + 1.4, cap=('Tomorrow: Dominions', 'follow for the whole hierarchy'), seed=11,
                   cr=[('angels/dominion', .5, .40, .46, 0)], cam=lambda u: 1.08 - .08 * u))
     for s in S: s['n'] = int(round(s['len'] * FPS))
+    S[-1]['final'] = True
     return S
 
 # ---------------------------------------------------------------- render
@@ -343,13 +347,13 @@ def render(idx, s, out, frames=None):
                         a = c[..., 3:4].astype(np.float32) / 255; ff = ff * (1 - a) + c[..., :3] * a
                     f[ya:yb] = ff
         a = bd[..., 3:4].astype(np.float32) / 255; f = f * (1 - a) + bd[..., :3] * a
-        if idx == len(SH) - 1 and s['len'] - t < 1.4:
+        if s.get('final') and s['len'] - t < 1.4:
             k = np.clip(1 - (s['len'] - t) / 1.4, 0, 1); f = f * (1 - k) + np.array([22, 34, 104], np.float32) * k
         p.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait(); return idx
 
-SH = shots()
 if __name__ == '__main__':
+    SH = shots()
     out = os.path.join(PROJ, 'seg'); os.makedirs(out, exist_ok=True)
     if sys.argv[2] == 'still':
         i = int(sys.argv[3]); os.makedirs(os.path.join(PROJ, 'still'), exist_ok=True)

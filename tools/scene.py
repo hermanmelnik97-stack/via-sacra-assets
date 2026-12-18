@@ -431,7 +431,7 @@ INTERIORS = {
     'church': dict(arch=['arch-pointed-red', 'arch-gothic-vault', 'arch-round-blue', 'arch-tracery'], feature=['altar', 'pulpit', 'niche-statue'],
                    furn=['lectern', 'bench'], small=['reliquary', 'vase', 'basket-roses', 'oil-lamp'], roles=['clergy', 'monk', 'holy', 'nun', 'common'],
                    window='window-lancet', wall=[214, 198, 166], floor=[[176, 74, 52], [226, 206, 166]]),
-    'hall': dict(arch=['arch-round-red', 'arch-round', 'arch-round-cream', 'column', 'column-twisted'], feature=['fireplace'], furn=['table-draped', 'chest-fleur-de-lis', 'cabinet-gothic'],
+    'hall': dict(arch=['arch-round-red', 'arch-round', 'arch-round-cream', 'column'], feature=['fireplace'], furn=['table-draped', 'chest-fleur-de-lis', 'cabinet-gothic'],
                  small=['barrel', 'amphora', 'chest-blue', 'jug'], roles=['royal', 'soldier', 'common', 'clergy'], window='window-double',
                  wall=[210, 190, 150], floor=[[60, 88, 140], [222, 200, 156]]),
     'study': dict(arch=['arch-round', 'arch-round-cream'], feature=['fireplace', 'niche-statue'], furn=['lectern', 'bookshelf', 'table', 'cabinet'],

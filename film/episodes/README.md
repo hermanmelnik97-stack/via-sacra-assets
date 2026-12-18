@@ -1,4 +1,12 @@
-# Episodes
+# Production templates
+
+See [build instructions and style rules](../STUDIO.md). Use voice 16 for new narration. The minimum full-screen time is configured in [policy.json](../studio/policy.json).
+
+* [001 · Saint Nicholas](001-nicholas) · `python film/build.py 001 still`
+* [002 · Forbidden fruit](002-fruit) · `python film/build.py 002 still`
+* [003 · Seraphim](003-seraphim) · `python film/build.py 003 still`
+
+# Reference projects
 
 Each finished film keeps its script here so it can be rebuilt or used as a template.
 Run everything with `PROJ=<project folder>`; the folder holds `vo/` (voice from `lines.json`), and gets `seg/`, `still/`, `timeline.json`, `audio.wav`.
@@ -10,5 +18,5 @@ Run everything with `PROJ=<project folder>`; the folder holds `vo/` (voice from 
 | Thrones, the third choir | `../bestiary.py thrones` + `thrones/lines.json` | bestiary folios, choir drum |
 | Info blocks | `../info.py` | vellum scroll |
 
-Pipeline: `lines.json` → TTS (Kokoro `bm_george`, speed 1.07) into `vo/` → `shots.py` (writes `seg/*.mp4`, `timeline.json`) → `audio.py` → ffmpeg concat of `seg/` + `audio.wav`.
+Pipeline: `lines.json` → TTS (historical example settings only) into `vo/` → `shots.py` (writes `seg/*.mp4`, `timeline.json`) → `audio.py` → ffmpeg concat of `seg/` + `audio.wav`.
 Check a frame first: `shots.py still <shot> <seconds>`.
