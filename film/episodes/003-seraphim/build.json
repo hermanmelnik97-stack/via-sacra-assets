@@ -1,1 +1,4 @@
-{"art":["cast","design","details","garden","icons"]}
+{
+  "art": ["cast","design","details","garden","icons"],
+  "wheel": {"rank": 1, "cue": 2.53, "intro": "The first of the nine/traditional angelic orders:"}
+}

@@ -37,12 +37,15 @@ def stampimg(f,img,x,y,height,ax=.5,ay=.5,angle=0,a=1,flip=False):
  c,d=m[0,0],m[0,1];e,g=m[1,0],m[1,1]
  x-=w*ax*c+h*ay*d;y-=w*ax*e+h*ay*g
  x1=max(0,math.floor(x+min(0,w*c)+min(0,h*d)));x2=min(1080,math.ceil(x+max(0,w*c)+max(0,h*d)))
- y1=max(0,math.floor(y+min(0,w*e)+min(0,h*g)));y2=min(1370,math.ceil(y+max(0,w*e)+max(0,h*g)))
+ y1=max(0,math.floor(y+min(0,w*e)+min(0,h*g)));y2=min(1920,math.ceil(y+max(0,w*e)+max(0,h*g)))
  if x1>=x2 or y1>=y2:return
  m[0,2]=x-x1;m[1,2]=y-y1
  p=cv2.warpAffine(img,m,(x2-x1,y2-y1),flags=cv2.INTER_LINEAR)
  mix(f,p,x1,y1,a)
 def paint(i,t):
+ from illuminations import compose
+ scene=compose(i,t,stampimg)
+ if scene is not None:return scene
  u=t/(nf[i]/24);v=smooth(u);sn=math.sin;pi=math.pi
  now=t;t/=ratio[i]
  b=['night','land','land','room','leaf','land','vellum','room','dusky','night','land','room','night','night','lap','leaf','night','vellum','lap','lap'][i]

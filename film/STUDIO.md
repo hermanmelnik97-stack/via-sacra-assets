@@ -31,11 +31,28 @@ Stills and the composition catalogue use measured timings and work offline witho
 | --- | --- |
 | [001 Nicholas](episodes/001-nicholas) | Multiple people, coordinated arms and props, house, night, weather, sisters, halos |
 | [002 Forbidden fruit](episodes/002-fruit) | Garden, comparison, etymology, book plates and layout gallery |
-| [003 Seraphim](episodes/003-seraphim) | Full-height scenes, choir reel, illustrated glosses, manuscript initials and a continuing series |
+| [003 Seraphim](episodes/003-seraphim) | Full-height scenes, choir wheel, illustrated glosses, manuscript initials and a continuing series |
 
 Copy the closest numbered folder to a unique number and slug. Edit script.txt and lines.json together. Keep the approved hook and wording. Optional performance punctuation affects speech only. Update timing.py, music.py, film.py, layouts.json, output metadata in merge.sh and the art stages in build.json. Episode-local files override shared studio files in the temporary build. For a new narration run studio/voice.py in the episode work directory containing policy.json, lines.json and vo/ with the model directory as its argument, then copy vo/dur.json into durations.json for previews. After a successful video render the same measurements are exported as dur.json. Do not copy previous word timings onto a changed script without checking.
 
-Use one [composition, border] row per spoken line in layouts.json. For 001 and 002 use full for the large image. To change within a shot use ["full","ivy",0.75,"plates","scroll"]. The first layout covers the first 75% of this example. The catalogue shows 17 page compositions, plus gallery and predella for special detail studies. The ten custom borders are vine, roses, plumes, mosaic, braid, pearls, ivy, diamonds, laurel and scroll. Classic uses the Thrones surround on full images. Native retains a page's own frame. For 003 the custom reel, wings, gloss and orders pages are staged at specific indices in book.py and film.py. Keep those indices aligned when editing. Each of these pages counts as a book insert, including consecutive lines on the same sheet.
+Use one [composition, border] row per spoken line in layouts.json. For 001 and 002 use full for the large image. To change within a shot use ["full","ivy",0.75,"plates","scroll"]. The first layout covers the first 75% of this example. The catalogue shows 17 page compositions, plus gallery and predella for special detail studies. The ten custom borders are vine, roses, plumes, mosaic, braid, pearls, ivy, diamonds, laurel and scroll. Classic uses the Thrones surround on full images. Native retains a page's own frame. For 003 keep wings and gloss aligned with the page indices in book.py.
+
+## Eight illustrated scenes
+
+The shared renderer in studio/illuminations.py reads layouts.json before the episode fallback. Copy the corresponding episode art stages and adapt the scene text, cast and time cues to the script. Check stills before rendering. The numbered examples use zero-based shot indices.
+
+| Layout | Reference | Purpose |
+| --- | --- | --- |
+| diagonal | 003 / 9 | Full scene with a descending figure and coal |
+| wheel | 003 / 3 | Nine choirs with the featured choir at the centre |
+| city | 001 / 9 | Full night skyline leading into the gift |
+| canopy | 002 / 12 | Full garden with emerging fruit |
+| capital | 003 / 15 | Historiated initial |
+| herbal | 002 / 6 | Illustrated comparison of three fruits |
+| registers_gift | 001 / 15 | Action above and recipients below |
+| margin_isaiah | 003 / 8 | Narration beside a figure in the margin |
+
+Use the wheel for new choir episodes. Set wheel.rank in build.json from 1 (Seraphim) through 9 (Angels), wheel.intro with / for a line break and wheel.cue in seconds from shot start when the name is spoken. Allow 0.54 seconds for the reveal plus time to read the name. The remaining eight figures appear clockwise in rank order. Keep the historical Thrones render reproducible.
 
 ## Narration and sound
 

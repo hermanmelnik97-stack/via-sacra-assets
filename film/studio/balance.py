@@ -3,6 +3,8 @@ import json
 import math
 from pathlib import Path
 
+FULL = {"full", "diagonal", "city", "canopy"}
+
 def check(rows, frames, minimum):
     if not 0 <= minimum <= 1 or len(rows) != len(frames) or not frames:
         raise ValueError("Check policy and layout count")
@@ -15,9 +17,9 @@ def check(rows, frames, minimum):
             if not 0 < row[2] < 1:
                 raise ValueError(f"Invalid cut in shot {i}")
             first = sum(frame / n < row[2] for frame in range(n))
-            if row[3] == 'full':
+            if row[3] in FULL:
                 full += n - first
-        if row[0] == 'full':
+        if row[0] in FULL:
             full += first
     total = sum(frames)
     print(f"Full screen {full}/{total} frames ({full/total:.2%}), minimum {minimum:.2%}")

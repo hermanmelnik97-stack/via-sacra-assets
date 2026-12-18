@@ -50,6 +50,9 @@ def stampimg(f,img,x,y,height,ax=.5,ay=.5,angle=0,a=1,flip=False):
  p=cv2.warpAffine(img,m,(x2-x1,y2-y1),flags=cv2.INTER_LINEAR)
  mix(f,p,x1,y1,a)
 def paint(i,t):
+ from illuminations import compose
+ scene=compose(i,t,stampimg)
+ if scene is not None:return scene
  now=t; u=t/(nf[i]/24);v=smooth(u);sn=math.sin;pi=math.pi
  t=now/ratio[i]
  pan=0
@@ -145,10 +148,6 @@ def paint(i,t):
   p('caritas',540,772,495+19*sn(4*t))
   for j in range(2):angel(275+530*j,1228,384,phase=j)
   sparkle(540,732,40)
- elif i==15:
-  for j,n in enumerate(B.NAMES9):
-   x=299+j%3*241;y=660+j//3*239
-   p(n,x,y,205 if j==0 else 181,a=1 if not j else 1-.58*smooth((t-1.27)/.66))
  elif i==16:
   p('hill-trees',505,1211,460)
   p('castle-blue',535,1170,505)

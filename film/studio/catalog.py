@@ -3,6 +3,9 @@ import film,frames,pages
 from timing import nf
 import numpy as np
 from design import tex
+import illuminations
+# Preview the base catalogue without episode-specific overrides.
+illuminations.ROWS = [["full", "classic"] for _ in nf]
 items=[('gate','native',0),('initial','ivy',1),('rubric','mosaic',7),('relic','braid',10),('seal','plumes',15),('portico','laurel',5),('roundel','roses',8),('diptych','pearls',6),('triptych','mosaic',5),('notes','roses',5),('lunette','laurel',1),('registers','braid',11),('plates','scroll',9),('whole','roses',12),('seal_top','diamonds',13),('choir','vine',11),('icon','diamonds',3)]
 canvas=Image.new('RGB',(1800,1890),'#f8efd9');d=ImageDraw.Draw(canvas)
 d.text((36,22),'Via Sacra',font=tex.font('uncial',60),fill='#842a1c')
