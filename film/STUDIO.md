@@ -4,7 +4,9 @@ Start with the three numbered episodes. Their English narration, shot code, cast
 
 ## Clean build
 
-Linux, Python 3.12, GCC, FFmpeg with libx264 and AAC, libcairo. Run at the repository root in a virtual environment.
+Tested on Linux x86_64 with Python 3.12. Run `bash BOOTSTRAP.sh` at the repository root, then `source .venv/bin/activate`. Set PYTHON to select an interpreter. The installer uses apt on Debian/Ubuntu if system dependencies are missing. Other distributions need Python with venv and pip, GCC and libc headers, FFmpeg with libx264 and AAC, ffprobe, libcairo2, libsndfile1, curl, trusted certificates and sha256sum. The script downloads the [Kokoro models](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into .models by default and verifies both digests. With KOKORO_DIR exported it uses that folder. Repeat runs reuse the models.
+
+For manual setup and individual checks use the following commands in a virtual environment.
 
 ```bash
 python -m pip install -r film/requirements.txt
@@ -37,7 +39,7 @@ Copy the closest numbered folder to a unique number and slug. Edit script.txt an
 
 Use one [composition, border] row per spoken line in layouts.json. For 001 and 002 use full for the large image. To change within a shot use ["full","ivy",0.75,"plates","scroll"]. The first layout covers the first 75% of this example. The catalogue shows 17 page compositions, plus gallery and predella for special detail studies. The ten custom borders are vine, roses, plumes, mosaic, braid, pearls, ivy, diamonds, laurel and scroll. Classic uses the Thrones surround on full images. Native retains a page's own frame. For 003 keep wings and gloss aligned with the page indices in book.py.
 
-## Eight illustrated scenes
+## Ten illustrated scenes
 
 The shared renderer in studio/illuminations.py reads layouts.json before the episode fallback. Copy the corresponding episode art stages and adapt the scene text, cast and time cues to the script. Check stills before rendering. The numbered examples use zero-based shot indices.
 
@@ -46,11 +48,15 @@ The shared renderer in studio/illuminations.py reads layouts.json before the epi
 | diagonal | 003 / 9 | Full scene with a descending figure and coal |
 | wheel | 003 / 3 | Nine choirs with the featured choir at the centre |
 | city | 001 / 9 | Full night skyline leading into the gift |
+| sisters | 001 / standalone | Three figures on decorated gold |
 | canopy | 002 / 12 | Full garden with emerging fruit |
+| caritas | 003 / standalone | Four-lobed emblem of divine love |
 | capital | 003 / 15 | Historiated initial |
 | herbal | 002 / 6 | Illustrated comparison of three fruits |
 | registers_gift | 001 / 15 | Action above and recipients below |
 | margin_isaiah | 003 / 8 | Narration beside a figure in the margin |
+
+For approved plates use ["sisters","mosaic"] in a suitable 001-style shot or ["caritas","pearls"] in 003. Both count as illustrated inserts. Keep the approved v6 timelines intact when previewing them. See [all ten plates](../GOLDEN_EXAMPLES.md) for standalone commands.
 
 Use the wheel for new choir episodes. Set wheel.rank in build.json from 1 (Seraphim) through 9 (Angels), wheel.intro with / for a line break and wheel.cue in seconds from shot start when the name is spoken. Allow 0.54 seconds for the reveal plus time to read the name. The remaining eight figures appear clockwise in rank order. Keep the historical Thrones render reproducible.
 

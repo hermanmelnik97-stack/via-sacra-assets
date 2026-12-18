@@ -157,9 +157,87 @@ def margin_isaiah():
 
 
 
+import cairosvg,io
+def ornament(s,seed):
+ data=cairosvg.svg2png(bytestring=f'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><g stroke-linecap="round" stroke-linejoin="round">{s}</g></svg>'.encode(),scale=1.5)
+ im=Image.open(io.BytesIO(data)).convert('RGBA').resize((1080,1920),Image.Resampling.LANCZOS)
+ ar=paper.roughen(np.array(im),np.random.default_rng(seed),1.2,9)
+ ar[:,:,:3]=tex.pigment(ar[:,:,:3],seed,.31)
+ f.alpha_composite(Image.fromarray(ar))
+def rose(x,y,r,c):
+ return f'<g transform="translate({x} {y}) scale({r/32})" stroke="#43221e" stroke-width="2">'+''.join(f'<path fill="{c}" transform="rotate({a})" d="M0 0 Q-20 -24 0 -31 Q20 -24 0 0Z"/>' for a in range(0,360,60))+'<circle r="10" fill="#ffce6a"/><circle r="4" fill="#682f22"/></g>'
+def leaf(x,y,a,z,c):
+ return f'<g transform="translate({x} {y}) rotate({a}) scale({z})"><path fill="{c}" stroke="#3b241d" stroke-width="3" d="M0 0 Q-7 -26 -30 -42 Q-59 -67 -31 -84 Q-39 -64 -19 -61 Q-27 -90 2 -104 Q-3 -84 17 -71 Q36 -57 19 -38 Q13 -61 5 -51 Q-11 -46 0 0Z"/><path fill="none" stroke="#edc574" stroke-width="2.8" d="M0 0 Q-11 -36 -13 -50 Q-14 -64 -6 -76 M-12 -43 Q-30 -51 -35 -64"/></g>'
+def tracery():
+ s=''
+ for side in [0,1]:
+  s+=f'<g transform="translate({1080*side} 0) scale({1-2*side} 1)">'
+  for w,c in [(10,'#542c22'),(6,'#ffd77b')]:
+   s+=f'<path d="M76 85 Q194 77 165 192 C119 305 31 297 108 423 C189 557 345 400 399 520" stroke="{c}" stroke-width="{w}" fill="none"/>'
+  for x,y,a,z,c in [(94,105,143,.69,'#1d5482'),(156,169,32,.74,'#b53828'),(102,274,0,.65,'#356449'),(96,391,48,.85,'#1e5187'),(145,455,96,.82,'#a6362a'),(206,477,42,.61,'#345842'),(291,462,83,.71,'#215588'),(364,481,143,.53,'#426639')]:
+   s+=leaf(x,y,a,z,c)
+  for x,y,r in [(102,297,28),(214,477,24),(351,486,19)]:s+=rose(x,y,r,'#c64430')
+  s+='</g>'
+ return s
+def field(k):
+ init('gold' if k==4 else jade)
+ s=''
+ for i in range(-1,11):
+  for j in range(-1,16):
+   x=128*i+64*(j%2);y=132*j
+   c='#824925' if k==4 else '#9ac49c'
+   s+=f'<g opacity="{.31 if k==4 else .18}" stroke="{c}" fill="none" stroke-width="2.5"><path d="M{x} {y} q0 43 32 66t32 66M{x} {y} q0 43 -32 66t-32 66"/>'
+   s+=f'<g transform="translate({x+64} {y})"><path fill="{c}" d="M0 -27 Q-13 -13 0 6 Q-21 -23 -24 1 Q-8 -7 0 17 Q8 -7 24 1 Q21 -23 0 6Q13 -13 0 -27Z"/><circle cy="25" r="3"/></g></g>'
+ ornament(s,14)
+def sisters():
+ field(4)
+ ornament(tracery(),7)
+ txt('Three sisters',224,103,blue,w=712);txt('An old legend',351,67,red,face='fell-i')
+ for j,(n,x,y,c) in enumerate([('A',235,821,blue),('D',540,718,wine),('E',845,821,jade)]):
+  for o,col in [(12,ink),(7,red),(3,iv),(0,c)]:
+   r=146+o
+   d.ellipse((x-r,y-r,x+r,y+r),col);d.rectangle((x-r,y,x+r,1490+o),col)
+  for a in np.linspace(math.pi,2*math.pi,19):
+   u=x+132*math.cos(a);v=y+132*math.sin(a);d.ellipse((u-4,v-4,u+4,v+4),gold)
+  for q in range(5):
+   for r in range(9):star(d,x-104+52*q,y+41+r*71,8,(222,175,87),c,4)
+  put(n,x,1442,769 if j==1 else 697,j==2,True)
+  put('ball',x,y-220,96)
+ box(68,1476,1012,1736,blue);txt('A chance to start',1561,69,iv,face='fell');txt('a new life',1653,73,honey,face='fell-i')
+ for x in (154,926):ornament(rose(x,1606,38,'#c44732'),12)
+ ft(c=ink)
+def caritas():
+ field(6)
+ s=''
+ for j in (0,1):
+  for k in (0,1):
+   s+=f'<g transform="translate({1080*j} {1796*k}) scale({1-2*j} {1-2*k})">'
+   for w,c in [(10,'#36261c'),(6,'#ecb653')]:
+    s+=f'<path fill="none" stroke="{c}" stroke-width="{w}" d="M95 824 Q57 595 244 535 C445 436 254 290 146 417 Q33 544 199 549 Q246 542 233 484"/>'
+   for x,y,a,z,c in [(125,700,-5,1.1,'#b94c38'),(175,585,83,.93,'#31639d'),(247,532,65,.78,'#b44637'),(269,388,75,.93,'#2a619a'),(145,417,-37,.8,'#be4d3e'),(116,493,9,.76,'#457c62'),(195,544,-34,.54,'#2b649a')]:s+=leaf(x,y,a,z,c)
+   s+=rose(223,485,36,'#cf4531')+rose(142,614,23,'#f3d9a1')+'</g>'
+ ornament(s,27)
+ txt('Divine love',194,114,honey)
+ line(308,c=gold)
+ for r,c in [(264,ink),(258,gold),(247,red),(228,gold),(222,ink),(216,blue)]:
+  for x,y in [(540,666),(769,898),(540,1130),(311,898)]:d.ellipse((x-r,y-r,x+r,y+r),c)
+  d.rectangle((303,664,775,1132),c)
+ for j in range(72):
+  a=j*math.pi/36
+  r=338+54*math.cos(4*a)+13*(j%2)
+  d.line([(540+v*math.sin(a),898+v*math.cos(a)) for v in (90,r)],fill=(152,125,83) if j%2 else (219,171,83),width=2 if j%2 else 4)
+ for x,y in [(540,666),(769,898),(540,1130),(311,898)]:
+  for a in np.linspace(0,math.tau,56,endpoint=False):
+   u=x+237*math.sin(a);v=y+237*math.cos(a)
+   if min(math.hypot(u-i,v-j) for i,j in [(540,666),(769,898),(540,1130),(311,898)])>229:d.ellipse((u-4,v-4,u+4,v+4),iv)
+ put('caritas',540,911,529)
+ for x,y in [(540,492),(909,908),(540,1300),(162,908)]:star(d,x,y,48,iv)
+ for x in (189,891):put('seraph',x,1486,211,x>540)
+ txt('The fire of',1505,68,iv,face='fell-i');txt('the Seraphim',1655,92,honey);ft(c=iv)
+
 # Static paint is cached within each renderer process. Moving figures stay upright.
 TEMPLATES = {fn.__name__: fn for fn in
-             (diagonal, wheel, city, canopy, capital, herbal, registers_gift, margin_isaiah)}
+             (diagonal, wheel, city, sisters, canopy, caritas, capital, herbal, registers_gift, margin_isaiah)}
 ROWS=json.load(open("layouts.json"))
 CHOIRS="seraph cherub throne dominion virtue power principality archangel angel".split()
 

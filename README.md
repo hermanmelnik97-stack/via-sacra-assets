@@ -1,5 +1,7 @@
 # Via Sacra assets: medieval character kit
 
+**New agent?** Start with [AGENTS.md](AGENTS.md), [art direction](ART_DIRECTION.md), [reference frames](GOLDEN_EXAMPLES.md) and [review](QUALITY_CONTROL.md). Run `bash BOOTSTRAP.sh` followed by `source .venv/bin/activate`.
+
 **Making a film?** Read the [production guide](film/STUDIO.md) and [episode index](film/episodes/README.md). Preview with `python film/build.py 003 still`.
 
 A modular cut-out kit for building figures in the style of a 13th-century manuscript miniature, for the Via Sacra site, films and book pages.

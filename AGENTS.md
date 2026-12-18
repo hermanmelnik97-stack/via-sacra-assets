@@ -1,0 +1,10 @@
+# Via Sacra
+
+For every new video, read [art direction](ART_DIRECTION.md), open the images in [golden examples](GOLDEN_EXAMPLES.md), then read [quality control](QUALITY_CONTROL.md) and [studio workflow](film/STUDIO.md). For figure assembly consult [the kit guide](skill/SKILL.md). The live settings are in [policy.json](film/studio/policy.json). Carry these decisions into scheduled runs.
+
+1. Identify the assigned episode number, approved script, hook, language and requested deliverable. Preserve the wording and one CTA. Flag missing source material or a factual conflict before inventing a replacement. Keep performance cues separate from the printed script.
+2. On a fresh Linux checkout run `bash BOOTSTRAP.sh` from the root, then `source .venv/bin/activate`. The first run downloads dependencies and Kokoro. System packages may require sudo on Debian or Ubuntu. Reuse an existing model directory by exporting KOKORO_DIR before running the script. Keep the variable exported for builds.
+3. Duplicate the closest numbered episode into its own folder. Use 001 for narrative, 002 for comparisons and 003 for angelic orders. Follow film/STUDIO.md. Adapt the art stages, timing, layout rows, printed text, music, metadata and output filename. Inspect every reused scene for old names, captions and numbering.
+4. Plan shots by meaning. Start with the strongest image, mark where a page helps, then check running time. Use voice 16. Use the choir wheel for ranks. Keep the original Thrones project as a material reference.
+5. Run checks, inspect stills and render. Run film/review.py on the final export and perform the full visual and audio review in QUALITY_CONTROL.md. Fix defects, rebuild and repeat. If playback or visual inspection is unavailable, state exactly what remains unverified.
+6. Deliver the requested files with version and review status. Keep generated media, weights, credentials and virtual environments outside version control except for approved reference thumbnails. Publish or update remote branches only within the user's authorization.

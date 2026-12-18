@@ -16,9 +16,12 @@ def main():
     parser.add_argument("episode", help="e.g. 003")
     parser.add_argument("action", choices=["check", "still", "catalog", "video"])
     parser.add_argument("--out", type=Path, default=FILM.parent / "build")
-    parser.add_argument("--models", type=Path, default=Path(os.environ.get("KOKORO_DIR", ".")))
+    parser.add_argument("--models", type=Path, default=Path(os.environ.get("KOKORO_DIR", FILM.parent / ".models")))
     parser.add_argument("--shots", type=int, nargs="+", help="preview selected shots, starting at zero")
+    parser.add_argument("--plate", choices=["04", "06"], help="Render an approved standalone still")
     args = parser.parse_args()
+    if args.plate and (args.action != 'still' or args.shots or args.episode != {'04':'001','06':'003'}[args.plate]):
+        parser.error("Use 001 still --plate 04 or 003 still --plate 06")
     matches = [p for p in (FILM / 'episodes').iterdir() if p.name.split('-')[0] == args.episode and (p/'layouts.json').exists()]
     if len(matches) != 1:
         parser.error("Choose one numbered episode")
@@ -55,7 +58,9 @@ def main():
         run("gcc","-O3","-shared","-fPIC","-o","blend.so","blend.c","-lm")
         for stage in spec['art']:
             py(stage)
-        if args.action == "video":
+        if args.plate:
+            py("plate", args.plate)
+        elif args.action == "video":
             py('music')
             py('film','all')
             run('bash','merge.sh')
@@ -65,6 +70,8 @@ def main():
             py('film','still', *map(str,args.shots or []))
         for pattern in ('*.mp4', 'still/*.jpg', 'ViaSacra_Layouts.jpg', 'captions.srt','timeline.json','vo/dur.json'):
             for path in work.glob(pattern):
+                if args.action != 'video' and path.name in ('captions.srt','timeline.json','dur.json'):
+                    continue
                 path.replace(dest/path.name)
     print(dest)
 
