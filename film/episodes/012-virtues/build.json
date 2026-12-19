@@ -1,0 +1,14 @@
+{
+ "art": [
+  "cast",
+  "design",
+  "details",
+  "garden",
+  "icons"
+ ],
+ "wheel": {
+  "rank": 5,
+  "cue": 4.46,
+  "intro": "We've met the Seraphim, Cherubim,/Thrones and Dominions."
+ }
+}

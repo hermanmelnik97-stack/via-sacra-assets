@@ -5,6 +5,7 @@ See [build instructions and style rules](../STUDIO.md). Use voice 16 for new nar
 * [001 · Saint Nicholas](001-nicholas) · `python film/build.py 001 still`
 * [002 · Forbidden fruit](002-fruit) · `python film/build.py 002 still`
 * [003 · Seraphim](003-seraphim) · `python film/build.py 003 still`
+* [011 · Dominions](011-dominions), [012 · Virtues](012-virtues), [013 · Powers](013-powers): the choir series on the shared toolkit `studio/choir.py` (scenes, folio pages, triads, the nine choirs as three tiers). A new choir episode needs only its film.py, lines, layouts and build.json.
 
 # Reference projects
 
