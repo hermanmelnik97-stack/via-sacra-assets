@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "storage": "google_drive",
+  "folder_id": "1k8iuSzdJilNmBaVvZY3ysyb586Zzw2Bi",
+  "episodes": [
+    {
+      "id": "001",
+      "filename": "ViaSacra_001_Saint_Nicholas_v6.mp4",
+      "drive_file_id": "1s77x8K2hCOCmBUkN3LETs3mh6WaJmdip",
+      "size_bytes": 56545870,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": true
+    },
+    {
+      "id": "002",
+      "filename": "ViaSacra_002_Forbidden_Fruit_v6.mp4",
+      "drive_file_id": "13bfXZ1qMFsRcCWsuXd5uziR_6s-5Lpji",
+      "size_bytes": 45585650,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": true
+    },
+    {
+      "id": "003",
+      "filename": "ViaSacra_003_Seraphim_v6.mp4",
+      "drive_file_id": "1dLAw6h--8BWSUnj35TwRj0upeQjZNY2L",
+      "size_bytes": 48054767,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": true
+    },
+    {
+      "id": "004",
+      "filename": "ViaSacra_004_Jacob_and_Two_Sisters_v4.mp4",
+      "drive_file_id": "1uBcob6SYIE5ktVW7njZbPNTP6cftWrXT",
+      "size_bytes": 32088725,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": true
+    },
+    {
+      "id": "005",
+      "filename": "ViaSacra_005_The_Name_of_Jesus_v4.mp4",
+      "drive_file_id": "1AaCQ7VzyCwM5vcwwmiUshDtoHbVZPylA",
+      "size_bytes": 42055052,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": true
+    },
+    {
+      "id": "006",
+      "filename": "ViaSacra_006_A_Mothers_Prayer.mp4",
+      "drive_file_id": "16IQ8NGGsA6mpNSmyKQn1207ZsYs--xq5",
+      "size_bytes": 31110722,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": false
+    },
+    {
+      "id": "007",
+      "filename": "ViaSacra_007_Dante_Inferno_I_v5.mp4",
+      "drive_file_id": "1lsBcjrYXbF05Qa8OCXzUpGcphoNescO1",
+      "size_bytes": 49846831,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": true
+    },
+    {
+      "id": "008",
+      "filename": "ViaSacra_008_Cains_Wife_v4.mp4",
+      "drive_file_id": "1US5ovr4_IGYfznkmlieyRv3IN95ayApo",
+      "size_bytes": 42598299,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": true
+    },
+    {
+      "id": "009",
+      "filename": "ViaSacra_009_Cherubim_v4.mp4",
+      "drive_file_id": "1vVV0q408CIR1FHmzBvdKtUjOKheUo5k-",
+      "size_bytes": 47604813,
+      "mime_type": "video/mp4",
+      "include_in_video_queue": true
+    }
+  ]
+}
