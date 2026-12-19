@@ -1,0 +1,11 @@
+{
+  "name": "ViaSacra_Example",
+  "cast": {
+    "isaiah": {"head":"m-old-10","body":"s1-02","arms":{"F":"arm2-long-down-a","B":"arm2-long-open-a"}}
+  },
+  "shots":[
+    {"text":"Picture a heavenly creature with six wings.","title":"Seraphim","beat":"hook","layout":"full","border":"roses","background":"sky","items":[{"asset":"creatures/angels/seraph","x":540,"y":850,"h":940}]},
+    {"text":"Isaiah sees them above the throne of God.","title":"Isaiah","beat":"story","layout":"full","border":"roses","background":"interior","items":[{"actor":"isaiah","x":300,"y":1370,"h":850,"base":true},{"asset":"creatures/angels/seraph","x":746,"y":660,"h":510}]},
+    {"text":"The first of the nine traditional angelic orders.","title":"The nine orders","beat":"turn","layout":"wheel","rank":1,"border":"diamonds"}
+  ]
+}

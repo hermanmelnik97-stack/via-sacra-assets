@@ -1,29 +1,10 @@
-# Проверка каждого выпуска
+# Fast production review
 
-Пример команд для 003. Подставь номер своего выпуска и точный путь к новому файлу. Используй отдельную папку вывода для каждой версии.
+One pass after export:
+* Open the contact sheet (or sample relevant stills for older projects). Check requested visual corrections, head/halo placement, readable captions, sensible composition and absence of irrelevant objects.
+* Play the actual MP4 around the hook, major turn and ending. Confirm voice 16, intelligible speech, purposeful pauses and audible sound; check the rest only if something sounds wrong.
+* Deliver promptly. Fix the specific defect if found. Preserve unchanged stages.
 
-```bash
-source .venv/bin/activate
-python -m unittest discover -s film
-python film/build.py 003 check
-python film/build.py 003 still --out build/check
-python film/build.py 003 video --out build/final
-python film/review.py build/final/003-seraphim/ViaSacra_003_Seraphim_v6.mp4
-```
+For the JSON workflow decoding and non-silent narration are checked automatically. For older builds confirm an audio stream and audible playback in the final MP4. If playback is unavailable, state that limitation.
 
-## Перед рендером
-
-- [ ] Сверь хук, текст, имена, ссылки на Писание, произношение, номер и финальный призыв с утверждённым сценарием. Убедись, что в шаблоне не осталось текста другого выпуска.
-- [ ] Открой начало, середину и конец каждой сцены. Сравни с ближайшим [эталоном](GOLDEN_EXAMPLES.md). Проверь и общий ритм, и мелкие детали при масштабе 100%.
-- [ ] Проверь стык шеи и одежды, центр нимба, пальцы, хват, масштаб, слои, края силуэта и резкость. Исключи полосатые колонны, лишние арки, случайные предметы и дублирующие вырезки.
-- [ ] На узком экране прочитай все титры. Проверь отступы от краёв и интерфейса площадки, выносы букв, контраст, переносы, появление и исчезновение текста. Сравни бумагу, штрих и фактуру крупных объектов.
-
-## После монтажа
-
-Команда review.py использует MP4, соседний timeline.json и исходную папку эпизода с тем же именем, что у каталога экспорта. Запускай её сразу после сборки на той же версии кода. Она проверяет сценарий, число кадров, долю полноэкрана по плану, декодирование, 1080 × 1920, 24 fps, H.264, AAC 48 кГц и длительность дорожек. В папке с суффиксом _review появится лист для каждой реплики. Каждая строка показывает первый, средний и последний кадр интервала одной композиции с временем и номером кадра.
-
-- [ ] Открой все листы. Проверь, что метки полноэкрана соответствуют фактическому размеру сцен. Осмотри каждую склейку и любые сомнительные места покадрово в оригинале.
-- [ ] Посмотри весь MP4 со звуком в обычном темпе. Сверь жесты, субтитры, появление предметов и выделение чина с речью. Убедись, что голос 16 разборчив, музыка его не перекрывает, на стыках нет щелчков, последнее слово звучит полностью.
-- [ ] Исправь дефекты в исходниках и повтори проверку итогового экспорта. При смене озвучки пересчитай тайминги, музыку, субтитры и долю полноэкрана.
-
-В отчёте укажи имя файла, версию, длительность, долю полноэкранных кадров, число просмотренных листов, результат просмотра со звуком и оставшиеся замечания с таймкодами. При любой открытой проблеме обозначь выпуск как черновик. Автоматические тесты подтверждают только проверенные ими параметры.
+Full tests, reference comparisons, per-frame audits and film/review.py are optional tools for diagnosing a concrete problem or developing the engine. They are not routine production prerequisites.

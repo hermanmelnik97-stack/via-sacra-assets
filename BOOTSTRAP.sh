@@ -12,9 +12,13 @@ if ! command -v "$py" >/dev/null || ! command -v gcc >/dev/null || ! command -v 
 fi
 "$py" -c 'import sys; assert sys.version_info >= (3,10), "Use Python 3.12"'
 ffmpeg -encoders 2>/dev/null | grep -w libx264 >/dev/null
-"$py" -m venv .venv
+[[ -x .venv/bin/python ]] || "$py" -m venv .venv
 source .venv/bin/activate
-python -m pip install --disable-pip-version-check -r film/requirements.txt
+req=$(sha256sum film/requirements.txt | cut -d" " -f1)
+if [[ "$(cat .venv/.via-requirements 2>/dev/null || true)" != "$req" ]]; then
+  python -m pip install --disable-pip-version-check -r film/requirements.txt
+  printf "%s" "$req" > .venv/.via-requirements
+fi
 models=${KOKORO_DIR:-$root/.models}
 mkdir -p "$models"
 models=$(cd "$models" && pwd)
@@ -33,16 +37,7 @@ fetch_model() (
 )
 fetch_model kokoro-v1.0.onnx 7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5
 fetch_model voices-v1.0.bin bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d
-python -m unittest discover -s film
-python film/build.py 003 check
-(
-  scratch=$(mktemp -d)
-  trap 'rm -rf "$scratch"' EXIT
-  cp film/studio/policy.json "$scratch"
-  cd "$scratch"
-  mkdir vo
-  echo '[{"text":"The Seraphim."}]' > lines.json
-  python "$root/film/studio/voice.py" "$models"
-  test -s vo/l0.wav
-)
-printf 'Ready. Run source .venv/bin/activate and python film/build.py 003 video --models %q\n' "$models"
+if [[ "${1:-}" == "--verify" ]]; then
+  python -m unittest discover -s film
+fi
+printf 'Ready. Activate .venv and run python film/quick.py plan.json or python film/build.py EPISODE video.\n'

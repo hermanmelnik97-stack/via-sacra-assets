@@ -1,6 +1,6 @@
 # Via Sacra · Production guide
 
-Start with the three numbered episodes. Their English narration, shot code, cast, artwork, layout choices and audio cues are versioned together. The original O Emmanuel, Thrones and Loreto remain reference projects. Use the new runner for new work.
+Start with the three numbered episodes. Their English narration, shot code, cast, artwork, layout choices and audio cues are versioned together. The original O Emmanuel, Thrones and Loreto remain reference projects. For routine new work use [QUICK.md](QUICK.md). This longer guide is an optional reference for custom episode development.
 
 ## Clean build
 
@@ -35,7 +35,7 @@ Stills and the composition catalogue use measured timings and work offline witho
 | [002 Forbidden fruit](episodes/002-fruit) | Garden, comparison, etymology, book plates and layout gallery |
 | [003 Seraphim](episodes/003-seraphim) | Full-height scenes, choir wheel, illustrated glosses, manuscript initials and a continuing series |
 
-Copy the closest numbered folder to a unique number and slug. Edit script.txt and lines.json together. Keep the approved hook and wording. Optional performance punctuation affects speech only. Update timing.py, music.py, film.py, layouts.json, output metadata in merge.sh and the art stages in build.json. Episode-local files override shared studio files in the temporary build. For a new narration run studio/voice.py in the episode work directory containing policy.json, lines.json and vo/ with the model directory as its argument, then copy vo/dur.json into durations.json for previews. After a successful video render the same measurements are exported as dur.json. Do not copy previous word timings onto a changed script without checking.
+For a custom scripted episode only, copy the closest numbered folder to a unique number and slug. Edit script.txt and lines.json together. Keep the approved hook and wording. Optional performance punctuation affects speech only. Update timing.py, music.py, film.py, layouts.json, output metadata in merge.sh and the art stages in build.json. Episode-local files override shared studio files in the temporary build. For a new narration run studio/voice.py in the episode work directory containing policy.json, lines.json and vo/ with the model directory as its argument, then copy vo/dur.json into durations.json for previews. After a successful video render the same measurements are exported as dur.json. Do not copy previous word timings onto a changed script without checking.
 
 Use one [composition, border] row per spoken line in layouts.json. For 001 and 002 use full for the large image. To change within a shot use ["full","ivy",0.75,"plates","scroll"]. The first layout covers the first 75% of this example. The catalogue shows 17 page compositions, plus gallery and predella for special detail studies. The ten custom borders are vine, roses, plumes, mosaic, braid, pearls, ivy, diamonds, laurel and scroll. Classic uses the Thrones surround on full images. Native retains a page's own frame. For 003 keep wings and gloss aligned with the page indices in book.py.
 

@@ -5,6 +5,8 @@ description: Build medieval-manuscript style figures and whole scenes (figures h
 
 # Via Sacra figures and scenes
 
+**Video production:** use the repository's film/QUICK.md and AGENTS.md. Assemble via a single JSON plan or an existing numbered episode. The Kit already applies learned attachments; do not re-study the figure rules for each video. Run one assembly and one final review. The detailed figure instructions below are for figure/engine authoring and troubleshooting.
+
 Builds flat, manuscript-style characters by stacking a head, an armless body and two arms from the kit in
 github.com/hermanmelnik97-stack/via-sacra-assets (public, branch `kit-assets`). The rules were learned from 166 figures Herman placed by hand,
 so follow them exactly. Do not improvise placements by eye.

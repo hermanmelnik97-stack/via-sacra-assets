@@ -25,10 +25,12 @@ durations = {}
 lines = json.loads(Path("lines.json").read_text())
 for i, line in enumerate(lines):
     text = line.get("performance", line["text"])
-    pace = "question" if i and "?" in text else "long" if len(text) > 65 else "short"
-    speed = line.get("speed", settings[pace])
+    pace = "question" if "?" in text else "long" if len(text) > 65 else "short"
+    beat = line.get("beat", "story")
+    speed = line.get("speed", settings[pace] * {"hook": .99, "turn": .95, "cta": .96}.get(beat, 1.0))
     audio, rate = kokoro.create(text, style, speed, lang=settings["language"],
-                                clause_pause=.04, sentence_pause=.1)
+                                clause_pause=line.get("clause_pause", .13 if "beat" in line else .04),
+                                sentence_pause=line.get("sentence_pause", .26 if "beat" in line else .1))
     active = np.flatnonzero(abs(audio) > .004)
     if rate != 24000 or len(active) < 560:
         raise ValueError(f"Invalid narration in line {i}")
