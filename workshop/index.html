@@ -346,7 +346,6 @@ async function draw() {
     return () => { const t = tinted(A.id, im, col), k = 2.9 * b.H / m.ref * (A.s || 1);
       ctx.save(); ctx.translate(b.neck[0] + A.x * b.H, b.neck[1] + A.y * b.H); ctx.rotate((A.rot || 0) * Math.PI / 180); if (A.flip) ctx.scale(-1, 1);
       parts.push({ k: A === arm ? 'F' : 'B', m: ctx.getTransform(), x: -m.w * k * .28, y: 0, w: m.w * k, h: m.h * k, src: t });
-      if (dark) ctx.filter = 'brightness(0.8)';
       ctx.drawImage(t, -m.w * k * .28, 0, m.w * k, m.h * k); ctx.filter = 'none';
       if (sel !== 'H' && sel === (A === arm ? 'F' : 'B')) { ctx.strokeStyle = '#f3d27a'; ctx.lineWidth = 3 / v.s; ctx.setLineDash([8 / v.s, 6 / v.s]); ctx.strokeRect(-m.w * k * .28, 0, m.w * k, m.h * k); }
       ctx.restore(); };
@@ -473,6 +472,11 @@ function mkArm(slot, id, body) {
   const side = slot === 'F' ? 'R' : 'L', nat = sideOf(id), flip = nat !== side, raised = isRaised(id), down = /-(down|downfist|downopen)-/.test(id);
   return { ...(slot === 'F' ? ARM0 : BACK0), ...armDef(slot, raised, body, id), id, flip, rot: down && nat === 'R' ? (flip ? -14 : 14) : 0, raised, tint: 'auto' };
 }
+function canonLeft(sv, not, choose) {
+  const C = sv === 'short' ? ['arm2-short-down-c'] : sv === 'bare' ? ['arm2-bare-down-c'] : sv === 'mail' ? ['arm2-mail-open-a', 'arm2-mail-open-b'] : ['arm2-wide-down-b', 'arm2-wide-downfist-b'];
+  const ok = C.filter(i => ARMS[i] && i !== not);
+  return ok.length ? rnd(ok) : choose('L', 0.2, not);
+}
 function randArms(body) {
   const ids = Object.keys(ARMS), pool = (sv, side) => ids.filter(i => sleeveOf(i) === sv && (sideOf(i) === side || bothOf(i)));
   const ok = sv => pool(sv, 'R').length && pool(sv, 'L').length;
@@ -484,8 +488,8 @@ function randArms(body) {
       pick = L => { const w = L.filter(i => isRaised(i) === isUp); return w.length ? w : L; };
     return rnd(nat.length ? pick(nat) : P.length ? pick(P) : ids.filter(i => i !== not)); };
   const a = choose('R', 0.35);
-  // по последним сохранениям: задняя рука — новая левая «согнута» (-c), поднята и за телом
-  const svb = sv === 'wide' ? ['long', 'short'] : [sv], opens = ids.filter(i => /-open-[ab]$/.test(i) && svb.includes(sleeveOf(i)) && sideOf(i) === 'L' && i !== a), b = opens.length && Math.random() < 0.9 ? rnd(opens) : choose('L', 0.9, a);
+  // канон Германа (20.12): левая рука по умолчанию опущена вниз; поднятые и жестикулирующие — только когда фигура что-то держит
+  const b = canonLeft(sv, a, choose);
   return { arm: mkArm('F', a, body), back: mkArm('B', b, body) };
 }
 function load() {

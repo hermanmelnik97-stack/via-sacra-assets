@@ -51,6 +51,9 @@ def is_down(arm_id):
     return any(f'-{p}-' in (arm_id or '') for p in ('down', 'downfist', 'downopen'))
 
 
+CANON_LEFT = {'short': ['arm2-short-down-c'], 'bare': ['arm2-bare-down-c'], 'mail': ['arm2-mail-open-a', 'arm2-mail-open-b'],
+              '*': ['arm2-wide-down-b', 'arm2-wide-downfist-b']}
+
 class Kit:
     def __init__(self, root=ROOT):
         self.root = root
@@ -194,11 +197,12 @@ class Kit:
         a = choose('R', 0.35)
         if not LEFT_ARM:     # Herman 2026-12-10: the kit has no usable left arm (L-tagged arms are right arms; mirrored ones look wrong)
             return dict(F=self.make_arm('F', a, body), B=None)
-        # Herman's saves (2026-12-16): the left arm is an open palm (-open-a/-b) of the same sleeve, raised behind the body;
-        # with a wide sleeve he takes a long or short sleeve instead
-        svb = [sv] if sv != 'wide' else ['long', 'short']
-        opens = [i for i in ids if re.search(r'-open-[ab]$', i) and sleeve(i) in svb and self.side(i) == 'L' and i != a]
-        bb = rng.choice(opens) if opens and rng.random() < .9 else choose('L', 0.9, a)
+        # Herman's canon (2026-12-20): the default left arm hangs down: wide-down-b or wide-downfist-b for sleeves,
+        # short-down-c for a short sleeve, bare-down-c without a sleeve. Raised or gesturing left arms only for an activity
+        # (holding something, talking): render() swaps in a raised arm when the left hand holds a prop.
+        canon = CANON_LEFT.get(sv, CANON_LEFT['*'])
+        canon = [i for i in canon if i in self.arms and i != a]
+        bb = rng.choice(canon) if canon else choose('L', 0.2, a)
         return dict(F=self.make_arm('F', a, body), B=self.make_arm('B', bb, body))
 
     # ------------------------------------------------------------------ valid pairs
@@ -424,7 +428,7 @@ class Kit:
                 continue
             m = self.arms[A['id']]; k = ARM_K * H / m['ref'] * A.get('s', 1)
             parts.append((slot, self.tinted_arm(A['id'], col), dict(tx=nx + A['x'] * H, ty=ny + A['y'] * H, rot=A.get('rot', 0), flip=A.get('flip', False),
-                                                                     x0=-m['w'] * k * ARM_ANCHOR, y0=0, w=m['w'] * k, h=m['h'] * k), 0.8 if slot == 'B' else 1.0))
+                                                                     x0=-m['w'] * k * ARM_ANCHOR, y0=0, w=m['w'] * k, h=m['h'] * k), 1.0))
         PM = self._props(); FIG = 6.8 * H
         hand_pts = {}
         for slot in ('F', 'B'):
@@ -448,7 +452,7 @@ class Kit:
                 gy = im.height - (b['h'] - hand_pts[slot][1]) / ky
                 gx = self._grip(im, dict(grip=[None, gy / im.height]))[0]
             parts.append(('P' + slot, im, dict(tx=hand_pts[slot][0], ty=hand_pts[slot][1], rot=0, flip=False,
-                                               x0=-gx * kx, y0=-gy * ky, w=im.width * kx, h=ph), 0.8 if slot == 'B' else 1.0))
+                                               x0=-gx * kx, y0=-gy * ky, w=im.width * kx, h=ph), 1.0))
         Q = []   # Workshop-style props: {at F|B|free, id, x, y (H from hand / from feet), s, rot, flip, front}
         for q in (props or []):
             if q['at'] != 'free' and q['at'] not in hand_pts: continue

@@ -136,7 +136,7 @@
   "side": "L"
  },
  "arm2-wide-downopen-a": {
-  "side": "L"
+  "side": "R"
  },
  "arm2-wide-downopen-b": {
   "side": "L"
@@ -152,7 +152,7 @@
   "side": "R"
  },
  "arm2-wide-low-b": {
-  "side": "L"
+  "side": "R"
  },
  "arm2-wide-open-a": {
   "side": "L"
@@ -166,34 +166,10 @@
  "arm2-bare-fist-c": {
   "side": "L"
  },
- "arm2-bare-low-c": {
-  "side": "L"
- },
- "arm2-bare-open-c": {
-  "side": "L"
- },
  "arm2-short-down-c": {
   "side": "L"
  },
- "arm2-short-fist-c": {
-  "side": "L"
- },
- "arm2-short-low-c": {
-  "side": "L"
- },
- "arm2-short-open-c": {
-  "side": "L"
- },
- "arm2-wide-down-c": {
-  "side": "L"
- },
- "arm2-wide-fist-c": {
-  "side": "L"
- },
  "arm2-wide-low-c": {
-  "side": "L"
- },
- "arm2-wide-open-c": {
-  "side": "L"
+  "side": "R"
  }
 }
