@@ -5,7 +5,7 @@ description: Build medieval-manuscript style figures and whole scenes (figures h
 
 # Via Sacra figures and scenes
 
-**Video production:** use the repository's film/QUICK.md and AGENTS.md. Assemble via a single JSON plan or an existing numbered episode. The Kit already applies learned attachments; do not re-study the figure rules for each video. Run one assembly and one final review. The detailed figure instructions below are for figure/engine authoring and troubleshooting.
+**Video production:** follow the repository's AGENTS.md: copy the closest numbered episode (014 stories, 011–013 choirs, 002 comparisons). The Kit already applies learned attachments; do not re-study the figure rules for each video. Run one assembly and one final review. The detailed figure instructions below are for figure/engine authoring and troubleshooting.
 
 Builds flat, manuscript-style characters by stacking a head, an armless body and two arms from the kit in
 github.com/hermanmelnik97-stack/via-sacra-assets (public, branch `kit-assets`). The rules were learned from 166 figures Herman placed by hand,
@@ -55,7 +55,7 @@ small things are drawn over the fingers, shafts under them.
 - Two arms always. Right arm = slot F on the viewer's left, usually hanging, enlarged ~1.12. Left arm = slot B on the viewer's right, raised ones go behind the body and further out, drawn 20% darker.
 - Never mirror an arm to make the other side, except arms tagged `both` (`data/arm_tags.json`). Different poses on the two arms are intended.
 - Sleeves are recoloured to the garment colour sampled under the shoulder; bare and mail arms are not.
-- Auto-fit is a very good first guess (median error 0.03 to 0.04 H), not a guarantee: look at every important figure and show Herman a contact sheet before a film depends on it.
+- Auto-fit is a very good first guess (median error 0.03 to 0.04 H), not a guarantee: check the cast once; do not wait for approval before a film.
 
 ## Working with Herman
 He writes Russian/Ukrainian, wants results and decisions, not option lists, and checks by looking at images. He corrects figures in the Workshop artifact
@@ -70,4 +70,4 @@ Read `film/STUDIO.md`, `film/studio/policy.json` and `film/episodes/README.md` b
 
 - Use the single approved narrator **16 · Lewis Subtle** in `film/studio/voice.py`. Never substitute a legacy example voice. Run `python film/build.py 003 video --models /path/to/kokoro` with local v1.0 model and voices. See the production guide for setup.
 - Treat min_fullscreen_share as a configurable lower bound on time. Give story art as much space as needed. Vary the other pages with the composition library and meaningful manuscript inserts. Use Thrones paper, ink and initials. For angel ranks use the wheel in 003. Set rank, intro and cue for the narration. Retire the drum for new episodes. Avoid duplicate frames, meaningless detail crops, floating props, overly smooth vector art, blurred enlargements and striped columns.
-- Run `python film/build.py 002 catalog` to see page options. Use `python film/build.py 003 check` and `python film/build.py 003 still` for preflight, substituting the episode number. Inspect every shot, especially hands, necks, halos and lettering. Check sound, duration and the final reveal after rendering.
+- Run `python film/build.py 002 catalog` to see page options. One `still` pass, then `video`. No repeated preflight rounds or per-shot inspections.

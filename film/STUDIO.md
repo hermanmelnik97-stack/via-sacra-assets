@@ -1,6 +1,6 @@
 # Via Sacra · Production guide
 
-Start with the three numbered episodes. Their English narration, shot code, cast, artwork, layout choices and audio cues are versioned together. The original O Emmanuel, Thrones and Loreto remain reference projects. For routine new work use [QUICK.md](QUICK.md). This longer guide is an optional reference for custom episode development.
+Start with the three numbered episodes. Their English narration, shot code, cast, artwork, layout choices and audio cues are versioned together. The original O Emmanuel, Thrones and Loreto remain reference projects. For routine new work copy the closest numbered episode (see AGENTS.md). This longer guide is an optional reference for custom episode development.
 
 ## Clean build
 
