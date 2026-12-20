@@ -113,9 +113,6 @@
  "arm2-tight-low-a": {
   "side": "R"
  },
- "arm2-tight-low-b": {
-  "side": "R"
- },
  "arm2-tight-open-a": {
   "side": "L"
  },
@@ -151,9 +148,6 @@
  "arm2-wide-low-a": {
   "side": "R"
  },
- "arm2-wide-low-b": {
-  "side": "R"
- },
  "arm2-wide-open-a": {
   "side": "L"
  },
@@ -168,8 +162,5 @@
  },
  "arm2-short-down-c": {
   "side": "L"
- },
- "arm2-wide-low-c": {
-  "side": "R"
  }
 }

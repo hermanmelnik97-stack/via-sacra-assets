@@ -353,16 +353,6 @@
    308.0
   ]
  },
- "arm2-tight-low-b": {
-  "w": 185,
-  "h": 280,
-  "notint": false,
-  "ref": 352,
-  "hand": [
-   162.4,
-   250.8
-  ]
- },
  "arm2-tight-fist-b": {
   "w": 198,
   "h": 200,
@@ -473,16 +463,6 @@
    228.5
   ]
  },
- "arm2-wide-low-b": {
-  "w": 149,
-  "h": 198,
-  "notint": false,
-  "ref": 259,
-  "hand": [
-   127.8,
-   154.1
-  ]
- },
  "arm2-wide-fist-b": {
   "w": 134,
   "h": 169,
@@ -522,15 +502,6 @@
    173.5
   ],
   "notint": true
- },
- "arm2-wide-low-c": {
-  "w": 219,
-  "h": 271,
-  "ref": 352,
-  "hand": [
-   189.8,
-   223.5
-  ]
  },
  "arm2-short-down-c": {
   "w": 124,
