@@ -299,6 +299,7 @@ class Kit:
         st = {}
         for r in recs:
             if r['body'] not in self.bodies: continue
+            if any(a and a.get('id') not in self.arms for a in (r.get('arm'), r.get('back'))): continue
             hp = self.hand_points(r['body'], {'F': r.get('arm'), 'B': r.get('back')}); H = self.bodies[r['body']]['H']
             for q in r['props']:
                 if q['at'] == 'free' or q['at'] not in hp: continue
