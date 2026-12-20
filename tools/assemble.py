@@ -54,6 +54,22 @@ def is_down(arm_id):
 CANON_LEFT = {'short': ['arm2-short-down-c'], 'bare': ['arm2-bare-down-c'], 'mail': ['arm2-mail-open-a', 'arm2-mail-open-b'],
               '*': ['arm2-wide-down-b', 'arm2-wide-downfist-b']}
 
+SHEET_SLEEVE = {'s18': 'bare', 's19': 'bare', 's20': 'short', 's21': 'bare', 's22': 'tight', 's23': 'tight'}
+
+def _skin(p):
+    r, g, b = p[..., 0], p[..., 1], p[..., 2]
+    return (p[..., 3] > 200) & (r > g) & (g >= b) & (r - b > 22) & ((r + g + b) / 3 > 95)
+
+def skin_like(img, ref):
+    """shift the skin of img to the median skin colour of ref (cloth and ink untouched)"""
+    a = np.array(img).astype(np.float32); r = np.array(ref).astype(np.float32)
+    ma, mr = _skin(a), _skin(r)
+    if ma.sum() < 30 or mr.sum() < 30:
+        return img
+    gain = np.median(r[mr][:, :3], 0) / np.maximum(1, np.median(a[ma][:, :3], 0))
+    a[..., :3] = np.where(ma[..., None], np.clip(a[..., :3] * gain, 0, 255), a[..., :3])
+    return Image.fromarray(a.astype(np.uint8), 'RGBA')
+
 class Kit:
     def __init__(self, root=ROOT):
         self.root = root
@@ -177,16 +193,24 @@ class Kit:
         rot = (-LEAN if flip else LEAN) if (is_down(arm_id) and nat == 'R') else 0
         return dict(id=arm_id, flip=flip, rot=rot, raised=raised, **self.arm_default(slot, raised, body, arm_id))
 
+    def body_sleeve(self, body):
+        """the sleeve that matches this body: the one Herman put on it most often in the Workshop, else the one most
+        used on its sheet, else the sheet's known cut (armour and Egyptian dress bare-armed, children short, modern tight)"""
+        from collections import Counter
+        mine = Counter(f['id'].split('-')[1] for f in self.arm_fits if f['body'] == body and f['slot'] == 'F')
+        if mine: return mine.most_common(1)[0][0]
+        sheet = body.split('-')[0]
+        if sheet in SHEET_SLEEVE: return SHEET_SLEEVE[sheet]
+        near = Counter(f['id'].split('-')[1] for f in self.arm_fits if f['body'].split('-')[0] == sheet and f['slot'] == 'F')
+        return near.most_common(1)[0][0] if near else 'long'
+
     def random_arms(self, body, rng):
         ids = list(self.arms)
         sleeve = lambda i: i.split('-')[1]
         pool = lambda sv, side: [i for i in ids if sleeve(i) == sv and (self.side(i) == side or self.both(i))]
         ok = lambda sv: pool(sv, 'R') and pool(sv, 'L')
-        used = [sleeve(a['id']) for f in self.arm_fits if f['body'] == body for a in [f]]   # sleeve already used on this body
-        used = [s for s in used if ok(s)]
-        allsl = sorted({sleeve(i) for i in ids})
-        plain = [s for s in allsl if ok(s) and s not in ('bare', 'mail')]
-        sv = rng.choice(used) if used else rng.choice(plain or [s for s in allsl if ok(s)])
+        sv = self.body_sleeve(body)
+        if not ok(sv): sv = 'long'
 
         def choose(side, p_raised, not_id=None):
             P = [i for i in pool(sv, side) if i != not_id]
@@ -422,12 +446,15 @@ class Kit:
         parts = []   # (z-name, image, matrix-args, brightness)
         parts.append(('head', him, dict(tx=hx, ty=hy, rot=fit['rot'], flip=False, x0=-hw / 2, y0=-hh, w=hw, h=hh), 1.0))
         col = tint or self.shoulder_color(body)
+        tinted = {s: self.tinted_arm(arms[s]['id'], col) for s in ('F', 'B') if arms.get(s)}
+        if 'F' in tinted and 'B' in tinted:          # the left-arm drawings have paler, greyer skin: match it to the right hand
+            tinted['B'] = skin_like(tinted['B'], tinted['F'])
         for slot in ('F', 'B'):
             A = arms.get(slot)
             if not A:
                 continue
             m = self.arms[A['id']]; k = ARM_K * H / m['ref'] * A.get('s', 1)
-            parts.append((slot, self.tinted_arm(A['id'], col), dict(tx=nx + A['x'] * H, ty=ny + A['y'] * H, rot=A.get('rot', 0), flip=A.get('flip', False),
+            parts.append((slot, tinted[slot], dict(tx=nx + A['x'] * H, ty=ny + A['y'] * H, rot=A.get('rot', 0), flip=A.get('flip', False),
                                                                      x0=-m['w'] * k * ARM_ANCHOR, y0=0, w=m['w'] * k, h=m['h'] * k), 1.0))
         PM = self._props(); FIG = 6.8 * H
         hand_pts = {}

@@ -480,9 +480,13 @@ function canonLeft(sv, not, choose) {
 function randArms(body) {
   const ids = Object.keys(ARMS), pool = (sv, side) => ids.filter(i => sleeveOf(i) === sv && (sideOf(i) === side || bothOf(i)));
   const ok = sv => pool(sv, 'R').length && pool(sv, 'L').length;
-  const used = all().filter(f => f.body === body).flatMap(f => [f.arm, f.back]).filter(a => a && ARMS[a.id]).map(a => sleeveOf(a.id)).filter(ok);
-  const plain = [...new Set(ids.map(sleeveOf))].filter(sv => ok(sv) && sv !== 'bare' && sv !== 'mail');
-  const sv = used.length ? rnd(used) : rnd(plain.length ? plain : [...new Set(ids.map(sleeveOf))].filter(ok));
+  // рукав под тело: какой Герман чаще ставил на это тело, иначе на этот лист, иначе известный крой листа
+  const most = L => { const c = {}; L.forEach(x => c[x] = (c[x] || 0) + 1); return Object.keys(c).sort((p, q) => c[q] - c[p])[0]; };
+  const SHEET = { s18: 'bare', s19: 'bare', s20: 'short', s21: 'bare', s22: 'tight', s23: 'tight' }, sheet = body.split('-')[0];
+  const mine = all().filter(f => f.body === body && f.arm && ARMS[f.arm.id]).map(f => sleeveOf(f.arm.id));
+  const near = all().filter(f => f.body.split('-')[0] === sheet && f.arm && ARMS[f.arm.id]).map(f => sleeveOf(f.arm.id));
+  let sv = mine.length ? most(mine) : SHEET[sheet] || (near.length ? most(near) : 'long');
+  if (!ok(sv)) sv = 'long';
   // своя сторона важнее зеркальных «обе стороны»; одна и та же рука на обе стороны не ставится никогда
   const choose = (side, pRaised, not) => { const P = pool(sv, side).filter(i => i !== not), nat = P.filter(i => sideOf(i) === side && !bothOf(i)), isUp = Math.random() < pRaised,
       pick = L => { const w = L.filter(i => isRaised(i) === isUp); return w.length ? w : L; };
