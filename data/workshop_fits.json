@@ -11546,5 +11546,3192 @@
   ],
   "rot": 0,
   "scale": 1.54
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-short-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.632,
+   "y": 0.053
+  },
+  "at": 1797807404962,
+  "back": {
+   "flip": false,
+   "front": false,
+   "id": "arm2-short-down-c",
+   "raised": false,
+   "rot": 0,
+   "s": 0.94,
+   "tint": "auto",
+   "x": 0.714,
+   "y": -0.032
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-short-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-short-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": -0.003,
+   "dy": 0.056,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": false,
+     "id": "weapons-tools/shepherd-crook",
+     "rot": 0,
+     "s": 0.45,
+     "x": -0.208,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.45
+  },
+  "body": "s20-04",
+  "changed": [
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "левая рука масштаб",
+   "левая рука за телом",
+   "shepherd crook сдвинут",
+   "shepherd crook повёрнут"
+  ],
+  "dx": -0.003,
+  "dy": 0.056,
+  "head": "child-11",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "weapons-tools/shepherd-crook",
+    "rot": 37.5,
+    "s": 0.45,
+    "x": 0.19,
+    "y": -0.421
+   }
+  ],
+  "rot": 0,
+  "scale": 1.45
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-short-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.62,
+   "y": 0.037
+  },
+  "at": 1797807278661,
+  "back": {
+   "flip": false,
+   "front": false,
+   "id": "arm2-short-down-c",
+   "raised": false,
+   "rot": 0,
+   "s": 0.965,
+   "tint": "auto",
+   "x": 0.705,
+   "y": -0.049
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-short-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-short-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.093,
+   "dy": -0.112,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": false,
+     "id": "weapons-tools/shepherd-crook",
+     "rot": 0,
+     "s": 0.45,
+     "x": -0.208,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s20-09",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "левая рука масштаб",
+   "левая рука за телом",
+   "shepherd crook сдвинут",
+   "shepherd crook масштаб",
+   "shepherd crook повёрнут"
+  ],
+  "dx": -0.003,
+  "dy": 0.056,
+  "head": "child-11",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "weapons-tools/shepherd-crook",
+    "rot": 43.3,
+    "s": 0.496,
+    "x": 0.066,
+    "y": -0.247
+   }
+  ],
+  "rot": 0,
+  "scale": 1.45
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-low-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.958,
+   "y": 0.115
+  },
+  "at": 1797807667533,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 1.123,
+   "y": 0.114
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-low-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.871,
+    "y": 0.115
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.837,
+    "y": 0.128
+   },
+   "dx": -0.053,
+   "dy": -0.015,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "liturgy-passion/tablets-of-law",
+     "rot": 0,
+     "s": 1,
+     "x": 0.09,
+     "y": 0.074
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s21-08",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "голова над воротом",
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "tablets of law сдвинут"
+  ],
+  "dx": -0.17,
+  "dy": 0.1,
+  "head": "grotesque-08",
+  "over": true,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "liturgy-passion/tablets-of-law",
+    "rot": 0,
+    "s": 1,
+    "x": 0.195,
+    "y": 0.012
+   }
+  ],
+  "rot": 0,
+  "scale": 1.55
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-low-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -1.081,
+   "y": 0.112
+  },
+  "at": 1797807978934,
+  "back": {
+   "flip": false,
+   "front": false,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.796,
+   "y": 0.166
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-low-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.914,
+    "y": 0.115
+   },
+   "back": {
+    "flip": false,
+    "front": false,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.796,
+    "y": 0.166
+   },
+   "dx": 0.094,
+   "dy": -0.104,
+   "kind": "save",
+   "over": false,
+   "props": [],
+   "rot": 0,
+   "scale": 1.35
+  },
+  "body": "s13-06",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "правая рука сдвинута"
+  ],
+  "dx": 0.162,
+  "dy": -0.06,
+  "head": "grotesque-09",
+  "over": false,
+  "props": [],
+  "rot": 0,
+  "scale": 1.619
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.799,
+   "y": 0.121
+  },
+  "at": 1797807507746,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.8,
+   "y": 0.07
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.295,
+   "dy": -0.117,
+   "kind": "auto",
+   "over": true,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "weapons-tools/staff",
+     "rot": 16.3,
+     "s": 0.45,
+     "x": 0.033,
+     "y": 0.016
+    }
+   ],
+   "rot": 0,
+   "scale": 1.57
+  },
+  "body": "s16-02",
+  "changed": [
+   "голова под воротом",
+   "правая рука сдвинута",
+   "staff сдвинут"
+  ],
+  "dx": 0.295,
+  "dy": -0.117,
+  "head": "grotesque-11",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "weapons-tools/staff",
+    "rot": 16.3,
+    "s": 0.45,
+    "x": -0.048,
+    "y": -0.045
+   }
+  ],
+  "rot": 0,
+  "scale": 1.57
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-low-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.914,
+   "y": 0.115
+  },
+  "at": 1797807676098,
+  "back": {
+   "flip": false,
+   "front": false,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.784,
+   "y": 0.066
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-low-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.914,
+    "y": 0.115
+   },
+   "back": {
+    "flip": false,
+    "front": false,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.784,
+    "y": 0.066
+   },
+   "dx": 0.187,
+   "dy": -0.117,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "liturgy-passion/sling",
+     "rot": 85.7,
+     "s": 1.571,
+     "x": -0.067,
+     "y": 0.669
+    }
+   ],
+   "rot": 0,
+   "scale": 1.32
+  },
+  "body": "s8-06",
+  "changed": [],
+  "dx": 0.187,
+  "dy": -0.117,
+  "head": "grotesque-12",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "liturgy-passion/sling",
+    "rot": 85.7,
+    "s": 1.571,
+    "x": -0.067,
+    "y": 0.669
+   }
+  ],
+  "rot": 0,
+  "scale": 1.32
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-fist-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.839,
+   "y": 0.115
+  },
+  "at": 1797807989766,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.8,
+   "y": 0.07
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-fist-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.839,
+    "y": 0.115
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.093,
+   "dy": -0.112,
+   "kind": "auto",
+   "over": true,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "household/bread",
+     "rot": 0,
+     "s": 0.699,
+     "x": -0.097,
+     "y": -0.133
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s6-09",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "bread сдвинут"
+  ],
+  "dx": 0.016,
+  "dy": -0.141,
+  "head": "grotesque-13",
+  "over": true,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "household/bread",
+    "rot": 0,
+    "s": 0.699,
+    "x": 0.059,
+    "y": 0.065
+   }
+  ],
+  "rot": 0,
+  "scale": 1.489
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-tight-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.88,
+   "y": 0.06
+  },
+  "at": 1797808038632,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.8,
+   "y": 0.07
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-tight-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.01,
+   "dy": -0.148,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "household/purse-red",
+     "rot": 0,
+     "s": 1.35,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.49
+  },
+  "body": "s9-07",
+  "changed": [
+   "purse red сдвинут",
+   "purse red за рукой"
+  ],
+  "dx": 0.01,
+  "dy": -0.148,
+  "head": "grotesque-13",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "household/purse-red",
+    "rot": 0,
+    "s": 1.35,
+    "x": 0.009,
+    "y": -0.185
+   }
+  ],
+  "rot": 0,
+  "scale": 1.49
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-fist-b",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -1.199,
+   "y": 0.206
+  },
+  "at": 1797807614435,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.8,
+   "y": 0.145
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-fist-b",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -1.297,
+    "y": 0.103
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.093,
+   "dy": -0.113,
+   "kind": "auto",
+   "over": true,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": true,
+     "id": "weapons-tools/shield-round",
+     "rot": 0,
+     "s": 1.3,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s14-00",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "shield round сдвинут",
+   "shield round масштаб"
+  ],
+  "dx": 0.341,
+  "dy": 0.016,
+  "head": "grotesque-17",
+  "over": true,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": true,
+    "id": "weapons-tools/shield-round",
+    "rot": 0,
+    "s": 1.041,
+    "x": 0.153,
+    "y": 0.087
+   }
+  ],
+  "rot": 0,
+  "scale": 1.517
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.88,
+   "y": 0.062
+  },
+  "at": 1797807437912,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-c",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 1.01,
+   "y": 0.119
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.062
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 1.01,
+    "y": 0.119
+   },
+   "dx": 0.082,
+   "dy": -0.152,
+   "kind": "save",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "liturgy-passion/spear",
+     "rot": 20.2,
+     "s": 0.45,
+     "x": 0.197,
+     "y": -0.236
+    }
+   ],
+   "rot": 0,
+   "scale": 1.37
+  },
+  "body": "s18-04",
+  "changed": [
+   "голова сдвинута",
+   "голова над воротом"
+  ],
+  "dx": 0.151,
+  "dy": -0.139,
+  "head": "m-mix-03",
+  "over": true,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "liturgy-passion/spear",
+    "rot": 20.2,
+    "s": 0.45,
+    "x": 0.197,
+    "y": -0.236
+   }
+  ],
+  "rot": 0,
+  "scale": 1.37
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.286,
+   "tint": "auto",
+   "x": -0.893,
+   "y": -0.007
+  },
+  "at": 1797807826298,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-c",
+   "raised": false,
+   "rot": 0,
+   "s": 1.028,
+   "tint": "auto",
+   "x": 1.018,
+   "y": 0.071
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.286,
+    "tint": "auto",
+    "x": -0.893,
+    "y": -0.007
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 1.028,
+    "tint": "auto",
+    "x": 1.018,
+    "y": 0.071
+   },
+   "dx": 0.195,
+   "dy": -0.189,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "weapons-tools/staff",
+     "rot": 16.3,
+     "s": 0.45,
+     "x": 0.033,
+     "y": 0.016
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s19-08",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "голова над воротом"
+  ],
+  "dx": 0.163,
+  "dy": -0.143,
+  "head": "m-mix-04",
+  "over": true,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "weapons-tools/staff",
+    "rot": 16.3,
+    "s": 0.45,
+    "x": 0.033,
+    "y": 0.016
+   }
+  ],
+  "rot": 0,
+  "scale": 1.413
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.193,
+   "tint": "auto",
+   "x": -0.718,
+   "y": 0.113
+  },
+  "at": 1797807944749,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.825,
+   "y": 0.151
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.825,
+    "y": 0.151
+   },
+   "dx": 0.06,
+   "dy": -0.09,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": true,
+     "id": "weapons-tools/shield-cross",
+     "rot": 0,
+     "s": 1.3,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.36
+  },
+  "body": "s13-09",
+  "changed": [
+   "правая рука сдвинута",
+   "правая рука масштаб",
+   "shield cross сдвинут",
+   "shield cross повёрнут"
+  ],
+  "dx": 0.06,
+  "dy": -0.09,
+  "head": "m-mix-20",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": true,
+    "id": "weapons-tools/shield-cross",
+    "rot": 42.7,
+    "s": 1.3,
+    "x": -0.032,
+    "y": -0.187
+   }
+  ],
+  "rot": 0,
+  "scale": 1.36
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.286,
+   "tint": "auto",
+   "x": -0.893,
+   "y": -0.007
+  },
+  "at": 1797807934499,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-c",
+   "raised": false,
+   "rot": 0,
+   "s": 1.028,
+   "tint": "auto",
+   "x": 1.018,
+   "y": 0.071
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.286,
+    "tint": "auto",
+    "x": -0.893,
+    "y": -0.007
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 1.028,
+    "tint": "auto",
+    "x": 1.018,
+    "y": 0.071
+   },
+   "dx": 0.093,
+   "dy": -0.112,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "household/sack",
+     "rot": 0,
+     "s": 1.119,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s19-04",
+  "changed": [],
+  "dx": 0.093,
+  "dy": -0.112,
+  "head": "m-mix-27",
+  "over": false,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "household/sack",
+    "rot": 0,
+    "s": 1.119,
+    "x": 0,
+    "y": 0
+   }
+  ],
+  "rot": 0,
+  "scale": 1.38
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.286,
+   "tint": "auto",
+   "x": -0.893,
+   "y": -0.007
+  },
+  "at": 1797807587672,
+  "back": {
+   "flip": true,
+   "front": true,
+   "id": "arm2-bare-down-b",
+   "raised": false,
+   "rot": -14,
+   "s": 1.057,
+   "tint": "auto",
+   "x": 0.972,
+   "y": 0.278
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.003,
+   "dy": -0.086,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "saint-symbols/crown-of-thorns-2",
+     "rot": 0,
+     "s": 1.35,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.31
+  },
+  "body": "s21-00",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "голова над воротом",
+   "правая рука сдвинута",
+   "правая рука масштаб",
+   "левая рука: bare-down-c → bare-down-b",
+   "левая рука сдвинута",
+   "левая рука повёрнута",
+   "левая рука масштаб",
+   "левая рука отзеркалена",
+   "crown of thorns 2 сдвинут",
+   "crown of thorns 2 за рукой"
+  ],
+  "dx": 0.131,
+  "dy": -0.123,
+  "head": "m-mix-30",
+  "over": true,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": false,
+    "id": "saint-symbols/crown-of-thorns-2",
+    "rot": 0,
+    "s": 1.35,
+    "x": 0.157,
+    "y": 0.764
+   }
+  ],
+  "rot": 0,
+  "scale": 1.514
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-tight-fist-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.596,
+   "y": 0.32
+  },
+  "at": 1797807641799,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.85,
+   "y": -0.021
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-tight-fist-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.786,
+    "y": 0.115
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.825,
+    "y": 0.132
+   },
+   "dx": 0.121,
+   "dy": -0.125,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "liturgy-passion/crown",
+     "rot": -13,
+     "s": 1.381,
+     "x": -1.865,
+     "y": -3.475
+    }
+   ],
+   "rot": -8.5,
+   "scale": 1.13
+  },
+  "body": "s1-11",
+  "changed": [
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "crown сдвинут",
+   "crown масштаб",
+   "crown повёрнут"
+  ],
+  "dx": 0.121,
+  "dy": -0.125,
+  "head": "m-mix-34",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": true,
+    "id": "liturgy-passion/crown",
+    "rot": -13.4,
+    "s": 1.281,
+    "x": -0.955,
+    "y": -3.115
+   }
+  ],
+  "rot": -8.5,
+  "scale": 1.13
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downopen-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.055,
+   "tint": "auto",
+   "x": -1.214,
+   "y": -0.041
+  },
+  "at": 1797807296595,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.978,
+   "y": 0.14
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downopen-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.055,
+    "tint": "auto",
+    "x": -1.156,
+    "y": 0.031
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": -0.032,
+   "dy": -0.135,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "liturgy-passion/sponge-on-reed",
+     "rot": 0,
+     "s": 0.4,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.47
+  },
+  "body": "s1-06",
+  "changed": [
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "sponge on reed сдвинут",
+   "sponge on reed повёрнут"
+  ],
+  "dx": -0.032,
+  "dy": -0.135,
+  "head": "m-mix-35",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "liturgy-passion/sponge-on-reed",
+    "rot": 38.9,
+    "s": 0.4,
+    "x": 0.364,
+    "y": -0.039
+   }
+  ],
+  "rot": 0,
+  "scale": 1.47
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-tight-down-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.2,
+   "tint": "auto",
+   "x": -0.909,
+   "y": 0.338
+  },
+  "at": 1797807930867,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.85,
+   "y": 0.124
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-tight-down-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.2,
+    "tint": "auto",
+    "x": -0.909,
+    "y": 0.338
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.85,
+    "y": 0.124
+   },
+   "dx": 0.131,
+   "dy": -0.117,
+   "kind": "save",
+   "over": true,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": false,
+     "id": "weapons-tools/sword-gold",
+     "rot": 0,
+     "s": 0.62,
+     "x": -0.001,
+     "y": -0.03
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s14-04",
+  "changed": [],
+  "dx": 0.131,
+  "dy": -0.117,
+  "head": "m-mix-36",
+  "over": true,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": false,
+    "id": "weapons-tools/sword-gold",
+    "rot": 0,
+    "s": 0.62,
+    "x": -0.001,
+    "y": -0.03
+   }
+  ],
+  "rot": 0,
+  "scale": 1.38
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-low-b",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -1.182,
+   "y": 0.115
+  },
+  "at": 1797807492563,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.8,
+   "y": 0.07
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-low-b",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.839,
+    "y": 0.115
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.108,
+   "dy": -0.054,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "liturgy-passion/palm",
+     "rot": 0,
+     "s": 1,
+     "x": 0,
+     "y": 0.027
+    }
+   ],
+   "rot": 0,
+   "scale": 1.89
+  },
+  "body": "s11-02",
+  "changed": [
+   "голова сдвинута",
+   "правая рука сдвинута",
+   "palm сдвинут"
+  ],
+  "dx": -0.007,
+  "dy": -0.059,
+  "head": "m-mix-39",
+  "over": false,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "liturgy-passion/palm",
+    "rot": 0,
+    "s": 1,
+    "x": 0.172,
+    "y": 0.035
+   }
+  ],
+  "rot": 0,
+  "scale": 1.89
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.88,
+   "y": 0.06
+  },
+  "at": 1797807672916,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.8,
+   "y": 0.07
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.042,
+   "dy": -0.093,
+   "kind": "auto",
+   "over": true,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "saint-symbols/crucifix-tall",
+     "rot": 0,
+     "s": 0.4,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.65
+  },
+  "body": "s11-06",
+  "changed": [
+   "голова сдвинута"
+  ],
+  "dx": 0.017,
+  "dy": -0.219,
+  "head": "m-mix-39",
+  "over": true,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "saint-symbols/crucifix-tall",
+    "rot": 0,
+    "s": 0.4,
+    "x": 0,
+    "y": 0
+   }
+  ],
+  "rot": 0,
+  "scale": 1.65
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.286,
+   "tint": "auto",
+   "x": -0.893,
+   "y": -0.007
+  },
+  "at": 1797807809298,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-bare-down-c",
+   "raised": false,
+   "rot": 0,
+   "s": 1.057,
+   "tint": "auto",
+   "x": 1.025,
+   "y": 0.024
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.286,
+    "tint": "auto",
+    "x": -0.893,
+    "y": -0.007
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-bare-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 1.057,
+    "tint": "auto",
+    "x": 1.025,
+    "y": 0.024
+   },
+   "dx": 0.279,
+   "dy": -0.108,
+   "kind": "save",
+   "over": true,
+   "props": [],
+   "rot": -13,
+   "scale": 1.639
+  },
+  "body": "s21-00",
+  "changed": [],
+  "dx": 0.279,
+  "dy": -0.108,
+  "head": "m-mix-40",
+  "over": true,
+  "props": [],
+  "rot": -13,
+  "scale": 1.639
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-tight-fist-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.662,
+   "y": 0.475
+  },
+  "at": 1797808018349,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 1.219,
+   "y": 0.457
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-tight-fist-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.662,
+    "y": 0.475
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 1.219,
+    "y": 0.457
+   },
+   "dx": 0.287,
+   "dy": 0.024,
+   "kind": "save",
+   "over": true,
+   "props": [],
+   "rot": -13,
+   "scale": 1.586
+  },
+  "body": "s22-07",
+  "changed": [],
+  "dx": 0.287,
+  "dy": 0.024,
+  "head": "m-mix-40",
+  "over": true,
+  "props": [],
+  "rot": -13,
+  "scale": 1.586
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -1.168,
+   "y": -0.079
+  },
+  "at": 1797807472280,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.751,
+   "y": -0.046
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -1.168,
+    "y": -0.079
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.751,
+    "y": -0.046
+   },
+   "dx": -0.01,
+   "dy": -0.163,
+   "kind": "save",
+   "over": true,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "household/scroll",
+     "rot": 40.5,
+     "s": 1,
+     "x": 0.192,
+     "y": 0.109
+    }
+   ],
+   "rot": 0,
+   "scale": 1.64
+  },
+  "body": "s6-08",
+  "changed": [
+   "голова сдвинута"
+  ],
+  "dx": 0.056,
+  "dy": -0.106,
+  "head": "m-mix-42",
+  "over": true,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "household/scroll",
+    "rot": 40.5,
+    "s": 1,
+    "x": 0.192,
+    "y": 0.109
+   }
+  ],
+  "rot": 0,
+  "scale": 1.64
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downopen-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.055,
+   "tint": "auto",
+   "x": -1.364,
+   "y": 0.082
+  },
+  "at": 1797808056981,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.916,
+   "y": 0.107
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downopen-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.055,
+    "tint": "auto",
+    "x": -1.214,
+    "y": 0.031
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.85,
+    "y": 0.124
+   },
+   "dx": -0.01,
+   "dy": -0.163,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": false,
+     "id": "liturgy-passion/staff",
+     "rot": 0,
+     "s": 0.45,
+     "x": -0.199,
+     "y": 0.055
+    }
+   ],
+   "rot": 0,
+   "scale": 1.64
+  },
+  "body": "s7-06",
+  "changed": [
+   "голова сдвинута",
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "staff сдвинут",
+   "staff повёрнут"
+  ],
+  "dx": -0.048,
+  "dy": -0.176,
+  "head": "m-mix-42",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "liturgy-passion/staff",
+    "rot": 36.7,
+    "s": 0.45,
+    "x": 0.232,
+    "y": -0.194
+   }
+  ],
+  "rot": 0,
+  "scale": 1.64
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-low-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -1.009,
+   "y": 0.097
+  },
+  "at": 1797807376013,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.825,
+   "y": 0.151
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-low-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.855,
+    "y": 0.115
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.825,
+    "y": 0.151
+   },
+   "dx": 0.093,
+   "dy": -0.112,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "weapons-tools/crossbow",
+     "rot": 0,
+     "s": 1.35,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s13-09",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "правая рука сдвинута",
+   "crossbow сдвинут",
+   "crossbow повёрнут",
+   "crossbow за рукой"
+  ],
+  "dx": 0.244,
+  "dy": -0.176,
+  "head": "m-mix-44",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "weapons-tools/crossbow",
+    "rot": 52.2,
+    "s": 1.35,
+    "x": -0.029,
+    "y": -0.1
+   }
+  ],
+  "rot": 0,
+  "scale": 1.444
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-fist-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.729,
+   "y": 0.16
+  },
+  "at": 1797807713949,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.85,
+   "y": 0.124
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-fist-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.729,
+    "y": 0.16
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.85,
+    "y": 0.124
+   },
+   "dx": 0.195,
+   "dy": 0.135,
+   "kind": "save",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "saint-symbols/crucifix-dark",
+     "rot": 53.4,
+     "s": 1.461,
+     "x": 0.008,
+     "y": -0.087
+    }
+   ],
+   "rot": 0,
+   "scale": 1.72
+  },
+  "body": "s11-03",
+  "changed": [
+   "голова сдвинута"
+  ],
+  "dx": 0.119,
+  "dy": 0.126,
+  "head": "m-old-03",
+  "over": false,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "saint-symbols/crucifix-dark",
+    "rot": 53.4,
+    "s": 1.461,
+    "x": 0.008,
+    "y": -0.087
+   }
+  ],
+  "rot": 0,
+  "scale": 1.72
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-fist-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.766,
+   "y": 0
+  },
+  "at": 1797807338096,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1.008,
+   "tint": "auto",
+   "x": 0.825,
+   "y": -0.069
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-fist-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.722,
+    "y": 0.16
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1.008,
+    "tint": "auto",
+    "x": 0.825,
+    "y": -0.069
+   },
+   "dx": 0.122,
+   "dy": 0.063,
+   "kind": "save",
+   "over": false,
+   "props": [],
+   "rot": 0,
+   "scale": 1.459
+  },
+  "body": "s11-08",
+  "changed": [
+   "правая рука сдвинута"
+  ],
+  "dx": 0.122,
+  "dy": 0.063,
+  "head": "m-old-08",
+  "over": false,
+  "props": [],
+  "rot": 0,
+  "scale": 1.459
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-low-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.941,
+   "y": 0.102
+  },
+  "at": 1797807226861,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 1.029,
+   "y": 0.132
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-low-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.897,
+    "y": 0.115
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.812,
+    "y": 0.185
+   },
+   "dx": 0.183,
+   "dy": -0.031,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "saint-symbols/rose-wreath",
+     "rot": 0,
+     "s": 1.35,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": -8,
+   "scale": 1.38
+  },
+  "body": "s1-00",
+  "changed": [
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "rose wreath сдвинут",
+   "rose wreath масштаб",
+   "rose wreath за рукой"
+  ],
+  "dx": 0.183,
+  "dy": -0.031,
+  "head": "m-old-11",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "saint-symbols/rose-wreath",
+    "rot": 0,
+    "s": 1.084,
+    "x": -0.079,
+    "y": 0.864
+   }
+  ],
+  "rot": -8,
+  "scale": 1.38
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-short-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.778,
+   "y": 0.152
+  },
+  "at": 1797807775047,
+  "back": {
+   "flip": false,
+   "front": false,
+   "id": "arm2-wide-open-b",
+   "raised": true,
+   "rot": 0,
+   "s": 0.996,
+   "tint": "auto",
+   "x": 1.147,
+   "y": 0.094
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-short-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.778,
+    "y": 0.152
+   },
+   "back": {
+    "flip": false,
+    "front": false,
+    "id": "arm2-short-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 0.952,
+    "tint": "auto",
+    "x": 0.71,
+    "y": -0.041
+   },
+   "dx": 0.029,
+   "dy": -0.112,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "saint-symbols/anchor",
+     "rot": 0,
+     "s": 1.35,
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "rot": 0,
+   "scale": 1.31
+  },
+  "body": "s1-01",
+  "changed": [
+   "голова сдвинута",
+   "голова над воротом",
+   "левая рука: short-down-c → wide-open-b",
+   "левая рука сдвинута",
+   "левая рука масштаб",
+   "предмет убран: anchor"
+  ],
+  "dx": 0.159,
+  "dy": -0.216,
+  "head": "m-young-14",
+  "over": true,
+  "props": [],
+  "rot": 0,
+  "scale": 1.31
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-low-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.926,
+   "y": 0.106
+  },
+  "at": 1797807921665,
+  "back": {
+   "flip": false,
+   "front": false,
+   "id": "arm2-wide-open-b",
+   "raised": true,
+   "rot": 0,
+   "s": 1.013,
+   "tint": "auto",
+   "x": 1.179,
+   "y": 0.13
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-low-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.926,
+    "y": 0.106
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": 0.159,
+   "dy": -0.216,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "weapons-tools/pickaxe",
+     "rot": 26.6,
+     "s": 0.652,
+     "x": -0.063,
+     "y": 0.208
+    }
+   ],
+   "rot": 0,
+   "scale": 1.31
+  },
+  "body": "s7-09",
+  "changed": [
+   "голова сдвинута",
+   "левая рука: wide-down-b → wide-open-b",
+   "левая рука сдвинута",
+   "левая рука масштаб",
+   "левая рука за телом",
+   "pickaxe сдвинут",
+   "pickaxe повёрнут"
+  ],
+  "dx": 0.097,
+  "dy": -0.213,
+  "head": "m-young-14",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "weapons-tools/pickaxe",
+    "rot": 32.3,
+    "s": 0.652,
+    "x": -0.185,
+    "y": 0.556
+   }
+  ],
+  "rot": 0,
+  "scale": 1.31
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-low-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.926,
+   "y": 0.022
+  },
+  "at": 1797807693765,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.862,
+   "y": 0.045
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-low-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.919,
+    "y": 0.111
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.862,
+    "y": 0.045
+   },
+   "dx": -0.091,
+   "dy": -0.141,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": true,
+     "id": "weapons-tools/shield-roman",
+     "rot": 39.9,
+     "s": 1.621,
+     "x": 0.397,
+     "y": 0.066
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s7-07",
+  "changed": [
+   "голова сдвинута",
+   "голова над воротом",
+   "правая рука сдвинута",
+   "shield roman сдвинут"
+  ],
+  "dx": -0.086,
+  "dy": -0.214,
+  "head": "m-young-15",
+  "over": true,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": true,
+    "id": "weapons-tools/shield-roman",
+    "rot": 39.9,
+    "s": 1.621,
+    "x": 0.259,
+    "y": 0.681
+   }
+  ],
+  "rot": 0,
+  "scale": 1.38
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-low-a",
+   "raised": true,
+   "rot": 0,
+   "s": 1.145,
+   "tint": "auto",
+   "x": -0.926,
+   "y": 0.106
+  },
+  "at": 1797807850398,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-down-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.8,
+   "y": 0.07
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-low-a",
+    "raised": true,
+    "rot": 0,
+    "s": 1.145,
+    "tint": "auto",
+    "x": -0.926,
+    "y": 0.106
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-down-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.8,
+    "y": 0.07
+   },
+   "dx": -0.321,
+   "dy": 0.055,
+   "kind": "save",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "saint-symbols/cross-botonnee",
+     "rot": 14.4,
+     "s": 0.45,
+     "x": -0.009,
+     "y": 0.067
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s23-09",
+  "changed": [
+   "голова сдвинута",
+   "голова масштаб",
+   "голова над воротом",
+   "cross botonnee масштаб"
+  ],
+  "dx": -0.319,
+  "dy": 0.074,
+  "head": "w-01",
+  "over": true,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "saint-symbols/cross-botonnee",
+    "rot": 14.4,
+    "s": 0.5,
+    "x": -0.009,
+    "y": 0.067
+   }
+  ],
+  "rot": 0,
+  "scale": 1.54
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -1.039,
+   "y": -0.148
+  },
+  "at": 1797807483047,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.958,
+   "y": 0.056
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.825,
+    "y": 0.142
+   },
+   "dx": 0.093,
+   "dy": -0.113,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "saint-symbols/basket-bread",
+     "rot": 0,
+     "s": 1,
+     "x": -0.115,
+     "y": -0.668
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s2-02",
+  "changed": [
+   "голова сдвинута",
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "basket bread сдвинут"
+  ],
+  "dx": 0.039,
+  "dy": -0.029,
+  "head": "w-10",
+  "over": false,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "saint-symbols/basket-bread",
+    "rot": 0,
+    "s": 1,
+    "x": 0.246,
+    "y": -0.601
+   }
+  ],
+  "rot": 0,
+  "scale": 1.38
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-long-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.719,
+   "y": 0.06
+  },
+  "at": 1797807450063,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 0.858,
+   "y": 0.124
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-long-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.825,
+    "y": 0.151
+   },
+   "dx": 0.17,
+   "dy": -0.05,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": true,
+     "id": "liturgy-passion/crown",
+     "rot": -19.9,
+     "s": 1.639,
+     "x": 1.589,
+     "y": -4.763
+    }
+   ],
+   "rot": 0,
+   "scale": 1.6
+  },
+  "body": "s2-09",
+  "changed": [
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "crown сдвинут"
+  ],
+  "dx": 0.17,
+  "dy": -0.05,
+  "head": "w-expr-03",
+  "over": false,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "liturgy-passion/crown",
+    "rot": -19.9,
+    "s": 1.639,
+    "x": -1.35,
+    "y": -4.606
+   }
+  ],
+  "rot": 0,
+  "scale": 1.6
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-short-down-b",
+   "raised": false,
+   "rot": 14,
+   "s": 1.12,
+   "tint": "auto",
+   "x": -0.818,
+   "y": 0.03
+  },
+  "at": 1797807514480,
+  "back": {
+   "flip": false,
+   "front": false,
+   "id": "arm2-short-down-c",
+   "raised": false,
+   "rot": 0,
+   "s": 0.952,
+   "tint": "auto",
+   "x": 0.71,
+   "y": -0.041
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-short-down-b",
+    "raised": false,
+    "rot": 14,
+    "s": 1.12,
+    "tint": "auto",
+    "x": -0.88,
+    "y": 0.06
+   },
+   "back": {
+    "flip": false,
+    "front": false,
+    "id": "arm2-short-down-c",
+    "raised": false,
+    "rot": 0,
+    "s": 0.952,
+    "tint": "auto",
+    "x": 0.71,
+    "y": -0.041
+   },
+   "dx": 0.093,
+   "dy": -0.112,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "F",
+     "flip": false,
+     "front": false,
+     "id": "liturgy-passion/spear",
+     "rot": 14.05,
+     "s": 0.45,
+     "x": 0.308,
+     "y": -0.597
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s23-04",
+  "changed": [
+   "правая рука сдвинута",
+   "spear сдвинут"
+  ],
+  "dx": 0.093,
+  "dy": -0.112,
+  "head": "w-expr-09",
+  "over": false,
+  "props": [
+   {
+    "at": "F",
+    "flip": false,
+    "front": false,
+    "id": "liturgy-passion/spear",
+    "rot": 14.05,
+    "s": 0.45,
+    "x": 0.246,
+    "y": -0.567
+   }
+  ],
+  "rot": 0,
+  "scale": 1.38
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downopen-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.055,
+   "tint": "auto",
+   "x": -1.411,
+   "y": 0.083
+  },
+  "at": 1797807201193,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 1.082,
+   "y": 0.151
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downopen-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.055,
+    "tint": "auto",
+    "x": -1.156,
+    "y": 0.03
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 0.792,
+    "y": 0.228
+   },
+   "dx": -0.077,
+   "dy": -0.173,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "liturgy-passion/gospel-book",
+     "rot": 0,
+     "s": 1.4,
+     "x": 0.189,
+     "y": 0
+    }
+   ],
+   "rot": -1.5,
+   "scale": 1.45
+  },
+  "body": "s19-02",
+  "changed": [
+   "правая рука сдвинута",
+   "левая рука сдвинута",
+   "gospel book сдвинут"
+  ],
+  "dx": -0.077,
+  "dy": -0.173,
+  "head": "w-expr-12",
+  "over": false,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "liturgy-passion/gospel-book",
+    "rot": 0,
+    "s": 1.4,
+    "x": 0.117,
+    "y": 0.218
+   }
+  ],
+  "rot": -1.5,
+  "scale": 1.45
+ },
+ {
+  "arm": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downopen-a",
+   "raised": false,
+   "rot": 14,
+   "s": 1.055,
+   "tint": "auto",
+   "x": -1.411,
+   "y": 0.083
+  },
+  "at": 1797807948433,
+  "back": {
+   "flip": false,
+   "front": true,
+   "id": "arm2-wide-downfist-b",
+   "raised": false,
+   "rot": 0,
+   "s": 1,
+   "tint": "auto",
+   "x": 1.082,
+   "y": 0.151
+  },
+  "before": {
+   "arm": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downopen-a",
+    "raised": false,
+    "rot": 14,
+    "s": 1.055,
+    "tint": "auto",
+    "x": -1.411,
+    "y": 0.083
+   },
+   "back": {
+    "flip": false,
+    "front": true,
+    "id": "arm2-wide-downfist-b",
+    "raised": false,
+    "rot": 0,
+    "s": 1,
+    "tint": "auto",
+    "x": 1.082,
+    "y": 0.151
+   },
+   "dx": 0.187,
+   "dy": -0.15,
+   "kind": "auto",
+   "over": false,
+   "props": [
+    {
+     "at": "B",
+     "flip": false,
+     "front": true,
+     "id": "saint-symbols/illuminated-book",
+     "rot": 6.5,
+     "s": 1.419,
+     "x": 0,
+     "y": 0.071
+    }
+   ],
+   "rot": 0,
+   "scale": 1.38
+  },
+  "body": "s19-02",
+  "changed": [],
+  "dx": 0.187,
+  "dy": -0.15,
+  "head": "w-expr-17",
+  "over": false,
+  "props": [
+   {
+    "at": "B",
+    "flip": false,
+    "front": true,
+    "id": "saint-symbols/illuminated-book",
+    "rot": 6.5,
+    "s": 1.419,
+    "x": 0,
+    "y": 0.071
+   }
+  ],
+  "rot": 0,
+  "scale": 1.38
  }
 ]
